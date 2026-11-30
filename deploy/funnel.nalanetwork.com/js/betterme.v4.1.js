@@ -1,0 +1,952 @@
+(function () {
+  "use strict";
+
+  class NalaCareerAdvisor {
+    constructor(root, config) {
+      this.root = root;
+      this.config = config;
+      this.main = root.querySelector("[data-main]");
+      this.backButton = root.querySelector("[data-back]");
+      this.brand = root.querySelector("[data-brand]");
+      this.chapter = root.querySelector("[data-chapter]");
+      this.progress = root.querySelector(".advisor__progress");
+      this.progressFill = root.querySelector("[data-progress]");
+      this.timers = [];
+      this.state = this.restore();
+
+      this.backButton.addEventListener("click", () => this.previous());
+      this.render();
+    }
+
+    initialState() {
+      return {
+        version: this.config.version,
+        current: 0,
+        answers: {},
+        completed: {},
+        roadmapRevealed: false,
+        feedbackScreenId: null,
+        sessionId: this.sessionId(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    sessionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+
+      return "nala-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    restore() {
+      const fallback = this.initialState();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(this.config.storageKey));
+        if (!saved || typeof saved !== "object" || saved.version !== this.config.version) return fallback;
+
+          const restored = {
+          version: this.config.version,
+          current: Number.isInteger(saved.current) && saved.current >= 0 && saved.current < this.config.screens.length ? saved.current : 0,
+          answers: saved.answers && typeof saved.answers === "object" ? saved.answers : {},
+          completed: saved.completed && typeof saved.completed === "object" ? saved.completed : {},
+          roadmapRevealed: Boolean(saved.roadmapRevealed),
+          feedbackScreenId: typeof saved.feedbackScreenId === "string" ? saved.feedbackScreenId : null,
+          sessionId: typeof saved.sessionId === "string" ? saved.sessionId : fallback.sessionId,
+          updatedAt: saved.updatedAt || fallback.updatedAt
+        };
+
+        const roadmapSetupIndex = this.config.screens.findIndex((screen) => screen.type === "roadmapSetup");
+        const roadmapAnswer = restored.answers.preferred_work_path;
+        if (restored.current > roadmapSetupIndex && (!roadmapAnswer || !this.config.roadmap.paths[roadmapAnswer.value])) {
+          restored.current = roadmapSetupIndex;
+          restored.roadmapRevealed = false;
+        }
+
+        return restored;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    persist() {
+      this.state.updatedAt = new Date().toISOString();
+      this.state.derived = this.deriveScores();
+
+      try {
+        localStorage.setItem(this.config.storageKey, JSON.stringify(this.state));
+      } catch (error) {
+        this.track("persistence_unavailable", { reason: "storage_error" });
+      }
+    }
+
+    screen() {
+      return this.config.screens[this.state.current];
+    }
+
+    answer(screen) {
+      return screen.key ? this.state.answers[screen.key] : null;
+    }
+
+    option(screen, value) {
+      return (screen.options || []).find((item) => item.value === value);
+    }
+
+    saveAnswer(screen, option) {
+      if (!screen.key) return;
+
+      if (this.answer(screen)?.value !== option.value) this.state.roadmapRevealed = false;
+      this.state.answers[screen.key] = {
+        value: option.value,
+        label: option.label,
+        flag: option.flag || null,
+        weight: Number.isFinite(option.weight) ? option.weight : null,
+        answeredAt: new Date().toISOString()
+      };
+      this.persist();
+
+      const payload = {
+        answer_key: screen.key,
+        answer_id: option.answerId || option.value,
+        answer_flag: option.flag || undefined
+      };
+      this.track("answer_selected", payload);
+    }
+
+    track(name, extra) {
+      const screen = this.screen();
+      const event = Object.assign({
+        event: name,
+        event_namespace: this.config.analyticsNamespace,
+        config_version: this.config.version,
+        question_id: screen?.questionId || undefined,
+        screen_id: screen ? screen.id : null,
+        screen_type: screen ? screen.type : null,
+        session_id: this.state ? this.state.sessionId : null,
+        timestamp: new Date().toISOString()
+      }, extra || {});
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(event);
+      window.dispatchEvent(new CustomEvent("nala:analytics", { detail: event }));
+    }
+
+    clearTimers() {
+      this.timers.forEach((timer) => window.clearTimeout(timer));
+      this.timers = [];
+    }
+
+    later(callback, delay) {
+      const timer = window.setTimeout(callback, delay);
+      this.timers.push(timer);
+      return timer;
+    }
+
+    render(options) {
+      const settings = options || {};
+      const screen = this.screen();
+      this.clearTimers();
+      this.persist();
+
+      const completedSteps = Math.min(Math.max(this.state.current, 0), this.config.progressSteps);
+      const percentage = Math.round((completedSteps / this.config.progressSteps) * 100);
+      this.progressFill.style.width = percentage + "%";
+      this.progress.setAttribute("aria-valuenow", String(percentage));
+      this.chapter.textContent = screen.chapter || this.config.app.chapter;
+      this.backButton.disabled = this.state.current === 0;
+      this.backButton.setAttribute("aria-hidden", String(this.state.current === 0));
+      const brandRevealIndex = this.config.screens.findIndex((item) => item.type === "brandReveal");
+      this.brand.classList.toggle("is-full", brandRevealIndex >= 0 && this.state.current >= brandRevealIndex);
+      document.title = (screen.title || this.config.app.title) + " | NALA";
+
+      const renderer = this["render" + screen.type.charAt(0).toUpperCase() + screen.type.slice(1)];
+      this.main.innerHTML = typeof renderer === "function" ? renderer.call(this, screen) : "";
+      this.bind(screen);
+
+      const heading = this.main.querySelector("h1");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        if (settings.focus !== false) heading.focus({ preventScroll: true });
+      }
+
+      if (settings.track !== false) {
+        this.track("screen_viewed", { screen_number: this.state.current + 1 });
+      }
+
+      if (screen.type === "roadmap") this.presentRoadmap(screen, this.state.roadmapRevealed);
+      if (screen.type === "final" && settings.track !== false) this.track("cta_impression", { cta_label: screen.action });
+    }
+
+    bind(screen) {
+      this.main.querySelectorAll("[data-advance]").forEach((button) => {
+        button.addEventListener("click", () => this.advance());
+      });
+
+      this.main.querySelectorAll("[data-choice]").forEach((button) => {
+        button.addEventListener("click", () => this.select(screen, button.dataset.choice));
+        button.addEventListener("keydown", (event) => this.navigateChoices(event, screen));
+      });
+
+      if (screen.type === "welcome") {
+        const start = this.main.querySelector("[data-start]");
+        if (start) start.addEventListener("click", () => {
+          this.track("assessment_started");
+          this.advance();
+        });
+      }
+
+      if (screen.type === "dob") this.bindDob(screen);
+      if (screen.type === "location") this.bindLocation(screen);
+
+      if (screen.type === "roadmapSetup") {
+        const build = this.main.querySelector("[data-build-roadmap]");
+        if (build) build.addEventListener("click", () => {
+          if (!this.answer(screen)) return;
+          this.advance();
+        });
+      }
+
+      if (screen.type === "final") {
+        this.main.querySelector("[data-back-roadmap]")?.addEventListener("click", () => { this.state.current = 21; this.render(); });
+        const cta = this.main.querySelector("[data-final-cta]");
+        if (cta) cta.addEventListener("click", () => {
+          this.track("cta_click", { cta_label: screen.action });
+          if (!this.state.completed[screen.id]) {
+            this.complete(screen);
+            this.track("funnel_completed");
+          }
+          this.main.querySelector("[data-enrollment-status]").hidden = false;
+          this.main.querySelector("[data-enrollment-status]").focus();
+          this.main.querySelector("[data-back-roadmap]").hidden = false;
+        });
+      }
+    }
+
+    select(screen, value) {
+      const option = this.option(screen, value);
+      if (!option) return;
+
+      this.saveAnswer(screen, option);
+
+      if (screen.type === "guidedChoice") {
+        this.track("dynamic_response_viewed", { answer_key: screen.key });
+        this.track("insight_viewed", { answer_key: screen.key });
+      }
+
+      if (screen.type === "guidedChoice" && option.response) this.track("bridge_viewed", {answer_id: option.answerId || option.value});
+      this.state.feedbackScreenId = (screen.type === "roadmapSetup" || (screen.type === "guidedChoice" && !option.response)) ? null : screen.id;
+      this.persist();
+      this.render({ track: false, focus: false });
+    }
+
+    navigateChoices(event, screen) {
+      const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
+      if (!direction) return;
+
+      const choices = Array.from(this.main.querySelectorAll("[data-choice]:not(:disabled)"));
+      const current = choices.indexOf(event.currentTarget);
+      if (current < 0 || choices.length < 2) return;
+
+      event.preventDefault();
+      const next = choices[(current + direction + choices.length) % choices.length];
+      next.focus();
+      this.select(screen, next.dataset.choice);
+    }
+
+    complete(screen) {
+      if (this.state.completed[screen.id]) return;
+      this.state.completed[screen.id] = new Date().toISOString();
+      this.persist();
+      this.track("screen_completed", { screen_number: this.state.current + 1 });
+    }
+
+    advance() {
+      const screen = this.screen();
+      if (screen.questionId && (!this.answer(screen) || (screen.type === "dob" && !this.answer(screen).age_verified) || (screen.type === "location" && !this.answer(screen).value))) return;
+      if (screen.type === "roadmap") {
+        if (!this.state.roadmapRevealed) return;
+        this.track("roadmap_cta_clicked");
+      }
+      this.complete(screen);
+      if (this.state.current >= this.config.screens.length - 1) return;
+      this.state.feedbackScreenId = null;
+      this.state.current += 1;
+      this.persist();
+      this.render();
+    }
+
+    previous() {
+      if (this.state.current === 0) return;
+      this.clearTimers();
+      if (this.state.feedbackScreenId === this.screen().id) {
+        this.state.feedbackScreenId = null;
+        this.persist();
+        this.render({ track: false });
+        return;
+      }
+      this.state.current -= 1;
+      this.persist();
+      this.track("navigation_back", { destination_screen_id: this.screen().id });
+      this.render();
+    }
+
+    shell(screen, body, modifier) {
+      return `
+        <section class="screen ${modifier || ""}" data-screen-id="${this.escape(screen.id)}">
+          <div class="screen__content">
+            ${screen.step ? `<p class="screen__step">${this.escape(screen.step)}</p>` : ""}
+            ${body}
+          </div>
+        </section>`;
+    }
+
+    title(text, className) {
+      return `<h1 class="screen__title ${className || ""}">${this.escape(text)}</h1>`;
+    }
+
+    description(text) {
+      return text ? `<p class="screen__description">${this.escape(text)}</p>` : "";
+    }
+
+    button(label, attributes, className) {
+      return `<button class="primary-button ${className || ""}" type="button" ${attributes || ""}><span>${this.escape(label)}</span><span aria-hidden="true">→</span></button>`;
+    }
+
+    renderWelcome(screen) {
+      const body = `
+        <div class="welcome-mark" aria-hidden="true"><span></span><i></i></div>
+        ${this.title(screen.title)}
+        ${this.description(screen.description)}
+        <p class="screen__supporting">${this.escape(screen.supporting)}</p>
+        <div class="screen__actions">
+          ${this.button(screen.action, "data-start", "primary-button--wide")}
+          <p class="screen__secondary">${this.escape(screen.secondary)}</p>
+        </div>`;
+      return this.shell(screen, body, "screen--welcome");
+    }
+
+    renderDob(screen) {
+      const answer = this.answer(screen);
+      let controls = "";
+
+      if (answer && Number.isFinite(answer.age)) {
+        const eligible = answer.age_verified;
+        controls = `
+          <div class="eligibility ${eligible ? "is-eligible" : "is-ineligible"}" role="status">
+            <span class="eligibility__icon" aria-hidden="true">${eligible ? "✓" : "i"}</span>
+            <div>
+              <strong>${this.escape(eligible ? screen.adultMessage : screen.minorMessage)}</strong>
+              ${eligible ? `<p>Your age group is ${this.escape(answer.age_group)}. Your date of birth is saved in this browser so you can resume your assessment.</p>` : ""}
+            </div>
+          </div>
+          <div class="screen__actions screen__actions--row">
+            ${eligible ? this.button(this.config.app.continueLabel, "data-advance") : `<a class="primary-button" href="${this.escape(this.config.homeUrl)}" data-minor-return><span>${this.escape(screen.minorAction)}</span><span aria-hidden="true">→</span></a>`}
+            <button class="text-button" type="button" data-change-dob>Change date</button>
+          </div>`;
+      } else {
+        const draft = this.dobDraft || { month: 1, day: 1, year: 1990 };
+        this.dobDraft = draft;
+        controls = `
+          <div class="dob-drum" data-dob-form aria-label="Choose your date of birth using the three drum rollers">
+            ${this.dobWheel("month", "Month", draft.month)}
+            <span class="drum-separator" aria-hidden="true">·</span>
+            ${this.dobWheel("day", "Day", draft.day)}
+            <span class="drum-separator" aria-hidden="true">·</span>
+            ${this.dobWheel("year", "Year", draft.year)}
+          </div>
+          <p class="roller-help">Swipe, scroll, or use the arrow buttons to set your date.</p>
+          <p class="form-message" data-dob-message aria-live="polite"></p>
+          <div class="screen__actions">${this.button("Use This Date", "data-confirm-dob", "primary-button--wide")}</div>`;
+      }
+
+      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${controls}`, "screen--dob");
+    }
+
+    bindDob(screen) {
+      const change = this.main.querySelector("[data-change-dob]");
+      if (change) change.addEventListener("click", () => {
+        delete this.state.answers[screen.key];
+        this.persist();
+        this.render({ track: false });
+      });
+
+      const minorReturn = this.main.querySelector("[data-minor-return]");
+      if (minorReturn) minorReturn.addEventListener("click", () => {
+        this.complete(screen);
+        this.track("ineligible_return_home");
+      });
+
+      const form = this.main.querySelector("[data-dob-form]");
+      if (!form) return;
+
+      form.querySelectorAll("[data-dob-wheel]").forEach((wheel) => {
+        const kind = wheel.dataset.dobWheel;
+        const scroller = wheel.querySelector("[data-drum-scroll]");
+        const options = Array.from(scroller.querySelectorAll("[data-drum-value]"));
+        const itemHeight = () => options[0] ? options[0].offsetHeight : 44;
+        let scrollFrame = 0;
+        let settleTimer = 0;
+
+        const sync = () => {
+          const index = Math.max(0, Math.min(options.length - 1, Math.round(scroller.scrollTop / itemHeight())));
+          const selected = options[index];
+          if (!selected) return;
+          this.dobDraft[kind] = Number(selected.dataset.drumValue);
+          const rollProgress = scroller.scrollTop / itemHeight();
+          wheel.style.setProperty("--drum-roll-offset", `${-(rollProgress * 18)}px`);
+          wheel.style.setProperty("--drum-sheen-shift", `${Math.sin(rollProgress * Math.PI) * 7}px`);
+          options.forEach((option, optionIndex) => {
+            const active = option === selected;
+            const distance = Math.max(-2.6, Math.min(2.6, optionIndex - rollProgress));
+            const depth = Math.abs(distance);
+            option.style.setProperty("--drum-angle", `${distance * -28}deg`);
+            option.style.setProperty("--drum-z", `${depth * -12}px`);
+            option.style.setProperty("--drum-scale", String(Math.max(0.72, 1 - (depth * 0.1))));
+            option.style.setProperty("--drum-scale-y", String(Math.max(0.7, 1 - (depth * 0.12))));
+            option.style.setProperty("--drum-opacity", String(Math.max(0.16, 1 - (depth * 0.28))));
+            option.classList.toggle("is-current", active);
+            option.setAttribute("aria-selected", String(active));
+          });
+          scroller.setAttribute("aria-valuenow", selected.dataset.drumValue);
+          scroller.setAttribute("aria-valuetext", selected.textContent.trim());
+        };
+
+        const settle = () => {
+          sync();
+        };
+
+        scroller.addEventListener("scroll", () => {
+          if (!scrollFrame) scrollFrame = window.requestAnimationFrame(() => {
+            scrollFrame = 0;
+            sync();
+          });
+          window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(settle, 220);
+        }, { passive: true });
+        scroller.addEventListener("keydown", (event) => {
+          if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
+          event.preventDefault();
+          scroller.scrollBy({ top: (event.key === "ArrowDown" ? 1 : -1) * itemHeight(), behavior: "smooth" });
+        });
+        options.forEach((option, index) => option.addEventListener("click", () => {
+          scroller.scrollTo({ top: index * itemHeight(), behavior: "smooth" });
+        }));
+
+        window.requestAnimationFrame(() => {
+          const selectedIndex = options.findIndex((option) => Number(option.dataset.drumValue) === this.dobDraft[kind]);
+          scroller.scrollTop = Math.max(0, selectedIndex) * itemHeight();
+          sync();
+        });
+      });
+
+      const confirm = this.main.querySelector("[data-confirm-dob]");
+      if (confirm) confirm.addEventListener("click", () => this.validateDob(screen));
+    }
+
+    validateDob(screen) {
+      const month = this.dobDraft.month;
+      const day = this.dobDraft.day;
+      const year = this.dobDraft.year;
+      const message = this.main.querySelector("[data-dob-message]");
+      if (!month || !day || !year) return;
+
+      const birthDate = new Date(year, month - 1, day);
+      if (birthDate.getFullYear() !== year || birthDate.getMonth() !== month - 1 || birthDate.getDate() !== day || birthDate > new Date()) {
+        message.textContent = "Please choose a valid date.";
+        return;
+      }
+
+      const age = this.calculateAge(birthDate);
+      this.state.answers[screen.key] = {
+        date_of_birth: [year,month,day].map((part,index) => String(part).padStart(index ? 2 : 4,"0")).join("-"),
+        age: age,
+        age_group: this.ageGroup(age),
+        age_verified: age >= 18,
+        answeredAt: new Date().toISOString()
+      };
+      this.persist();
+      this.track("answer_selected");
+      this.render({ track: false });
+    }
+
+    calculateAge(date) {
+      const today = new Date();
+      let age = today.getFullYear() - date.getFullYear();
+      const monthDifference = today.getMonth() - date.getMonth();
+      if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < date.getDate())) age -= 1;
+      return age;
+    }
+
+    ageGroup(age) {
+      if (age < 18) return "Under 18";
+      if (age <= 24) return "18–24";
+      if (age <= 34) return "25–34";
+      if (age <= 44) return "35–44";
+      if (age <= 54) return "45–54";
+      if (age <= 64) return "55–64";
+      return "65+";
+    }
+
+    dobWheel(kind, label, value) {
+      const display = (item) => kind === "month"
+        ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][item - 1]
+        : String(item);
+      const currentYear = new Date().getFullYear();
+      const bounds = kind === "month" ? [1, 12] : kind === "day" ? [1, 31] : [currentYear - 100, currentYear];
+      const values = Array.from({ length: bounds[1] - bounds[0] + 1 }, (_, index) => bounds[0] + index);
+      return `<div class="drum-wheel" data-dob-wheel="${kind}">
+        <span class="drum-label">${this.escape(label)}</span>
+        <div class="drum-scroll" data-drum-scroll role="listbox" tabindex="0" aria-label="Birth ${kind}" aria-valuemin="${bounds[0]}" aria-valuemax="${bounds[1]}" aria-valuenow="${value}" aria-valuetext="${this.escape(display(value))}">
+          ${values.map((item) => `<div class="drum-option${item === value ? " is-current" : ""}" role="option" aria-selected="${item === value}" data-drum-value="${item}"><span class="drum-option__face">${this.escape(display(item))}</span></div>`).join("")}
+        </div>
+      </div>`;
+    }
+
+    choices(screen, selected, modifier) {
+      return `<div class="choice-list ${modifier || ""}" role="radiogroup" aria-label="${this.escape(screen.question || screen.title)}">
+        ${(screen.options || []).map((option, index) => {
+          const isSelected = selected === option.value;
+          const inTabOrder = selected ? isSelected : index === 0;
+          return `<button class="choice ${isSelected ? "is-selected" : ""}" type="button" role="radio" aria-checked="${String(isSelected)}" tabindex="${inTabOrder ? "0" : "-1"}" data-choice="${this.escape(option.value)}">
+            <span class="choice__marker" aria-hidden="true"><i></i></span>
+            <span class="choice__text"><strong>${this.escape(option.label)}</strong>${option.detail ? `<small>${this.escape(option.detail)}</small>` : ""}</span>
+          </button>`;
+        }).join("")}
+      </div>`;
+    }
+
+    showingFeedback(screen) {
+      return this.state.feedbackScreenId === screen.id && Boolean(this.answer(screen));
+    }
+
+    feedbackPage(screen, body, modifier) {
+      return this.shell(screen, `<div class="feedback-page"><p class="feedback-page__eyebrow">Your response</p>${body}<div class="screen__actions screen__actions--feedback">${this.button(this.config.app.continueLabel, "data-advance", "primary-button--wide")}</div></div>`, `screen--feedback ${modifier || ""}`);
+    }
+
+    renderGuidedChoice(screen) {
+      const answer = this.answer(screen);
+      const selected = answer ? answer.value : "";
+      const option = answer ? this.option(screen, selected) : null;
+      if (this.showingFeedback(screen) && option) {
+        return this.feedbackPage(screen, this.title(option.response) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
+      }
+
+      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}${!option?.response && selected ? this.button(this.config.app.continueLabel, "data-advance") : ""}`, "screen--choice");
+    }
+
+    renderFacts(screen) {
+      return this.shell(screen, this.title(screen.title) + this.marketFact(screen.market) + this.button(this.config.app.continueLabel, "data-advance"), "screen--facts");
+    }
+
+    marketFact(fact) {
+      if (fact?.status !== "VERIFIED") return "";
+      return `<article class="fact-card"><strong>${this.escape(fact.value)}</strong><p>${this.escape(fact.label)}</p><small><a href="${this.escape(fact.sourceUrl)}" target="_blank" rel="noopener noreferrer">${this.escape(fact.source)}</a></small></article>`;
+    }
+
+    renderLocation(screen) {
+      const answer = this.answer(screen) || {};
+      const names = this.config.stateNames;
+      const options = (value) => Object.entries(names).map(([code, label]) =>
+        `<option value="${code}" ${value === code ? "selected" : ""}>${this.escape(label)}</option>`).join("");
+      const selected = (value, expected) => value === expected ? "selected" : "";
+      const locality = this.config.stateRules.localities[answer.value];
+      return this.shell(screen, `${this.title(screen.title)}
+        <div class="location-fields">
+          <label>Planned work state<select data-work-state><option value="">Select a state</option>${options(answer.value)}<option value="UNKNOWN" ${selected(answer.value, "UNKNOWN")}>I’m not sure yet</option></select></label>
+          ${locality ? `<label>${this.escape(screen.locality)}<select data-work-locality><option value="">Select an area if it applies</option><option value="${this.escape(locality.id)}" ${selected(answer.locality, locality.id)}>${this.escape(locality.label)}</option></select></label>` : ""}
+          <label>${this.escape(screen.residence)}<select data-residence><option value="">Select a location</option>
+          ${names[answer.value] ? `<option value="SAME" ${selected(answer.residenceChoice, "SAME")}>Same as my planned work state</option>` : ""}
+          ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>I live outside the United States</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>Prefer not to say</option></select></label>
+          <p>We use this to check course availability.</p>
+        </div>
+        ${answer.value ? this.workRequirements() : ""}
+        ${this.button(screen.action, "data-advance" + (answer.value ? "" : " disabled"))}`, "screen--choice");
+    }
+
+    bindLocation(screen) {
+      const work = this.main.querySelector("[data-work-state]");
+      const residence = this.main.querySelector("[data-residence]");
+      const locality = this.main.querySelector("[data-work-locality]");
+      const save = (workChanged) => {
+        const value = work.value;
+        const residenceChoice = workChanged && residence.value === "SAME" ? "" : residence.value;
+        this.state.answers[screen.key] = {value, residenceChoice,
+          residenceState: residenceChoice === "SAME" ? value : residenceChoice,
+          locality: workChanged ? "" : (locality?.value || "").trim()};
+        this.persist();
+      };
+      work.addEventListener("change", () => { save(true); this.render({track:false,focus:false}); this.main.querySelector("[data-work-state]").focus(); });
+      residence.addEventListener("change", () => save(false));
+      locality?.addEventListener("change", () => { save(false); this.render({track:false,focus:false}); this.main.querySelector("[data-work-locality]").focus(); });
+    }
+
+    workRequirements() {
+      const answer = this.answer(this.config.screens[19]) || {};
+      const state = this.config.stateNames[answer.value];
+      const rules = this.config.stateRules;
+      let text = "Check state and local locksmith requirements before offering paid services.";
+      const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      const current = today <= rules.reviewDue;
+      if (current && rules.state.includes(answer.value)) text = `${state} regulates locksmith services. Requirements can depend on the services you offer and whether you work for a company or your own business.`;
+      if (current && rules.county.includes(answer.value)) text = `${state} law sets requirements administered by the county. Check with the relevant county office.`;
+      if (current && rules.local.includes(answer.value)) text = `Some cities or counties in ${state} may have additional locksmith requirements. Check with the city or county where you plan to work.`;
+      if (current && rules.reviewed.includes(answer.value)) text = "We did not identify a statewide locksmith-specific licensing requirement. Local or other business requirements may still apply.";
+      const local = rules.localities[answer.value];
+      const confirmedLocality = local?.id === answer.locality;
+      const afterTransition = local?.effective && today >= local.effective;
+      const source = (current || (confirmedLocality && afterTransition)) ?
+        (confirmedLocality ? (afterTransition ? local.transitionSource : local.currentSource) : rules.sources[answer.value]) : "";
+      const link = source ? ` <a href="${this.escape(source)}" target="_blank" rel="noopener noreferrer">View official requirements</a>` : "";
+      const overlay = confirmedLocality && (current || afterTransition) ? `<p>${this.escape(afterTransition ? local.later : local.current)}${link}</p>` : "";
+      return `<aside class="work-requirements"><h2>${this.escape(state ? "Working as a locksmith in " + state : "Locksmith work requirements")}</h2><p>${this.escape(text)}${overlay ? "" : link}</p>${overlay}<p>NALA issues a certificate of course completion. Check with the relevant licensing authority before offering paid locksmith services.</p></aside>`;
+    }
+
+    renderDiscovery(screen) {
+      const selected = this.answer(screen)?.value;
+      if (this.showingFeedback(screen)) {
+        return this.feedbackPage(screen, this.title("Interesting guess...") +
+          this.marketFact(screen.market) + this.description(screen.meaning), "screen--discovery-feedback");
+      }
+      return this.shell(screen, this.title(screen.question) + this.choices(screen, selected, "choice-list--compact"), "screen--discovery");
+    }
+
+    renderBigPicture(screen) {
+      const city = `<div class="city-visual" aria-hidden="true">
+        <span class="city-visual__moon"></span><i class="building b1"></i><i class="building b2"></i><i class="building b3"></i><i class="building b4"></i><i class="building b5"></i><span class="city-visual__road"></span>
+      </div>`;
+      const body = `${city}<div class="big-message">${this.title(screen.title)}<p>${this.escape(screen.secondTitle)}</p></div><div class="screen__actions">${this.button(screen.action, "data-advance")}</div>`;
+      return this.shell(screen, body, "screen--big-picture");
+    }
+
+    renderConfidence(screen) {
+      const answer = this.answer(screen);
+      const selected = answer ? answer.value : "";
+      if (this.showingFeedback(screen)) {
+        return this.feedbackPage(screen, `
+          <p class="reveal-pre">Interesting perspective...</p>
+          <p>${this.escape(screen.revealIntro)}</p>
+          <div class="tool-visual" aria-hidden="true"><span></span></div>
+          <h2>${this.escape(screen.revealTitle)}</h2>
+          <p>${this.escape(screen.revealSupporting)}</p>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
+          <p class="closing-whisper">${this.escape(screen.closing)}</p>`, "screen--confidence-feedback");
+      }
+      const reveal = false ? `
+        <div class="confidence-reveal">
+          <p class="reveal-pre">Interesting perspective...</p>
+          <p>${this.escape(screen.revealIntro)}</p>
+          <div class="tool-visual" aria-hidden="true"><span></span></div>
+          <h2>${this.escape(screen.revealTitle)}</h2>
+          <p>${this.escape(screen.revealSupporting)}</p>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
+          <p class="closing-whisper">${this.escape(screen.closing)}</p>
+          <div class="screen__actions">${this.button(this.config.app.continueLabel, "data-advance")}</div>
+        </div>` : "";
+      const body = `${this.title(screen.title)}<h2 class="screen__question">${this.escape(screen.question)}</h2>${this.description(screen.description)}${this.choices(screen, selected)}${reveal}`;
+      return this.shell(screen, body, "screen--confidence");
+    }
+
+    renderModernLearning(screen) {
+      const answer = this.answer(screen);
+      const selected = answer ? answer.value : "";
+      if (this.showingFeedback(screen)) {
+        return this.feedbackPage(screen, `
+          <p class="reveal-pre">This preference will shape the learning pace in your roadmap.</p>
+          <h2>${this.escape(screen.revealTitle)}</h2>
+          <div class="era-visual" aria-hidden="true"><div><span class="vhs"></span></div><i></i><div><span class="phone"></span></div></div>
+          <ul class="change-list">${screen.changes.map((item) => `<li>${this.escape(item)}</li>`).join("")}</ul>
+          <strong class="future-statement">${this.escape(screen.future)}</strong>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
+          <p class="closing-whisper">${this.escape(screen.caption)}</p>`, "screen--modern-feedback");
+      }
+      const reveal = false ? `
+        <div class="modern-reveal">
+          <p class="reveal-pre">Interesting perspective...</p>
+          <h2>${this.escape(screen.revealTitle)}</h2>
+          <div class="era-visual" aria-hidden="true"><div><span class="vhs"></span></div><i></i><div><span class="phone"></span></div></div>
+          <ul class="change-list">${screen.changes.map((item) => `<li>${this.escape(item)}</li>`).join("")}</ul>
+          <strong class="future-statement">${this.escape(screen.future)}</strong>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
+          <p class="closing-whisper">${this.escape(screen.caption)}</p>
+          <div class="screen__actions">${this.button(this.config.app.continueLabel, "data-advance")}</div>
+        </div>` : "";
+      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}${reveal}`, "screen--modern");
+    }
+
+    renderMeaning(screen) {
+      const answer = this.answer(screen);
+      const selected = answer ? answer.value : "";
+      if (this.showingFeedback(screen)) {
+        return this.feedbackPage(screen, `
+          <div class="family-visual" aria-hidden="true"><span></span><i></i><b></b></div>
+          ${this.title(screen.reveal)}
+          <p class="meaning-reveal__closing">${this.escape(screen.closing)}</p>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>`, "screen--meaning-feedback");
+      }
+      const reveal = false ? `
+        <div class="meaning-reveal">
+          <h2>${this.escape(screen.reveal)}</h2>
+          <p class="meaning-reveal__closing">${this.escape(screen.closing)}</p>
+          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
+          <div class="screen__actions">${this.button(this.config.app.continueLabel, "data-advance")}</div>
+        </div>` : "";
+      const body = `<div class="family-visual" aria-hidden="true"><span></span><i></i><b></b></div>${this.title(screen.title)}${this.description(screen.description)}<h2 class="screen__question">${this.escape(screen.question)}</h2>${this.choices(screen, selected, "choice-list--compact")}${reveal}`;
+      return this.shell(screen, body, "screen--meaning");
+    }
+
+    renderRoadmapSetup(screen) {
+      const answer = this.answer(screen);
+      const selected = answer ? answer.value : "";
+      const cards = screen.dataCards.map((card) => `<article class="data-card">${this.icon(card.icon)}<div><strong>${this.escape(card.label)}</strong>${card.lines.map((line) => `<span>${this.escape(line)}</span>`).join("")}</div></article>`).join("");
+      const body = `
+        <div class="roadmap-lock" aria-hidden="true"><span></span><i></i></div>
+        ${this.title(screen.title)}
+        ${this.description(screen.description)}
+        <div class="data-grid">${cards}</div>
+        <h2 class="screen__question">${this.escape(screen.question)}</h2>
+        ${this.choices(screen, selected, "choice-list--paths")}
+        ${answer ? `<div class="screen__actions">${this.button(screen.action, "data-build-roadmap", "primary-button--wide")}</div>` : ""}`;
+      return this.shell(screen, body, "screen--roadmap-setup");
+    }
+
+    renderRoadmap(screen) {
+      const roadmap = this.buildRoadmap();
+      const echo = this.answer(this.config.screens[20])?.label;
+      const narrative = roadmap.scores.secondary ? "" : this.config.profiles[roadmap.scores.primary];
+      return this.shell(screen, `
+        <div class="roadmap-heading"><p>${this.escape(roadmap.path.label)} · ${this.escape(roadmap.path.hours)}</p>${this.title(screen.title)}${this.description(screen.subhead)}</div>
+        <p class="chart-caption">${this.escape(screen.metric)}</p>
+        <p data-roadmap-status class="roadmap-status" aria-hidden="true"></p>
+        ${this.roadmapChart(roadmap)}
+        <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"></article>
+        ${echo ? `<p>You chose ${this.escape(echo)}.</p>` : ""}
+        ${narrative ? this.description(narrative) : ""}
+        ${roadmap.scores.confidenceSupport ? this.description(this.config.confidenceCopy) : ""}
+        ${this.description(screen.rangeFraming)}
+        <p><strong>How this roadmap was calculated</strong></p><p>${this.escape(screen.methodology)}</p>
+        <p class="legal-note">${this.escape(screen.disclaimer)}</p>
+        ${this.workRequirements()}
+        <div class="screen__actions roadmap-next">${this.button(screen.action, "data-advance data-roadmap-next hidden")}</div>`, "screen--roadmap screen--roadmap-result");
+    }
+
+    presentRoadmap(screen, replay) {
+      const model = this.buildRoadmap();
+      const config = this.config.roadmap;
+      const card = this.main.querySelector("[data-roadmap-card]");
+      const heading = this.main.querySelector("[data-roadmap-status]");
+      const next = this.main.querySelector("[data-roadmap-next]");
+      const line = this.main.querySelector("[data-roadmap-line]");
+      const dot = this.main.querySelector("[data-roadmap-dot]");
+      const band = this.main.querySelector("[data-roadmap-band]");
+      const length = line.getTotalLength();
+      const progress = (fraction) => {
+        line.style.strokeDashoffset = String(1 - fraction);
+        const point = line.getPointAtLength(length * fraction);
+        dot.setAttribute("cx", point.x);
+        dot.setAttribute("cy", point.y);
+      };
+      const labels = {1:"Training foundation",4:"Early progress",8:"Building consistency",12:"Estimated monthly range"};
+      const milestone = (month, track) => {
+        const value = month === 12 ? model.bounds.map((amount) => this.money(amount)).join("–") + "/mo"
+          : month === 1 ? "" : this.money(Math.round(model.values[month - 1] / 100) * 100) + "/mo";
+        card.innerHTML = `<span>Month ${month}</span><h2>${labels[month]}</h2>${value ? `<strong>${this.escape(value)}</strong>` : ""}`;
+        this.main.querySelector(`[data-month-marker="${month}"]`)?.classList.add("is-visible");
+        if (track) this.track("roadmap_milestone_viewed", {month});
+      };
+      const finish = (track) => {
+        progress(1);
+        milestone(12, track);
+        band.classList.add("is-visible");
+        next.hidden = false;
+        heading.textContent = "";
+        this.state.roadmapRevealed = true;
+        this.persist();
+        if (track) this.track("roadmap_build_completed");
+      };
+      if (!replay) this.track("roadmap_build_started");
+      if (replay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        [1,4,8].forEach((month) => milestone(month, !replay));
+        finish(!replay);
+        return;
+      }
+      progress(0);
+      milestone(1, true);
+      heading.textContent = screen.loadingSteps[0];
+      screen.loadingSteps.slice(1).forEach((step,index) => this.later(() => { heading.textContent = step; }, 350 * (index + 1)));
+      const start = performance.now();
+      const seen = new Set();
+      const frame = (now) => {
+        if (!line.isConnected) return;
+        const elapsed = now - start;
+        const fraction = Math.max(0, Math.min(1, (elapsed - 1400) / (config.milestones[12] - 1400)));
+        progress(fraction);
+        for (const month of [4,8]) {
+          const marker = this.main.querySelector(`[data-month-marker="${month}"]`);
+          if (!seen.has(month) && Number(dot.getAttribute("cx")) >= Number(marker.dataset.x)) {
+            seen.add(month);
+            milestone(month, true);
+          }
+        }
+        if (elapsed >= config.duration) finish(true);
+        else window.requestAnimationFrame(frame);
+      };
+      window.requestAnimationFrame(frame);
+    }
+
+    deriveScores(pacingOnly = false) {
+      const totals = Array(12).fill(0);
+      const maxima = Array(12).fill(0);
+      const signals = Array(12).fill(0);
+      for (const screen of this.config.screens) {
+        if (screen.questionId === "Q18" || (pacingOnly && ["S05","S16"].includes(screen.id))) continue;
+        const option = this.option(screen, this.answer(screen)?.value);
+        if (!option?.score) continue;
+        option.score.forEach((value, index) => {
+          totals[index] += value;
+          maxima[index] += Math.max(...screen.options.map((choice) => choice.score?.[index] || 0));
+          if (value > 0) signals[index] += 1;
+        });
+      }
+      const axes = ["BUSINESS","CAREER_CHANGE","SIDE_INCOME","EMPLOYMENT"];
+      const signal = (screen, axis) => this.option(screen, this.answer(screen)?.value)?.score?.[axis] || 0;
+      const diagnostics = this.config.screens.filter((screen) => screen.questionId !== "Q18").reverse();
+      const workPath = this.answer(this.config.screens[20])?.value;
+      const preferences = workPath === "side" ? [2] : workPath === "full" ? [1,3] : [];
+      const compare = (a,b) => totals[b] - totals[a] ||
+        signal(this.config.screens[18],b) - signal(this.config.screens[18],a) ||
+        (diagnostics.map((screen) => signal(screen,b) - signal(screen,a)).find(Boolean) || 0);
+      const order = [0,1,2,3].sort((a,b) => compare(a,b) ||
+        Number(preferences.includes(b)) - Number(preferences.includes(a)) ||
+        Number(b === 2) - Number(a === 2));
+      const themes = ["INCOME","OWNERSHIP","SECURITY","FAMILY","FRESH_START","MOMENTUM"];
+      const themeIndex = [6,7,8,9,10,11].sort(compare)[0];
+      const normalized = (index) => totals[index] / (maxima[index] || 1);
+      const gate = this.config.score;
+      const primary = totals[order[0]] ? axes[order[0]] : "SIDE_INCOME";
+      const gap = totals[order[0]] ? (totals[order[0]]-totals[order[1]])/totals[order[0]] : 0;
+      const confidence = gap > .15 ? "HIGH" : gap >= .08 ? "MEDIUM" : "LOW";
+      return {primary, confidence, secondary: totals[order[0]] && (totals[order[0]]-totals[order[1]])/totals[order[0]] <= .08 ? axes[order[1]] : null, theme:themes[themeIndex-6],
+        fastTrack:normalized(4)>=gate.fast && signals[4]>=gate.minSignals,
+        confidenceSupport:normalized(5)>=gate.confidence && signals[5]>=gate.minSignals};
+    }
+
+    buildRoadmap() {
+      const config = this.config.roadmap;
+      const key = this.answer(this.config.screens[20])?.value;
+      const path = config.paths[key];
+      const position = (screen) => {
+        const answer = this.answer(screen);
+        const index = screen.options.findIndex((choice) => choice.value === answer?.value);
+        if (index < 0) return .5;
+        if (screen.questionId === "Q07") return index < 3 ? screen.options[index].score[4] / 3 : 0;
+        return screen.options[index].score[4] / Math.max(...screen.options.map((option) => option.score[4]));
+      };
+      const inputs = [6,5,7,16].map((index) => position(this.config.screens[index]));
+      const readiness = inputs.reduce((sum, input, index) => sum + input * config.readinessWeights[index], 0);
+      const [min,max] = path.bounds;
+      const center = min + (max-min)*readiness;
+      const bounds = [Math.max(min, Math.round(center * .9 / 100) * 100), Math.min(max, Math.round(center * 1.1 / 100) * 100)];
+      const scores = this.deriveScores();
+      const multiplier = this.deriveScores(true).fastTrack ? config.rampMultiplier.fast : readiness < config.lowerThreshold ? config.rampMultiplier.lower : config.rampMultiplier.standard;
+      const values = config.ramp.map((value,index) => {
+        const last = config.ramp.length - 1;
+        if (index === last) return center;
+        const virtual = Math.min(last,index*multiplier);
+        const lower = Math.floor(virtual);
+        return center * (config.ramp[lower] + (config.ramp[Math.min(last,lower+1)]-config.ramp[lower])*(virtual-lower));
+      });
+      return {path, values, bounds, scores, modelVersion:this.config.version};
+    }
+
+    roadmapChart(model) {
+      const width = 640, height = 230, left = 22, right = 110, bottom = 183, top = 15;
+      const ceiling = model.path.bounds[1] * 1.12;
+      const y = (value) => bottom - value / ceiling * (bottom-top);
+      const points = model.values.map((value,index) => [left + index*(width-left-right)/11, y(value)]);
+      const curve = points.reduce((path, point, index) => {
+        if (index === 0) return `M ${point.join(" ")}`;
+        const last = points[index-1];
+        const middle = (last[0]+point[0])/2;
+        return `${path} C ${middle} ${last[1]}, ${middle} ${point[1]}, ${point.join(" ")}`;
+      }, "");
+      const grid = [.25,.5,.75,1].map((fraction) => `<line class="chart-gridline" x1="${left}" x2="${width-28}" y1="${y(ceiling*fraction)}" y2="${y(ceiling*fraction)}"/>`).join("");
+      const markers = [1,4,8,12].map((month) => {
+        const [x,pointY] = points[month-1];
+        return `<g class="roadmap-marker" data-month-marker="${month}" data-x="${x}"><circle cx="${x}" cy="${pointY}" r="5"/><text x="${x}" y="${height-13}" text-anchor="${month===1?"start":"middle"}">Month ${month}</text></g>`;
+      }).join("");
+      return `<div class="roadmap-chart" role="img" aria-label="Illustrative 12-month service revenue roadmap. Milestones at months 1, 4, 8 and 12."><svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grid}
+        <rect class="roadmap-band" data-roadmap-band x="${points[11][0]-14}" y="${y(model.bounds[1])}" width="78" height="${y(model.bounds[0])-y(model.bounds[1])}"/>
+        <path class="chart-line" data-roadmap-line pathLength="1" d="${curve}" style="stroke-dasharray:1;stroke-dashoffset:1"/>${markers}
+        <circle class="roadmap-dot" data-roadmap-dot r="6" cx="${points[0][0]}" cy="${points[0][1]}"/></svg></div>`;
+    }
+
+    money(value) {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+    }
+
+    renderBrandReveal(screen) {
+      const visual = `<div class="future-collage" aria-hidden="true"><span class="future-card certificate">✓</span><span class="future-card car-key"></span><span class="future-card family"></span><span class="future-card boarding"></span><span class="future-card house-key"></span></div>`;
+      const body = `${visual}${this.title(screen.title)}<h2 class="screen__title screen__title--second">${this.escape(screen.secondTitle)}</h2>${this.description(screen.description)}<div class="brand-promise"><strong>NALA</strong><p>${this.escape(screen.support)}</p></div><p class="ready-line">${this.escape(screen.transition)}</p><div class="screen__actions">${this.button(screen.action, "data-advance")}</div>`;
+      return this.shell(screen, body, "screen--brand-reveal");
+    }
+
+    renderFinal(screen) {
+      const included = screen.included.map((item) => `<li><span aria-hidden="true">✓</span>${this.escape(item)}</li>`).join("");
+      const residence = this.answer(this.config.screens[19])?.residenceState;
+      const enrollmentMessage = this.config.enrollment[residence] === "HOLD" ? "Course enrollment is not currently available in Louisiana. You can still view your Personal Roadmap." : "You can explore your Personal Roadmap. Course enrollment in your state is currently under review.";
+      const assurances = screen.assurances.map((item) => `<li>${this.escape(item)}</li>`).join("");
+      const body = `
+        <div class="final-key" aria-hidden="true"><span></span></div>
+        ${this.title(screen.title)}
+        ${this.description(screen.description)}
+        ${screen.roadmapReady ? `<div class="final-divider"><span></span><strong>${this.escape(screen.roadmapReady)}</strong><span></span></div>` : ""}
+        <ul class="included-list">${included}</ul>
+        <div class="screen__actions">${this.button(screen.action, "data-final-cta", "primary-button--final")}</div>
+        <p data-enrollment-status tabindex="-1" role="status" hidden>${this.escape(enrollmentMessage)}</p>
+        <button type="button" class="text-button" data-back-roadmap hidden>Back to My Roadmap</button>
+        <p class="final-closing">${this.escape(screen.closing)}</p>
+        <ul class="assurances">${assurances}</ul>`;
+      return this.shell(screen, body, "screen--final");
+    }
+
+    icon(name) {
+      const icons = {
+        vehicle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 16-1 2v2h2l1-2h10l1 2h2v-2l-1-2-2-7H7l-2 7Z"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>',
+        home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9h-6v-6H9v6H3v-9Z"/></svg>',
+        chart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>',
+        clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+      };
+      return `<span class="data-card__icon">${icons[name] || icons.chart}</span>`;
+    }
+
+    escape(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  }
+
+  async function boot() {
+    const root = document.querySelector("[data-advisor]");
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+    try {
+      const response = await fetch(new URL("config/funnel.v4.1.json", document.baseURI));
+      if (!response.ok) throw new Error("Funnel configuration unavailable");
+      window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
+    } catch (error) {
+      root.querySelector("[data-main]").textContent = "The assessment is temporarily unavailable. Please reload to try again.";
+      console.error(error);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+}());

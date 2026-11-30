@@ -1,0 +1,1915 @@
+{
+  "version": "4.1.0",
+  "storageKey": "nala_personal_roadmap_v41",
+  "homeUrl": "https://nalanetwork.com/",
+  "progressSteps": 23,
+  "analyticsNamespace": "nala_v4",
+  "app": {
+    "title": "NALA Personal Roadmap",
+    "chapter": "Career Advisor",
+    "continueLabel": "Continue",
+    "insightLabel": "Did you know?"
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "type": "welcome",
+      "chapter": "Your next chapter",
+      "title": "Your future may be closer than you think.",
+      "description": "Answer a few short questions and discover whether locksmithing could become your next opportunity.",
+      "supporting": "This experience takes about 3 minutes and is designed to provide a personalized assessment based on your answers.",
+      "action": "Continue",
+      "secondary": "No commitment. Just a few questions.",
+      "imageKey": "panel_s01"
+    },
+    {
+      "id": "S02",
+      "type": "dob",
+      "chapter": "Getting to know you",
+      "key": "dob_eligibility",
+      "title": "What is your date of birth?",
+      "description": "We use this only to confirm eligibility and personalize your assessment.",
+      "adultMessage": "Age eligibility confirmed.",
+      "minorMessage": "You must be at least 18 to continue.",
+      "minorAction": "Return Home",
+      "imageKey": "panel_s02",
+      "questionId": "Q01",
+      "step": "Question 1 of 18",
+      "underage": "You must be at least 18 to continue."
+    },
+    {
+      "id": "S03",
+      "type": "guidedChoice",
+      "chapter": "Your starting point",
+      "key": "employment_status",
+      "selectionEvent": "employment_selected",
+      "title": "Which option best describes your current situation?",
+      "description": "",
+      "insight": "",
+      "options": [
+        {
+          "value": "s03_a01",
+          "label": "I work full-time",
+          "score": [
+            1,
+            2,
+            4,
+            1,
+            0,
+            0,
+            3,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "response": "Your current job does not have to disappear for you to build another option."
+        },
+        {
+          "value": "s03_a02",
+          "label": "I work part-time",
+          "score": [
+            1,
+            2,
+            4,
+            2,
+            2,
+            0,
+            3,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "response": "Your schedule may give you flexibility to build a new skill progressively."
+        },
+        {
+          "value": "s03_a03",
+          "label": "I’m self-employed",
+          "score": [
+            4,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2,
+            4,
+            1,
+            1,
+            0,
+            2
+          ],
+          "response": "Independent work is already familiar territory for you."
+        },
+        {
+          "value": "s03_a04",
+          "label": "I’m a student",
+          "score": [
+            1,
+            3,
+            2,
+            4,
+            3,
+            0,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3
+          ],
+          "response": "A practical skill can become one of several professional options you build from here."
+        },
+        {
+          "value": "s03_a05",
+          "label": "I’m retired",
+          "score": [
+            0,
+            0,
+            4,
+            0,
+            1,
+            0,
+            2,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "response": "A flexible practical skill can create activity, purpose and optional supplemental earning opportunities without requiring a full career replacement."
+        },
+        {
+          "value": "s03_a06",
+          "label": "I’m currently between jobs",
+          "score": [
+            1,
+            4,
+            2,
+            4,
+            3,
+            0,
+            4,
+            1,
+            4,
+            2,
+            4,
+            3
+          ],
+          "response": "A transition can also be a moment to explore a practical new direction."
+        }
+      ],
+      "imageKey": "panel_s03",
+      "questionId": "Q02",
+      "step": "Question 2 of 18",
+      "question": "Which option best describes your current situation?"
+    },
+    {
+      "id": "S04",
+      "type": "guidedChoice",
+      "chapter": "What matters most",
+      "key": "primary_motivation",
+      "selectionEvent": "motivation_selected",
+      "title": "If you could improve just ONE thing in your life right now... what would it be?",
+      "description": "Choose the answer that feels most true for you today.",
+      "options": [
+        {
+          "value": "s04_a01",
+          "label": "Earn more money",
+          "score": [
+            2,
+            2,
+            4,
+            1,
+            1,
+            0,
+            4,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "response": "Wanting to earn more is a valid goal. The question is how to build a skill that can create more options."
+        },
+        {
+          "value": "s04_a02",
+          "label": "Have more freedom and control over my time",
+          "score": [
+            4,
+            2,
+            3,
+            0,
+            1,
+            0,
+            1,
+            4,
+            1,
+            1,
+            2,
+            2
+          ],
+          "response": "More freedom often starts with having more choices."
+        },
+        {
+          "value": "s04_a03",
+          "label": "Build a more secure future",
+          "score": [
+            1,
+            2,
+            2,
+            3,
+            1,
+            0,
+            1,
+            1,
+            4,
+            2,
+            2,
+            2
+          ],
+          "response": "A practical skill can create another option for the future."
+        },
+        {
+          "value": "s04_a04",
+          "label": "Create a better life for my family",
+          "score": [
+            1,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            1,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s04_a05",
+          "label": "Learn a valuable new skill",
+          "score": [
+            1,
+            4,
+            1,
+            4,
+            2,
+            0,
+            1,
+            1,
+            4,
+            1,
+            3,
+            3
+          ],
+          "response": "A valuable skill can stay with you wherever your path goes."
+        },
+        {
+          "value": "s04_a06",
+          "label": "Start a completely new chapter in my life",
+          "score": [
+            1,
+            4,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1,
+            2,
+            1,
+            4,
+            3
+          ],
+          "response": "A fresh start can begin by learning something practical, one step at a time."
+        }
+      ],
+      "imageKey": "panel_s04",
+      "questionId": "Q03",
+      "step": "Question 3 of 18",
+      "question": "If you could improve just ONE thing in your life right now... what would it be?"
+    },
+    {
+      "id": "S05",
+      "type": "guidedChoice",
+      "chapter": "Planning your support",
+      "key": "change_concern",
+      "selectionEvent": "concern_selected",
+      "title": "What’s your biggest concern about making a change?",
+      "description": "",
+      "insight": "",
+      "options": [
+        {
+          "value": "s05_a01",
+          "label": "I don’t have enough time.",
+          "score": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            1,
+            0,
+            2,
+            2,
+            1,
+            1
+          ],
+          "response": "A realistic plan can make progress manageable."
+        },
+        {
+          "value": "s05_a02",
+          "label": "I’m afraid of investing my time and energy in the wrong direction.",
+          "score": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            4,
+            0,
+            2,
+            1
+          ],
+          "response": "Informed decisions reduce uncertainty without pretending every decision is risk-free."
+        },
+        {
+          "value": "s05_a03",
+          "label": "I don’t have any experience in this field.",
+          "score": [
+            0,
+            3,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            2,
+            0,
+            4,
+            1
+          ],
+          "response": "Experience comes after learning begins, not before."
+        },
+        {
+          "value": "s05_a04",
+          "label": "I’m not sure I’m capable of succeeding.",
+          "score": [
+            0,
+            2,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            2,
+            0,
+            3,
+            1
+          ],
+          "response": "Confidence is often built through progress and repetition."
+        },
+        {
+          "value": "s05_a05",
+          "label": "I think I may be too old to start over.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            4,
+            1
+          ],
+          "response": "Starting later does not disqualify someone from learning a practical skill."
+        },
+        {
+          "value": "s05_a06",
+          "label": "Making a big life decision feels overwhelming.",
+          "score": [
+            0,
+            2,
+            1,
+            0,
+            0,
+            4,
+            0,
+            0,
+            3,
+            0,
+            3,
+            1
+          ],
+          "response": "Big decisions become more manageable when broken into smaller steps."
+        }
+      ],
+      "imageKey": "panel_s05",
+      "questionId": "Q04",
+      "step": "Question 4 of 18",
+      "question": "What’s your biggest concern about making a change?"
+    },
+    {
+      "id": "S06",
+      "type": "guidedChoice",
+      "chapter": "Learning readiness",
+      "key": "learning_readiness",
+      "selectionEvent": "answer_selected",
+      "title": "When you decide to learn something important, what usually helps you stay committed?",
+      "description": "Choose the answer that feels most true for you.",
+      "options": [
+        {
+          "value": "s06_a01",
+          "label": "Having a clear step-by-step plan.",
+          "score": [
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s06_a02",
+          "label": "Being able to learn at my own pace.",
+          "score": [
+            0,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s06_a03",
+          "label": "Knowing exactly what I’ll achieve by the end.",
+          "score": [
+            0,
+            2,
+            0,
+            2,
+            2,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s06_a04",
+          "label": "Seeing real progress along the way.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "response": ""
+        },
+        {
+          "value": "s06_a05",
+          "label": "Knowing that support is available whenever I need it.",
+          "score": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "response": ""
+        },
+        {
+          "value": "s06_a06",
+          "label": "Being able to fit learning into my daily routine.",
+          "score": [
+            0,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            3
+          ],
+          "response": ""
+        }
+      ],
+      "imageKey": "panel_s06",
+      "questionId": "Q05",
+      "step": "Question 5 of 18",
+      "question": "When you decide to learn something important, what usually helps you stay committed?"
+    },
+    {
+      "id": "S07",
+      "type": "guidedChoice",
+      "chapter": "Your schedule",
+      "key": "available_learning_time",
+      "selectionEvent": "learning_time_selected",
+      "title": "How much time could you realistically dedicate to learning each week?",
+      "description": "",
+      "insight": "",
+      "options": [
+        {
+          "value": "s07_a01",
+          "label": "Less than 3 hours",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "response": ""
+        },
+        {
+          "value": "s07_a02",
+          "label": "3–5 hours",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "response": ""
+        },
+        {
+          "value": "s07_a03",
+          "label": "5–10 hours",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s07_a04",
+          "label": "10+ hours",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4
+          ],
+          "response": ""
+        }
+      ],
+      "imageKey": "panel_s07",
+      "questionId": "Q06",
+      "step": "Question 6 of 18",
+      "question": "How much time could you realistically dedicate to learning each week?"
+    },
+    {
+      "id": "S08",
+      "type": "guidedChoice",
+      "chapter": "Personal strengths",
+      "key": "personal_strength",
+      "selectionEvent": "answer_selected",
+      "title": "Which of these statements describes you best?",
+      "description": "Choose the statement that feels most like you.",
+      "options": [
+        {
+          "value": "s08_a01",
+          "label": "When I decide to do something, I usually don’t give up.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4
+          ],
+          "response": ""
+        },
+        {
+          "value": "s08_a02",
+          "label": "I always try to find a solution instead of giving up.",
+          "score": [
+            2,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            4
+          ],
+          "response": ""
+        },
+        {
+          "value": "s08_a03",
+          "label": "I’m willing to work hard when I know the goal is worth it.",
+          "score": [
+            0,
+            2,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2,
+            4
+          ],
+          "response": ""
+        },
+        {
+          "value": "s08_a04",
+          "label": "I enjoy improving myself and learning new things.",
+          "score": [
+            0,
+            2,
+            0,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "response": ""
+        },
+        {
+          "value": "s08_a05",
+          "label": "People can usually count on me when something is important.",
+          "score": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s08_a06",
+          "label": "I believe the right decision can completely change a person’s future.",
+          "score": [
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3
+          ],
+          "response": ""
+        }
+      ],
+      "imageKey": "panel_s08",
+      "questionId": "Q07",
+      "step": "Question 7 of 18",
+      "question": "Which of these statements describes you best?"
+    },
+    {
+      "id": "S09",
+      "imageKey": "panel_s09",
+      "questionId": "Q08",
+      "step": "Question 8 of 18",
+      "question": "Which type of work feels most natural to you?",
+      "key": "screen_09",
+      "title": "Which type of work feels most natural to you?",
+      "options": [
+        {
+          "value": "s09_a01",
+          "label": "Working independently",
+          "score": [
+            4,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            0,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s09_a02",
+          "label": "Working with a team",
+          "score": [
+            0,
+            2,
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s09_a03",
+          "label": "A mix of both",
+          "score": [
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s09_a04",
+          "label": "I’m still figuring that out",
+          "score": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "response": ""
+        }
+      ],
+      "type": "guidedChoice",
+      "description": "",
+      "insight": ""
+    },
+    {
+      "id": "S10",
+      "type": "facts",
+      "chapter": "Facts first",
+      "selectionEvent": "market_understanding_selected",
+      "title": "Before choosing a profession, start with facts.",
+      "imageKey": "panel_s10",
+      "market": {
+        "claimId": "SRC-004",
+        "value": "15,040",
+        "label": "employed locksmiths and safe repairers",
+        "source": "U.S. Bureau of Labor Statistics · May 2025",
+        "sourceUrl": "https://www.bls.gov/news.release/archives/ocwage_05152026.pdf",
+        "verifiedOn": "2026-11-30",
+        "unit": "employees",
+        "measurementPeriod": "May 2025",
+        "geography": "United States",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "id": "S11",
+      "type": "discovery",
+      "chapter": "It starts at home",
+      "key": "residential_guess",
+      "selectionEvent": "market_guess_selected",
+      "title": "Every profession starts with understanding the market.",
+      "description": "",
+      "question": "If you had to guess... how many housing units are there in the United States?",
+      "options": [
+        {
+          "value": "s11_a01",
+          "label": "Around 72 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s11_a02",
+          "label": "Around 96 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s11_a03",
+          "label": "Around 118 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "meaning": "Homes contain doors, locks and access systems that need service.",
+      "imageKey": "panel_s11",
+      "questionId": "Q09",
+      "step": "Question 9 of 18",
+      "market": {
+        "claimId": "market_us_housing_units",
+        "value": "148,260,882",
+        "label": "U.S. housing units",
+        "source": "U.S. Census Bureau · July 2025",
+        "sourceUrl": "https://www.census.gov/quickfacts/fact/table/US/PST045222",
+        "verifiedOn": "2026-11-30",
+        "unit": "housing units",
+        "measurementPeriod": "July 1, 2025",
+        "geography": "United States",
+        "status": "VERIFIED"
+      }
+    },
+    {
+      "id": "S12",
+      "type": "discovery",
+      "chapter": "Vehicle market",
+      "key": "vehicle_guess",
+      "selectionEvent": "market_guess_selected",
+      "question": "If you had to guess... how many registered vehicles are there in the United States?",
+      "options": [
+        {
+          "value": "s12_a01",
+          "label": "Around 65 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s12_a02",
+          "label": "Around 120 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s12_a03",
+          "label": "Around 180 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "meaning": "",
+      "imageKey": "panel_s12",
+      "questionId": "Q10",
+      "step": "Question 10 of 18",
+      "market": {
+        "claimId": "market_us_registered_vehicles",
+        "value": "297,525,836",
+        "label": "registered motor vehicles",
+        "source": "Federal Highway Administration · 2024",
+        "sourceUrl": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/highway_statistics_2024_vm1.pdf",
+        "verifiedOn": "2026-11-30",
+        "unit": "motor vehicles",
+        "measurementPeriod": "2024",
+        "geography": "United States",
+        "status": "VERIFIED"
+      },
+      "description": ""
+    },
+    {
+      "id": "S13",
+      "type": "discovery",
+      "chapter": "Hotels",
+      "key": "hotel_guess",
+      "selectionEvent": "market_guess_selected",
+      "question": "If you had to guess... how many hotel rooms are there in the United States?",
+      "options": [
+        {
+          "value": "s13_a01",
+          "label": "Around 900,000",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s13_a02",
+          "label": "Around 2.4 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s13_a03",
+          "label": "Around 3.8 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "meaning": "Hotels continuously manage access.",
+      "imageKey": "panel_s13",
+      "questionId": "Q11",
+      "step": "Question 11 of 18",
+      "market": {
+        "claimId": "market_us_hotel_rooms",
+        "value": "About 5.7 million",
+        "label": "U.S. hotel guest rooms",
+        "source": "American Hotel & Lodging Association · 2024 data",
+        "sourceUrl": "https://www.ahla.com/2025impact",
+        "verifiedOn": "2026-11-30",
+        "unit": "guest rooms",
+        "measurementPeriod": "2024",
+        "geography": "United States",
+        "status": "VERIFIED"
+      },
+      "description": ""
+    },
+    {
+      "id": "S14",
+      "type": "discovery",
+      "chapter": "Commercial & institutions",
+      "key": "commercial_guess",
+      "selectionEvent": "market_guess_selected",
+      "question": "If you had to guess... how many commercial buildings are there in the United States?",
+      "options": [
+        {
+          "value": "s14_a01",
+          "label": "Around 800,000",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s14_a02",
+          "label": "Around 2.1 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s14_a03",
+          "label": "Around 3.7 million",
+          "score": null,
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "meaning": "",
+      "imageKey": "panel_s14",
+      "questionId": "Q12",
+      "step": "Question 12 of 18",
+      "market": {
+        "claimId": "market_us_commercial_buildings",
+        "value": "About 5.9 million",
+        "label": "U.S. commercial buildings",
+        "source": "U.S. Energy Information Administration · 2018 survey",
+        "sourceUrl": "https://www.eia.gov/energyexplained/use-of-energy/commercial-buildings.php",
+        "verifiedOn": "2026-11-30",
+        "unit": "buildings",
+        "measurementPeriod": "2018",
+        "geography": "United States",
+        "status": "VERIFIED"
+      },
+      "description": ""
+    },
+    {
+      "id": "S15",
+      "type": "bigPicture",
+      "chapter": "The big picture",
+      "title": "YOU SEE A CITY.",
+      "secondTitle": "WE SEE AN ECONOMY.",
+      "action": "Continue",
+      "imageKey": "panel_s15"
+    },
+    {
+      "id": "S16",
+      "type": "confidence",
+      "chapter": "Confidence building",
+      "key": "starting_challenge",
+      "selectionEvent": "confidence_answer_selected",
+      "title": "Every professional starts somewhere.",
+      "question": "Every professional starts somewhere. What do you think was the biggest challenge for most locksmiths when they first started?",
+      "description": "",
+      "options": [
+        {
+          "value": "s16_a01",
+          "label": "Learning the technical skills.",
+          "score": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            2,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s16_a02",
+          "label": "Starting without any previous experience.",
+          "score": [
+            0,
+            3,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            2,
+            0,
+            4,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s16_a03",
+          "label": "Finding enough time to learn.",
+          "score": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            2,
+            1,
+            0,
+            2,
+            2,
+            1,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s16_a04",
+          "label": "Believing they could actually do it.",
+          "score": [
+            0,
+            2,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            2,
+            1,
+            3,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s16_a05",
+          "label": "I think many of them probably already felt it fit them.",
+          "score": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "revealIntro": "You don’t need to begin with experience. You begin by learning one tool, one skill, and one step at a time.",
+      "revealTitle": "Sometimes it starts with something as simple as a screwdriver.",
+      "revealSupporting": "Everything else is learned step by step with the right guidance.",
+      "insight": "",
+      "closing": "",
+      "imageKey": "panel_s16",
+      "questionId": "Q13",
+      "step": "Question 13 of 18"
+    },
+    {
+      "id": "S17",
+      "type": "modernLearning",
+      "chapter": "Modern learning",
+      "key": "learning_experience",
+      "selectionEvent": "learning_preference_selected",
+      "title": "If you had to guess... which learning experience feels more natural in today’s world?",
+      "description": "",
+      "options": [
+        {
+          "value": "s17_a01",
+          "label": "Learning in a classroom at fixed times.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s17_a02",
+          "label": "Learning mainly from books and printed manuals.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s17_a03",
+          "label": "Learning from home, at your own pace, whenever it fits your schedule.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            3
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s17_a04",
+          "label": "Being able to replay lessons until you feel completely confident.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            2
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s17_a05",
+          "label": "Everyone learns differently, but flexibility matters more than ever.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            4
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "revealTitle": "The world has already changed.",
+      "changes": [
+        "Movies moved to streaming.",
+        "Banking moved to our phones.",
+        "Even our wallets became digital.",
+        "Professional learning changed too."
+      ],
+      "future": "Welcome to 2028.",
+      "insight": "Learning no longer has to fit your life. Modern learning fits around your life.",
+      "caption": "",
+      "imageKey": "panel_s17",
+      "questionId": "Q14",
+      "step": "Question 14 of 18",
+      "question": "If you had to guess... which learning experience feels more natural in today’s world?",
+      "reveal": "The world has already changed. Movies → streaming. Banking → phones. Wallets → digital. Professional learning changed too. Welcome to 2028."
+    },
+    {
+      "id": "S18",
+      "type": "meaning",
+      "chapter": "Your future",
+      "key": "service_call_feeling",
+      "selectionEvent": "future_feeling_selected",
+      "title": "Imagine this...",
+      "description": "Imagine this... A family you’ve never met is waiting for someone they can trust. A few minutes later... they’re smiling because you showed up.",
+      "question": "How do you think you would feel after helping a family like this?",
+      "options": [
+        {
+          "value": "s18_a01",
+          "label": "Proud.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            2,
+            3
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s18_a02",
+          "label": "Relieved.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3,
+            1,
+            1
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s18_a03",
+          "label": "More confident.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            4
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s18_a04",
+          "label": "Ready for the next service call.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            1,
+            4
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "s18_a05",
+          "label": "All of the above.",
+          "score": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3
+          ],
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "reveal": "The first service call rarely changes your life overnight. But it often changes the way you see yourself.",
+      "closing": "Helping a family... and driving home knowing you made a difference — and got paid for it.",
+      "imageKey": "panel_s18",
+      "questionId": "Q15",
+      "step": "Question 15 of 18"
+    },
+    {
+      "id": "S19",
+      "type": "guidedChoice",
+      "chapter": "Your goal",
+      "key": "primary_profile",
+      "selectionEvent": "profile_selected",
+      "title": "If this path works well for you, what would success look like first?",
+      "description": "",
+      "insight": "",
+      "options": [
+        {
+          "value": "s19_a01",
+          "label": "Earning extra income",
+          "score": [
+            1,
+            1,
+            4,
+            0,
+            0,
+            0,
+            4,
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s19_a02",
+          "label": "Building a new career",
+          "score": [
+            1,
+            4,
+            0,
+            4,
+            0,
+            0,
+            2,
+            1,
+            4,
+            0,
+            4,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s19_a03",
+          "label": "Working for myself",
+          "score": [
+            4,
+            1,
+            2,
+            0,
+            0,
+            0,
+            2,
+            4,
+            1,
+            0,
+            2,
+            3
+          ],
+          "response": ""
+        },
+        {
+          "value": "s19_a04",
+          "label": "Creating more stability",
+          "score": [
+            0,
+            2,
+            1,
+            4,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1,
+            2
+          ],
+          "response": ""
+        },
+        {
+          "value": "s19_a05",
+          "label": "Having more freedom",
+          "score": [
+            4,
+            2,
+            3,
+            0,
+            0,
+            0,
+            2,
+            4,
+            1,
+            0,
+            2,
+            3
+          ],
+          "response": ""
+        }
+      ],
+      "imageKey": "panel_s19",
+      "questionId": "Q16",
+      "step": "Question 16 of 18",
+      "question": "If this path works well for you, what would success look like first?"
+    },
+    {
+      "id": "S20",
+      "imageKey": "panel_s20",
+      "questionId": "Q17",
+      "step": "Question 17 of 18",
+      "question": "Which state are you planning to work in as a locksmith?",
+      "key": "screen_20",
+      "title": "Which state are you planning to work in as a locksmith?",
+      "type": "location",
+      "chapter": "Your planned work location",
+      "residence": "Where do you currently live? (Optional)",
+      "locality": "What city or county are you planning to work in? (Optional)",
+      "action": "Continue"
+    },
+    {
+      "id": "S21",
+      "type": "roadmapSetup",
+      "chapter": "Your Personal Roadmap",
+      "key": "preferred_work_path",
+      "selectionEvent": "work_path_selected",
+      "title": "Earlier, you shared what matters most to you. Now let's build your Personal Roadmap.",
+      "description": "Earlier, you shared what matters most to you. Now let’s turn those goals into your Personal Roadmap.",
+      "dataCards": [],
+      "question": "Everyone’s journey is different. Which path feels most like the future you want to build?",
+      "options": [
+        {
+          "value": "side",
+          "label": "Side Income — 5–10 hours/week",
+          "score": [
+            1,
+            1,
+            4,
+            0,
+            1,
+            0,
+            4,
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          "answerId": "s21_a01",
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced — 10–20 hours/week",
+          "score": [
+            2,
+            2,
+            3,
+            2,
+            3,
+            0,
+            3,
+            2,
+            3,
+            0,
+            0,
+            3
+          ],
+          "answerId": "s21_a02",
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        },
+        {
+          "value": "full",
+          "label": "Full Time — 20+ hours/week",
+          "score": [
+            3,
+            4,
+            0,
+            4,
+            4,
+            0,
+            3,
+            3,
+            4,
+            0,
+            0,
+            4
+          ],
+          "answerId": "s21_a03",
+          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+        }
+      ],
+      "action": "Build My Personal Roadmap",
+      "imageKey": "panel_s21",
+      "questionId": "Q18",
+      "step": "Question 18 of 18"
+    },
+    {
+      "id": "S22",
+      "type": "roadmap",
+      "chapter": "Your Personal Roadmap",
+      "title": "Your Personal Roadmap",
+      "loadingSteps": [
+        "Building Your Personal Roadmap…",
+        "Reviewing your goals…",
+        "Matching your preferred work path…",
+        "Creating your roadmap…"
+      ],
+      "disclaimer": "Individual results vary. Estimates are illustrative and are not guarantees of income, customers, employment or business performance.",
+      "action": "See What Comes Next",
+      "imageKey": "panel_s22",
+      "metric": "Estimated Monthly Service Revenue",
+      "subhead": "Based on the goals, preferences and work path you shared with us.",
+      "methodology": "Your Personal Roadmap is an illustrative estimate based on the information you provided, your selected work path, and documented industry assumptions. Estimated monthly service revenue is gross revenue before expenses and taxes.",
+      "rangeFraming": "Your roadmap shows an illustrative range based on your selected path and planning assumptions."
+    },
+    {
+      "id": "S23",
+      "type": "brandReveal",
+      "chapter": "NALA",
+      "title": "Your future is already waiting.",
+      "secondTitle": "We’re just here to help you unlock it.",
+      "description": "You bring the decision to move forward. NALA provides the training structure and guidance behind it.",
+      "support": "NALA’s training program is designed to teach locksmithing step by step, from foundational knowledge to practical professional skills.",
+      "action": "Continue",
+      "transition": "",
+      "imageKey": "panel_s23"
+    },
+    {
+      "id": "S24",
+      "type": "final",
+      "chapter": "Your decision",
+      "title": "Are you ready?",
+      "description": "You’ve seen the opportunity. You’ve built your roadmap. Now the next step is deciding whether you want to begin.",
+      "roadmapReady": "",
+      "included": [],
+      "action": "Yes, I’m Ready",
+      "closing": "Start with the training. Build the skill step by step.",
+      "assurances": [],
+      "imageKey": "panel_s24"
+    }
+  ],
+  "roadmap": {
+    "weighted_service_value": 225,
+    "sensitivity_low": 190,
+    "sensitivity_high": 260,
+    "readinessWeights": [
+      0.45,
+      0.3,
+      0.15,
+      0.1
+    ],
+    "ramp": [
+      0,
+      0.08,
+      0.18,
+      0.3,
+      0.42,
+      0.55,
+      0.66,
+      0.76,
+      0.84,
+      0.9,
+      0.95,
+      1
+    ],
+    "rampMultiplier": {
+      "lower": 0.86,
+      "standard": 1,
+      "fast": 1.13
+    },
+    "milestones": {
+      "1": 0,
+      "4": 2350,
+      "8": 3400,
+      "12": 4450
+    },
+    "duration": 5000,
+    "paths": {
+      "side": {
+        "label": "Side Income",
+        "hours": "5–10 hours/week",
+        "bounds": [
+          3000,
+          4500
+        ]
+      },
+      "balanced": {
+        "label": "Balanced",
+        "hours": "10–20 hours/week",
+        "bounds": [
+          5000,
+          7500
+        ]
+      },
+      "full": {
+        "label": "Full Time",
+        "hours": "20+ hours/week",
+        "bounds": [
+          8000,
+          12000
+        ]
+      }
+    },
+    "lowerThreshold": 0.4
+  },
+  "stateNames": {
+    "AL": "Alabama",
+    "AK": "Alaska",
+    "AZ": "Arizona",
+    "AR": "Arkansas",
+    "CA": "California",
+    "CO": "Colorado",
+    "CT": "Connecticut",
+    "DE": "Delaware",
+    "FL": "Florida",
+    "GA": "Georgia",
+    "HI": "Hawaii",
+    "ID": "Idaho",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "KY": "Kentucky",
+    "LA": "Louisiana",
+    "ME": "Maine",
+    "MD": "Maryland",
+    "MA": "Massachusetts",
+    "MI": "Michigan",
+    "MN": "Minnesota",
+    "MS": "Mississippi",
+    "MO": "Missouri",
+    "MT": "Montana",
+    "NE": "Nebraska",
+    "NV": "Nevada",
+    "NH": "New Hampshire",
+    "NJ": "New Jersey",
+    "NM": "New Mexico",
+    "NY": "New York",
+    "NC": "North Carolina",
+    "ND": "North Dakota",
+    "OH": "Ohio",
+    "OK": "Oklahoma",
+    "OR": "Oregon",
+    "PA": "Pennsylvania",
+    "RI": "Rhode Island",
+    "SC": "South Carolina",
+    "SD": "South Dakota",
+    "TN": "Tennessee",
+    "TX": "Texas",
+    "UT": "Utah",
+    "VT": "Vermont",
+    "VA": "Virginia",
+    "WA": "Washington",
+    "WV": "West Virginia",
+    "WI": "Wisconsin",
+    "WY": "Wyoming"
+  },
+  "stateRules": {
+    "state": [
+      "AL",
+      "CA",
+      "CT",
+      "IL",
+      "LA",
+      "MD",
+      "NJ",
+      "NC",
+      "OK",
+      "OR",
+      "TX",
+      "VA"
+    ],
+    "county": [
+      "NE",
+      "NV"
+    ],
+    "local": [
+      "NY"
+    ],
+    "reviewed": [
+      "TN"
+    ],
+    "verifiedOn": "2026-11-30",
+    "reviewDue": "2027-05-30",
+    "sources": {
+      "NV": "https://www.leg.state.nv.us/NRs/NRS-655.html"
+    },
+    "localities": {
+      "NY": {
+        "label": "New York City",
+        "id": "NYC",
+        "effective": "2027-05-31",
+        "currentSource": "https://portal.311.nyc.gov/article/?kanumber=KA-01809",
+        "transitionSource": "https://www.nyc.gov/site/dca/businesses/licenses-new-local-laws.page",
+        "current": "New York City currently requires a locksmith license for covered work. The city’s licensing rules change on May 31, 2027.",
+        "later": "New York City has announced a transition to a Locksmith Business license. Check the city’s current requirements."
+      },
+      "NV": {
+        "label": "Unincorporated Clark County",
+        "id": "UNINCORPORATED_CLARK_COUNTY",
+        "currentSource": "https://www.clarkcountynv.gov/business/doing_business_with_clark_county/divisions/regulated_business/regulated-license-guide",
+        "current": "An additional Clark County regulated business license may apply in unincorporated Clark County. Confirm the licensing jurisdiction for your planned work."
+      }
+    }
+  },
+  "score": {
+    "fast": 0.65,
+    "confidence": 0.6,
+    "minSignals": 2
+  },
+  "enrollment": {
+    "LA": "HOLD"
+  },
+  "market": {
+    "11": {
+      "claimId": "market_us_housing_units",
+      "value": "148,260,882",
+      "label": "U.S. housing units",
+      "source": "U.S. Census Bureau · July 2025",
+      "sourceUrl": "https://www.census.gov/quickfacts/fact/table/US/PST045222",
+      "verifiedOn": "2026-11-30",
+      "unit": "housing units",
+      "measurementPeriod": "July 1, 2025",
+      "geography": "United States",
+      "status": "VERIFIED"
+    },
+    "12": {
+      "claimId": "market_us_registered_vehicles",
+      "value": "297,525,836",
+      "label": "registered motor vehicles",
+      "source": "Federal Highway Administration · 2024",
+      "sourceUrl": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/highway_statistics_2024_vm1.pdf",
+      "verifiedOn": "2026-11-30",
+      "unit": "motor vehicles",
+      "measurementPeriod": "2024",
+      "geography": "United States",
+      "status": "VERIFIED"
+    },
+    "13": {
+      "claimId": "market_us_hotel_rooms",
+      "value": "About 5.7 million",
+      "label": "U.S. hotel guest rooms",
+      "source": "American Hotel & Lodging Association · 2024 data",
+      "sourceUrl": "https://www.ahla.com/2025impact",
+      "verifiedOn": "2026-11-30",
+      "unit": "guest rooms",
+      "measurementPeriod": "2024",
+      "geography": "United States",
+      "status": "VERIFIED"
+    },
+    "14": {
+      "claimId": "market_us_commercial_buildings",
+      "value": "About 5.9 million",
+      "label": "U.S. commercial buildings",
+      "source": "U.S. Energy Information Administration · 2018 survey",
+      "sourceUrl": "https://www.eia.gov/energyexplained/use-of-energy/commercial-buildings.php",
+      "verifiedOn": "2026-11-30",
+      "unit": "buildings",
+      "measurementPeriod": "2018",
+      "geography": "United States",
+      "status": "VERIFIED"
+    },
+    "10": {
+      "claimId": "SRC-004",
+      "value": "15,040",
+      "label": "employed locksmiths and safe repairers",
+      "source": "U.S. Bureau of Labor Statistics · May 2025",
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ocwage_05152026.pdf",
+      "verifiedOn": "2026-11-30",
+      "unit": "employees",
+      "measurementPeriod": "May 2025",
+      "geography": "United States",
+      "status": "VERIFIED"
+    }
+  },
+  "profiles": {
+    "BUSINESS": "Your answers show a strong preference for independence, control, and building something you can call your own.",
+    "CAREER_CHANGE": "Your answers suggest that you may be looking for a different professional direction.",
+    "SIDE_INCOME": "Your answers suggest that flexibility matters to you.",
+    "EMPLOYMENT": "Your answers suggest that building a practical skill and creating professional stability may be especially important to you."
+  },
+  "confidenceCopy": "Step-by-Step Path. Start with the foundations and build confidence through practice."
+}
