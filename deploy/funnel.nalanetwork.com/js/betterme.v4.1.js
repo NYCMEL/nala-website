@@ -644,17 +644,17 @@
           <p class="reveal-pre">Interesting perspective...</p>
           <p>${this.escape(screen.revealIntro)}</p>
           <div class="tool-visual" aria-hidden="true"><span></span></div>
-          <h2>${this.escape(screen.revealTitle)}</h2>
-          <p>${this.escape(screen.revealSupporting)}</p>
-          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
-          <p class="closing-whisper">${this.escape(screen.closing)}</p>`, "screen--confidence-feedback");
+          ${this.title(screen.revealTitle)}
+          ${this.description(screen.revealSupporting)}
+          ${screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""}
+          ${screen.closing ? `<p class="closing-whisper">${this.escape(screen.closing)}</p>` : ""}`, "screen--confidence-feedback");
       }
       const reveal = false ? `
         <div class="confidence-reveal">
           <p class="reveal-pre">Interesting perspective...</p>
           <p>${this.escape(screen.revealIntro)}</p>
           <div class="tool-visual" aria-hidden="true"><span></span></div>
-          <h2>${this.escape(screen.revealTitle)}</h2>
+          ${this.title(screen.revealTitle)}
           <p>${this.escape(screen.revealSupporting)}</p>
           <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>
           <p class="closing-whisper">${this.escape(screen.closing)}</p>
@@ -698,8 +698,8 @@
         return this.feedbackPage(screen, `
           <div class="family-visual" aria-hidden="true"><span></span><i></i><b></b></div>
           ${this.title(screen.reveal)}
-          <p class="meaning-reveal__closing">${this.escape(screen.closing)}</p>
-          <aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>`, "screen--meaning-feedback");
+          ${this.description(screen.closing)}
+          ${screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""}`, "screen--meaning-feedback");
       }
       const reveal = false ? `
         <div class="meaning-reveal">
@@ -951,7 +951,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.3", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.4", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {

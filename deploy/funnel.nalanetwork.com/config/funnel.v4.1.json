@@ -1185,9 +1185,9 @@
           "response": "Your answer shapes your roadmap."
         }
       ],
-      "revealIntro": "You don’t need to begin with experience. You begin by learning one tool, one skill, and one step at a time.",
-      "revealTitle": "Sometimes it starts with something as simple as a screwdriver.",
-      "revealSupporting": "Everything else is learned step by step with the right guidance.",
+      "revealIntro": "You can start without experience.",
+      "revealTitle": "Start with one simple tool",
+      "revealSupporting": "Learn with guidance, step by step.",
       "insight": "",
       "closing": "",
       "imageKey": "panel_s16",
@@ -1307,7 +1307,7 @@
         "Professional learning changed too."
       ],
       "future": "Welcome to 2028.",
-      "insight": "Learning no longer has to fit your life. Modern learning fits around your life.",
+      "insight": "Learn on a schedule that fits.",
       "caption": "",
       "imageKey": "panel_s17",
       "questionId": "Q14",
@@ -1421,8 +1421,8 @@
           "response": "Your answer shapes your roadmap."
         }
       ],
-      "reveal": "The first service call rarely changes your life overnight. But it often changes the way you see yourself.",
-      "closing": "Helping a family... and driving home knowing you made a difference — and got paid for it.",
+      "reveal": "Your first call builds confidence",
+      "closing": "Help a family. Get paid for work that matters.",
       "imageKey": "panel_s18",
       "questionId": "Q15",
       "step": "Question 15 of 18"

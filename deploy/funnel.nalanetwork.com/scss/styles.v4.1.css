@@ -2373,3 +2373,17 @@ a:focus-visible {
 .feedback-page > .insight-card {
   margin-top: 1.5rem;
 }
+
+.screen--feedback .feedback-page .screen__title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.screen--feedback .feedback-page .screen__description {
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+}
+
+.screen--feedback .feedback-page .screen__actions--feedback {
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+}
