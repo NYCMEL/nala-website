@@ -229,6 +229,11 @@
 
       this.saveAnswer(screen, option);
 
+      if (screen.advanceOnSelect) {
+        this.advance();
+        return;
+      }
+
       if (screen.type === "guidedChoice") {
         this.track("dynamic_response_viewed", { answer_key: screen.key });
         this.track("insight_viewed", { answer_key: screen.key });
@@ -251,6 +256,7 @@
       event.preventDefault();
       const next = choices[(current + direction + choices.length) % choices.length];
       next.focus();
+      if (screen.advanceOnSelect) return;
       this.select(screen, next.dataset.choice);
     }
 
@@ -532,7 +538,7 @@
         return this.feedbackPage(screen, this.title(option.response) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
       }
 
-      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}${!option?.response && selected ? this.button(this.config.app.continueLabel, "data-advance") : ""}`, "screen--choice");
+      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}${!screen.advanceOnSelect && !option?.response && selected ? this.button(this.config.app.continueLabel, "data-advance") : ""}`, "screen--choice");
     }
 
     renderFacts(screen) {
@@ -935,7 +941,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.1", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.2", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {

@@ -37,7 +37,8 @@
       "imageKey": "panel_s02",
       "questionId": "Q01",
       "step": "Question 1 of 18",
-      "selectionEvent": "age_group_selected"
+      "selectionEvent": "age_group_selected",
+      "advanceOnSelect": true
     },
     {
       "id": "S03",
@@ -66,7 +67,7 @@
             1,
             1
           ],
-          "response": "Your current job does not have to disappear for you to build another option."
+          "response": "Build another option alongside your job."
         },
         {
           "value": "s03_a02",
@@ -85,7 +86,7 @@
             1,
             2
           ],
-          "response": "Your schedule may give you flexibility to build a new skill progressively."
+          "response": "Your schedule may allow gradual learning."
         },
         {
           "value": "s03_a03",
@@ -104,7 +105,7 @@
             0,
             2
           ],
-          "response": "Independent work is already familiar territory for you."
+          "response": "You already know independent work."
         },
         {
           "value": "s03_a04",
@@ -123,7 +124,7 @@
             3,
             3
           ],
-          "response": "A practical skill can become one of several professional options you build from here."
+          "response": "A practical skill opens career options."
         },
         {
           "value": "s03_a05",
@@ -142,7 +143,7 @@
             2,
             1
           ],
-          "response": "A flexible practical skill can create activity, purpose and optional supplemental earning opportunities without requiring a full career replacement."
+          "response": "Stay active, find purpose, and earn extra without changing careers."
         },
         {
           "value": "s03_a06",
@@ -161,7 +162,7 @@
             4,
             3
           ],
-          "response": "A transition can also be a moment to explore a practical new direction."
+          "response": "Use this transition to explore a new skill."
         }
       ],
       "imageKey": "panel_s03",
@@ -195,7 +196,7 @@
             0,
             1
           ],
-          "response": "Wanting to earn more is a valid goal. The question is how to build a skill that can create more options."
+          "response": "Build a skill that expands your earning options."
         },
         {
           "value": "s04_a02",
@@ -214,7 +215,7 @@
             2,
             2
           ],
-          "response": "More freedom often starts with having more choices."
+          "response": "More choices can mean more freedom."
         },
         {
           "value": "s04_a03",
@@ -233,7 +234,7 @@
             2,
             2
           ],
-          "response": "A practical skill can create another option for the future."
+          "response": "A practical skill opens new options."
         },
         {
           "value": "s04_a04",
@@ -271,7 +272,7 @@
             3,
             3
           ],
-          "response": "A valuable skill can stay with you wherever your path goes."
+          "response": "A valuable skill goes with you."
         },
         {
           "value": "s04_a06",
@@ -290,7 +291,7 @@
             4,
             3
           ],
-          "response": "A fresh start can begin by learning something practical, one step at a time."
+          "response": "Start fresh with one practical step."
         }
       ],
       "imageKey": "panel_s04",
@@ -325,7 +326,7 @@
             1,
             1
           ],
-          "response": "A realistic plan can make progress manageable."
+          "response": "A realistic plan makes progress manageable."
         },
         {
           "value": "s05_a02",
@@ -344,7 +345,7 @@
             2,
             1
           ],
-          "response": "Informed decisions reduce uncertainty without pretending every decision is risk-free."
+          "response": "Good information reduces uncertainty. Risk remains."
         },
         {
           "value": "s05_a03",
@@ -363,7 +364,7 @@
             4,
             1
           ],
-          "response": "Experience comes after learning begins, not before."
+          "response": "Experience starts with learning."
         },
         {
           "value": "s05_a04",
@@ -382,7 +383,7 @@
             3,
             1
           ],
-          "response": "Confidence is often built through progress and repetition."
+          "response": "Progress and practice build confidence."
         },
         {
           "value": "s05_a05",
@@ -401,7 +402,7 @@
             4,
             1
           ],
-          "response": "Starting later does not disqualify someone from learning a practical skill."
+          "response": "You can learn a practical skill later in life."
         },
         {
           "value": "s05_a06",
@@ -420,7 +421,7 @@
             3,
             1
           ],
-          "response": "Big decisions become more manageable when broken into smaller steps."
+          "response": "Take big decisions one step at a time."
         }
       ],
       "imageKey": "panel_s05",
@@ -902,19 +903,19 @@
           "value": "s11_a01",
           "label": "Around 72 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s11_a02",
           "label": "Around 96 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s11_a03",
           "label": "Around 118 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "meaning": "Homes contain doors, locks and access systems that need service.",
@@ -946,19 +947,19 @@
           "value": "s12_a01",
           "label": "Around 65 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s12_a02",
           "label": "Around 120 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s12_a03",
           "label": "Around 180 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "meaning": "",
@@ -991,19 +992,19 @@
           "value": "s13_a01",
           "label": "Around 900,000",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s13_a02",
           "label": "Around 2.4 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s13_a03",
           "label": "Around 3.8 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "meaning": "Hotels continuously manage access.",
@@ -1036,19 +1037,19 @@
           "value": "s14_a01",
           "label": "Around 800,000",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s14_a02",
           "label": "Around 2.1 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s14_a03",
           "label": "Around 3.7 million",
           "score": null,
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "meaning": "",
@@ -1105,7 +1106,7 @@
             2,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s16_a02",
@@ -1124,7 +1125,7 @@
             4,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s16_a03",
@@ -1143,7 +1144,7 @@
             1,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s16_a04",
@@ -1162,7 +1163,7 @@
             3,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s16_a05",
@@ -1181,7 +1182,7 @@
             0,
             3
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "revealIntro": "You don’t need to begin with experience. You begin by learning one tool, one skill, and one step at a time.",
@@ -1219,7 +1220,7 @@
             0,
             0
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s17_a02",
@@ -1238,7 +1239,7 @@
             0,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s17_a03",
@@ -1257,7 +1258,7 @@
             0,
             3
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s17_a04",
@@ -1276,7 +1277,7 @@
             0,
             2
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s17_a05",
@@ -1295,7 +1296,7 @@
             0,
             4
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "revealTitle": "The world has already changed.",
@@ -1341,7 +1342,7 @@
             2,
             3
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s18_a02",
@@ -1360,7 +1361,7 @@
             1,
             1
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s18_a03",
@@ -1379,7 +1380,7 @@
             3,
             4
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s18_a04",
@@ -1398,7 +1399,7 @@
             1,
             4
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "s18_a05",
@@ -1417,7 +1418,7 @@
             3,
             3
           ],
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "reveal": "The first service call rarely changes your life overnight. But it often changes the way you see yourself.",
@@ -1580,7 +1581,7 @@
             2
           ],
           "answerId": "s21_a01",
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "balanced",
@@ -1600,7 +1601,7 @@
             3
           ],
           "answerId": "s21_a02",
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         },
         {
           "value": "full",
@@ -1620,7 +1621,7 @@
             4
           ],
           "answerId": "s21_a03",
-          "response": "Thanks for sharing. We’ll use this to shape your roadmap."
+          "response": "Your answer shapes your roadmap."
         }
       ],
       "action": "Build My Personal Roadmap",
