@@ -1,5 +1,5 @@
 {
-  "version": "4.1.0",
+  "version": "4.1.1",
   "storageKey": "nala_personal_roadmap_v41",
   "homeUrl": "https://nalanetwork.com/",
   "progressSteps": 23,
@@ -24,18 +24,20 @@
     },
     {
       "id": "S02",
-      "type": "dob",
+      "type": "guidedChoice",
       "chapter": "Getting to know you",
-      "key": "dob_eligibility",
-      "title": "What is your date of birth?",
-      "description": "We use this only to confirm eligibility and personalize your assessment.",
-      "adultMessage": "Age eligibility confirmed.",
-      "minorMessage": "You must be at least 18 to continue.",
-      "minorAction": "Return Home",
+      "key": "age_group",
+      "title": "Select your age range",
+      "description": "This helps personalize your roadmap.",
+      "options": [
+        { "value": "16-35", "label": "16–35" },
+        { "value": "35-65", "label": "35–65" },
+        { "value": "65+", "label": "65+" }
+      ],
       "imageKey": "panel_s02",
       "questionId": "Q01",
       "step": "Question 1 of 18",
-      "underage": "You must be at least 18 to continue."
+      "selectionEvent": "age_group_selected"
     },
     {
       "id": "S03",
@@ -43,7 +45,7 @@
       "chapter": "Your starting point",
       "key": "employment_status",
       "selectionEvent": "employment_selected",
-      "title": "Which option best describes your current situation?",
+      "title": "Which best describes your current situation?",
       "description": "",
       "insight": "",
       "options": [
@@ -165,7 +167,7 @@
       "imageKey": "panel_s03",
       "questionId": "Q02",
       "step": "Question 2 of 18",
-      "question": "Which option best describes your current situation?"
+      "question": "Which best describes your current situation?"
     },
     {
       "id": "S04",
@@ -173,7 +175,7 @@
       "chapter": "What matters most",
       "key": "primary_motivation",
       "selectionEvent": "motivation_selected",
-      "title": "If you could improve just ONE thing in your life right now... what would it be?",
+      "title": "What would you most improve right now?",
       "description": "Choose the answer that feels most true for you today.",
       "options": [
         {
@@ -197,7 +199,7 @@
         },
         {
           "value": "s04_a02",
-          "label": "Have more freedom and control over my time",
+          "label": "Gain freedom and time control",
           "score": [
             4,
             2,
@@ -235,7 +237,7 @@
         },
         {
           "value": "s04_a04",
-          "label": "Create a better life for my family",
+          "label": "Build a better family life",
           "score": [
             1,
             2,
@@ -273,7 +275,7 @@
         },
         {
           "value": "s04_a06",
-          "label": "Start a completely new chapter in my life",
+          "label": "Start a new life chapter",
           "score": [
             1,
             4,
@@ -294,7 +296,7 @@
       "imageKey": "panel_s04",
       "questionId": "Q03",
       "step": "Question 3 of 18",
-      "question": "If you could improve just ONE thing in your life right now... what would it be?"
+      "question": "What would you most improve right now?"
     },
     {
       "id": "S05",
@@ -327,7 +329,7 @@
         },
         {
           "value": "s05_a02",
-          "label": "I’m afraid of investing my time and energy in the wrong direction.",
+          "label": "Choosing the wrong direction",
           "score": [
             0,
             2,
@@ -346,7 +348,7 @@
         },
         {
           "value": "s05_a03",
-          "label": "I don’t have any experience in this field.",
+          "label": "I lack experience",
           "score": [
             0,
             3,
@@ -365,7 +367,7 @@
         },
         {
           "value": "s05_a04",
-          "label": "I’m not sure I’m capable of succeeding.",
+          "label": "I may not succeed",
           "score": [
             0,
             2,
@@ -384,7 +386,7 @@
         },
         {
           "value": "s05_a05",
-          "label": "I think I may be too old to start over.",
+          "label": "I may be too old",
           "score": [
             0,
             0,
@@ -403,7 +405,7 @@
         },
         {
           "value": "s05_a06",
-          "label": "Making a big life decision feels overwhelming.",
+          "label": "Big decisions feel overwhelming",
           "score": [
             0,
             2,
@@ -432,12 +434,12 @@
       "chapter": "Learning readiness",
       "key": "learning_readiness",
       "selectionEvent": "answer_selected",
-      "title": "When you decide to learn something important, what usually helps you stay committed?",
+      "title": "What helps you stay committed to learning?",
       "description": "Choose the answer that feels most true for you.",
       "options": [
         {
           "value": "s06_a01",
-          "label": "Having a clear step-by-step plan.",
+          "label": "Following a clear step-by-step plan",
           "score": [
             0,
             0,
@@ -456,7 +458,7 @@
         },
         {
           "value": "s06_a02",
-          "label": "Being able to learn at my own pace.",
+          "label": "Learning at my own pace",
           "score": [
             0,
             0,
@@ -475,7 +477,7 @@
         },
         {
           "value": "s06_a03",
-          "label": "Knowing exactly what I’ll achieve by the end.",
+          "label": "Knowing the final outcome",
           "score": [
             0,
             2,
@@ -494,7 +496,7 @@
         },
         {
           "value": "s06_a04",
-          "label": "Seeing real progress along the way.",
+          "label": "Seeing progress along the way",
           "score": [
             0,
             0,
@@ -513,7 +515,7 @@
         },
         {
           "value": "s06_a05",
-          "label": "Knowing that support is available whenever I need it.",
+          "label": "Having support when needed",
           "score": [
             0,
             0,
@@ -532,7 +534,7 @@
         },
         {
           "value": "s06_a06",
-          "label": "Being able to fit learning into my daily routine.",
+          "label": "Fitting learning into my routine",
           "score": [
             0,
             0,
@@ -553,7 +555,7 @@
       "imageKey": "panel_s06",
       "questionId": "Q05",
       "step": "Question 5 of 18",
-      "question": "When you decide to learn something important, what usually helps you stay committed?"
+      "question": "What helps you stay committed to learning?"
     },
     {
       "id": "S07",
@@ -561,7 +563,7 @@
       "chapter": "Your schedule",
       "key": "available_learning_time",
       "selectionEvent": "learning_time_selected",
-      "title": "How much time could you realistically dedicate to learning each week?",
+      "title": "How much can you learn weekly?",
       "description": "",
       "insight": "",
       "options": [
@@ -645,7 +647,7 @@
       "imageKey": "panel_s07",
       "questionId": "Q06",
       "step": "Question 6 of 18",
-      "question": "How much time could you realistically dedicate to learning each week?"
+      "question": "How much can you learn weekly?"
     },
     {
       "id": "S08",
@@ -658,7 +660,7 @@
       "options": [
         {
           "value": "s08_a01",
-          "label": "When I decide to do something, I usually don’t give up.",
+          "label": "I follow through",
           "score": [
             0,
             0,
@@ -677,7 +679,7 @@
         },
         {
           "value": "s08_a02",
-          "label": "I always try to find a solution instead of giving up.",
+          "label": "I find solutions",
           "score": [
             2,
             0,
@@ -696,7 +698,7 @@
         },
         {
           "value": "s08_a03",
-          "label": "I’m willing to work hard when I know the goal is worth it.",
+          "label": "I work hard for worthy goals",
           "score": [
             0,
             2,
@@ -715,7 +717,7 @@
         },
         {
           "value": "s08_a04",
-          "label": "I enjoy improving myself and learning new things.",
+          "label": "I enjoy learning and improving",
           "score": [
             0,
             2,
@@ -734,7 +736,7 @@
         },
         {
           "value": "s08_a05",
-          "label": "People can usually count on me when something is important.",
+          "label": "People can count on me",
           "score": [
             0,
             0,
@@ -753,7 +755,7 @@
         },
         {
           "value": "s08_a06",
-          "label": "I believe the right decision can completely change a person’s future.",
+          "label": "Right decisions change futures",
           "score": [
             0,
             3,
@@ -894,7 +896,7 @@
       "selectionEvent": "market_guess_selected",
       "title": "Every profession starts with understanding the market.",
       "description": "",
-      "question": "If you had to guess... how many housing units are there in the United States?",
+      "question": "How many U.S. housing units exist?",
       "options": [
         {
           "value": "s11_a01",
@@ -938,7 +940,7 @@
       "chapter": "Vehicle market",
       "key": "vehicle_guess",
       "selectionEvent": "market_guess_selected",
-      "question": "If you had to guess... how many registered vehicles are there in the United States?",
+      "question": "How many U.S. vehicles are registered?",
       "options": [
         {
           "value": "s12_a01",
@@ -983,7 +985,7 @@
       "chapter": "Hotels",
       "key": "hotel_guess",
       "selectionEvent": "market_guess_selected",
-      "question": "If you had to guess... how many hotel rooms are there in the United States?",
+      "question": "How many U.S. hotel rooms exist?",
       "options": [
         {
           "value": "s13_a01",
@@ -1028,7 +1030,7 @@
       "chapter": "Commercial & institutions",
       "key": "commercial_guess",
       "selectionEvent": "market_guess_selected",
-      "question": "If you had to guess... how many commercial buildings are there in the United States?",
+      "question": "How many U.S. commercial buildings exist?",
       "options": [
         {
           "value": "s14_a01",
@@ -1083,7 +1085,7 @@
       "key": "starting_challenge",
       "selectionEvent": "confidence_answer_selected",
       "title": "Every professional starts somewhere.",
-      "question": "Every professional starts somewhere. What do you think was the biggest challenge for most locksmiths when they first started?",
+      "question": "What challenges most new locksmiths?",
       "description": "",
       "options": [
         {
@@ -1107,7 +1109,7 @@
         },
         {
           "value": "s16_a02",
-          "label": "Starting without any previous experience.",
+          "label": "Starting without experience",
           "score": [
             0,
             3,
@@ -1126,7 +1128,7 @@
         },
         {
           "value": "s16_a03",
-          "label": "Finding enough time to learn.",
+          "label": "Finding time to learn",
           "score": [
             0,
             0,
@@ -1145,7 +1147,7 @@
         },
         {
           "value": "s16_a04",
-          "label": "Believing they could actually do it.",
+          "label": "Believing they can succeed",
           "score": [
             0,
             2,
@@ -1164,7 +1166,7 @@
         },
         {
           "value": "s16_a05",
-          "label": "I think many of them probably already felt it fit them.",
+          "label": "Knowing the career fits",
           "score": [
             1,
             1,
@@ -1197,12 +1199,12 @@
       "chapter": "Modern learning",
       "key": "learning_experience",
       "selectionEvent": "learning_preference_selected",
-      "title": "If you had to guess... which learning experience feels more natural in today’s world?",
+      "title": "Which learning style feels natural today?",
       "description": "",
       "options": [
         {
           "value": "s17_a01",
-          "label": "Learning in a classroom at fixed times.",
+          "label": "Fixed-time classroom learning",
           "score": [
             0,
             0,
@@ -1221,7 +1223,7 @@
         },
         {
           "value": "s17_a02",
-          "label": "Learning mainly from books and printed manuals.",
+          "label": "Books and printed manuals",
           "score": [
             0,
             0,
@@ -1240,7 +1242,7 @@
         },
         {
           "value": "s17_a03",
-          "label": "Learning from home, at your own pace, whenever it fits your schedule.",
+          "label": "Flexible, self-paced home learning",
           "score": [
             0,
             0,
@@ -1259,7 +1261,7 @@
         },
         {
           "value": "s17_a04",
-          "label": "Being able to replay lessons until you feel completely confident.",
+          "label": "Replaying lessons until confident",
           "score": [
             0,
             0,
@@ -1278,7 +1280,7 @@
         },
         {
           "value": "s17_a05",
-          "label": "Everyone learns differently, but flexibility matters more than ever.",
+          "label": "Flexible learning matters most",
           "score": [
             0,
             0,
@@ -1309,7 +1311,7 @@
       "imageKey": "panel_s17",
       "questionId": "Q14",
       "step": "Question 14 of 18",
-      "question": "If you had to guess... which learning experience feels more natural in today’s world?",
+      "question": "Which learning style feels natural today?",
       "reveal": "The world has already changed. Movies → streaming. Banking → phones. Wallets → digital. Professional learning changed too. Welcome to 2028."
     },
     {
@@ -1320,7 +1322,7 @@
       "selectionEvent": "future_feeling_selected",
       "title": "Imagine this...",
       "description": "Imagine this... A family you’ve never met is waiting for someone they can trust. A few minutes later... they’re smiling because you showed up.",
-      "question": "How do you think you would feel after helping a family like this?",
+      "question": "How would helping this family feel?",
       "options": [
         {
           "value": "s18_a01",
@@ -1430,7 +1432,7 @@
       "chapter": "Your goal",
       "key": "primary_profile",
       "selectionEvent": "profile_selected",
-      "title": "If this path works well for you, what would success look like first?",
+      "title": "What would success look like first?",
       "description": "",
       "insight": "",
       "options": [
@@ -1533,16 +1535,16 @@
       "imageKey": "panel_s19",
       "questionId": "Q16",
       "step": "Question 16 of 18",
-      "question": "If this path works well for you, what would success look like first?"
+      "question": "What would success look like first?"
     },
     {
       "id": "S20",
       "imageKey": "panel_s20",
       "questionId": "Q17",
       "step": "Question 17 of 18",
-      "question": "Which state are you planning to work in as a locksmith?",
+      "question": "Where will you work as a locksmith?",
       "key": "screen_20",
-      "title": "Which state are you planning to work in as a locksmith?",
+      "title": "Where will you work as a locksmith?",
       "type": "location",
       "chapter": "Your planned work location",
       "residence": "Where do you currently live? (Optional)",
@@ -1555,10 +1557,10 @@
       "chapter": "Your Personal Roadmap",
       "key": "preferred_work_path",
       "selectionEvent": "work_path_selected",
-      "title": "Earlier, you shared what matters most to you. Now let's build your Personal Roadmap.",
+      "title": "Let’s build your Personal Roadmap.",
       "description": "Earlier, you shared what matters most to you. Now let’s turn those goals into your Personal Roadmap.",
       "dataCards": [],
-      "question": "Everyone’s journey is different. Which path feels most like the future you want to build?",
+      "question": "Which path fits the future you want?",
       "options": [
         {
           "value": "side",

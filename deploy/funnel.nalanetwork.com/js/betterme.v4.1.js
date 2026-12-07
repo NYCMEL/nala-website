@@ -306,7 +306,7 @@
     }
 
     description(text) {
-      return text ? `<p class="screen__description">${this.escape(text)}</p>` : "";
+      return text ? `<h5 class="screen__description">${this.escape(text)}</h5>` : "";
     }
 
     button(label, attributes, className) {
@@ -935,7 +935,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.1", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {
