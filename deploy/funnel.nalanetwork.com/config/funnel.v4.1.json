@@ -8,6 +8,7 @@
     "title": "NALA Personal Roadmap",
     "chapter": "Career Advisor",
     "continueLabel": "Continue",
+    "submitLabel": "Submit",
     "insightLabel": "Did you know?"
   },
   "screens": [
@@ -37,8 +38,7 @@
       "imageKey": "panel_s02",
       "questionId": "Q01",
       "step": "Question 1 of 18",
-      "selectionEvent": "age_group_selected",
-      "advanceOnSelect": true
+      "selectionEvent": "age_group_selected"
     },
     {
       "id": "S03",

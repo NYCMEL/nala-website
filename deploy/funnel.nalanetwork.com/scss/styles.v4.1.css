@@ -2343,3 +2343,33 @@ a:focus-visible {
 .location-fields { display: grid; gap: .75rem; max-width: 35rem; margin: 1rem auto; }
 .location-fields label { display: grid; gap: .35rem; text-align: left; }
 .location-fields select, .location-fields input { width: 100%; min-height: 2.75rem; padding: .5rem; font: inherit; }
+
+.screen--question .choice-list {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 43rem);
+  gap: 0.75rem;
+  margin: clamp(1.25rem, 3vw, 2rem) auto 0;
+}
+
+.screen--question .choice-list .choice {
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+}
+
+.screen--question .location-fields {
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.screen--question .work-requirements,
+.feedback-page > .fact-card,
+.feedback-page > .insight-card {
+  margin-top: 1.5rem;
+}

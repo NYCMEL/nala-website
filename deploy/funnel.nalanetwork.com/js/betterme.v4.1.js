@@ -179,6 +179,7 @@
     }
 
     bind(screen) {
+      this.main.querySelector("[data-submit-answer]")?.addEventListener("click", () => this.submitAnswer(screen));
       this.main.querySelectorAll("[data-advance]").forEach((button) => {
         button.addEventListener("click", () => this.advance());
       });
@@ -198,14 +199,6 @@
 
       if (screen.type === "dob") this.bindDob(screen);
       if (screen.type === "location") this.bindLocation(screen);
-
-      if (screen.type === "roadmapSetup") {
-        const build = this.main.querySelector("[data-build-roadmap]");
-        if (build) build.addEventListener("click", () => {
-          if (!this.answer(screen)) return;
-          this.advance();
-        });
-      }
 
       if (screen.type === "final") {
         this.main.querySelector("[data-back-roadmap]")?.addEventListener("click", () => { this.state.current = 21; this.render(); });
@@ -229,10 +222,25 @@
 
       this.saveAnswer(screen, option);
 
-      if (screen.advanceOnSelect) {
+      this.main.querySelectorAll("[data-choice]").forEach((button) => {
+        const selected = button.dataset.choice === value;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-checked", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+      });
+      this.main.querySelector("[data-submit-answer]").disabled = false;
+    }
+
+    submitAnswer(screen) {
+      const answer = this.answer(screen);
+      if (!answer?.value) return;
+      const option = this.option(screen, answer.value);
+      if (screen.type === "location" || screen.type === "roadmapSetup" ||
+          (screen.type === "guidedChoice" && !option?.response)) {
         this.advance();
         return;
       }
+      if (!option) return;
 
       if (screen.type === "guidedChoice") {
         this.track("dynamic_response_viewed", { answer_key: screen.key });
@@ -240,9 +248,9 @@
       }
 
       if (screen.type === "guidedChoice" && option.response) this.track("bridge_viewed", {answer_id: option.answerId || option.value});
-      this.state.feedbackScreenId = (screen.type === "roadmapSetup" || (screen.type === "guidedChoice" && !option.response)) ? null : screen.id;
+      this.state.feedbackScreenId = screen.id;
       this.persist();
-      this.render({ track: false, focus: false });
+      this.render({ track: false });
     }
 
     navigateChoices(event, screen) {
@@ -256,7 +264,6 @@
       event.preventDefault();
       const next = choices[(current + direction + choices.length) % choices.length];
       next.focus();
-      if (screen.advanceOnSelect) return;
       this.select(screen, next.dataset.choice);
     }
 
@@ -298,11 +305,16 @@
     }
 
     shell(screen, body, modifier) {
+      const isQuestion = screen.questionId && screen.type !== "dob" && !this.showingFeedback(screen);
+      const submit = isQuestion
+        ? `<div class="question-actions">${this.button(this.config.app.submitLabel || "Submit", "data-submit-answer" + (this.answer(screen)?.value ? "" : " disabled"), "primary-button--wide")}</div>`
+        : "";
       return `
-        <section class="screen ${modifier || ""}" data-screen-id="${this.escape(screen.id)}">
+        <section class="screen ${modifier || ""}${isQuestion ? " screen--question" : ""}" data-screen-id="${this.escape(screen.id)}">
           <div class="screen__content">
             ${screen.step ? `<p class="screen__step">${this.escape(screen.step)}</p>` : ""}
             ${body}
+            ${submit}
           </div>
         </section>`;
     }
@@ -538,7 +550,7 @@
         return this.feedbackPage(screen, this.title(option.response) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
       }
 
-      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}${!screen.advanceOnSelect && !option?.response && selected ? this.button(this.config.app.continueLabel, "data-advance") : ""}`, "screen--choice");
+      return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}`, "screen--choice");
     }
 
     renderFacts(screen) {
@@ -566,8 +578,7 @@
           ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>I live outside the United States</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>Prefer not to say</option></select></label>
           <p>We use this to check course availability.</p>
         </div>
-        ${answer.value ? this.workRequirements() : ""}
-        ${this.button(screen.action, "data-advance" + (answer.value ? "" : " disabled"))}`, "screen--choice");
+        ${answer.value ? this.workRequirements() : ""}`, "screen--choice");
     }
 
     bindLocation(screen) {
@@ -711,8 +722,7 @@
         ${this.description(screen.description)}
         <div class="data-grid">${cards}</div>
         <h2 class="screen__question">${this.escape(screen.question)}</h2>
-        ${this.choices(screen, selected, "choice-list--paths")}
-        ${answer ? `<div class="screen__actions">${this.button(screen.action, "data-build-roadmap", "primary-button--wide")}</div>` : ""}`;
+        ${this.choices(screen, selected, "choice-list--paths")}`;
       return this.shell(screen, body, "screen--roadmap-setup");
     }
 
@@ -941,7 +951,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.2", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.3", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {
