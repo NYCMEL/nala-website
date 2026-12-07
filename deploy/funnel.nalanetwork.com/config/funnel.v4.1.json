@@ -31,9 +31,9 @@
       "title": "Select your age range",
       "description": "This helps personalize your roadmap.",
       "options": [
-        { "value": "16-35", "label": "16–35" },
-        { "value": "35-65", "label": "35–65" },
-        { "value": "65+", "label": "65+" }
+        { "value": "16-35", "label": "16–35", "response": "Explore a skill you can build on." },
+        { "value": "35-65", "label": "35–65", "response": "Build on the experience you already have." },
+        { "value": "65+", "label": "65+", "response": "Learn at a pace that suits you." }
       ],
       "imageKey": "panel_s02",
       "questionId": "Q01",
@@ -253,7 +253,7 @@
             1,
             2
           ],
-          "response": ""
+          "response": "Wanting a better future for your family is one of the strongest motivations anyone can have."
         },
         {
           "value": "s04_a05",
@@ -455,7 +455,7 @@
             0,
             2
           ],
-          "response": ""
+          "response": "A clear plan often makes big goals feel much easier to achieve."
         },
         {
           "value": "s06_a02",
@@ -474,7 +474,7 @@
             0,
             3
           ],
-          "response": ""
+          "response": "Learning at your own pace allows many people to stay consistent over time."
         },
         {
           "value": "s06_a03",
@@ -493,7 +493,7 @@
             0,
             3
           ],
-          "response": ""
+          "response": "Knowing where you're going makes every step more meaningful."
         },
         {
           "value": "s06_a04",
@@ -512,7 +512,7 @@
             0,
             4
           ],
-          "response": ""
+          "response": "Small wins create lasting motivation."
         },
         {
           "value": "s06_a05",
@@ -531,7 +531,7 @@
             0,
             1
           ],
-          "response": ""
+          "response": "Knowing you're not alone often makes all the difference."
         },
         {
           "value": "s06_a06",
@@ -550,7 +550,7 @@
             0,
             3
           ],
-          "response": ""
+          "response": "Learning becomes much easier when it fits your lifestyle—not the other way around."
         }
       ],
       "imageKey": "panel_s06",
@@ -585,7 +585,7 @@
             0,
             0
           ],
-          "response": ""
+          "response": "Start with short, regular study sessions."
         },
         {
           "value": "s07_a02",
@@ -604,7 +604,7 @@
             0,
             1
           ],
-          "response": ""
+          "response": "A steady weekly routine can build momentum."
         },
         {
           "value": "s07_a03",
@@ -623,7 +623,7 @@
             0,
             3
           ],
-          "response": ""
+          "response": "You have room for study and practice."
         },
         {
           "value": "s07_a04",
@@ -642,7 +642,7 @@
             0,
             4
           ],
-          "response": ""
+          "response": "Make time for practice and review."
         }
       ],
       "imageKey": "panel_s07",
@@ -676,7 +676,7 @@
             0,
             4
           ],
-          "response": ""
+          "response": "Persistence is one of the strongest predictors of long-term success."
         },
         {
           "value": "s08_a02",
@@ -695,7 +695,7 @@
             0,
             4
           ],
-          "response": ""
+          "response": "People who focus on solutions often overcome challenges faster than they expect."
         },
         {
           "value": "s08_a03",
@@ -714,7 +714,7 @@
             2,
             4
           ],
-          "response": ""
+          "response": "Working hard toward a meaningful goal is a powerful advantage."
         },
         {
           "value": "s08_a04",
@@ -733,7 +733,7 @@
             3,
             4
           ],
-          "response": ""
+          "response": "People who enjoy learning often continue growing throughout their lives."
         },
         {
           "value": "s08_a05",
@@ -752,7 +752,7 @@
             0,
             2
           ],
-          "response": ""
+          "response": "Responsibility and consistency are qualities that open many doors."
         },
         {
           "value": "s08_a06",
@@ -771,7 +771,7 @@
             4,
             3
           ],
-          "response": ""
+          "response": "Many life-changing journeys begin with one thoughtful decision."
         }
       ],
       "imageKey": "panel_s08",
@@ -805,7 +805,7 @@
             0,
             3
           ],
-          "response": ""
+          "response": "Independent work gives you room to set your pace."
         },
         {
           "value": "s09_a02",
@@ -824,7 +824,7 @@
             0,
             2
           ],
-          "response": ""
+          "response": "A team gives you people to learn from."
         },
         {
           "value": "s09_a03",
@@ -843,7 +843,7 @@
             0,
             2
           ],
-          "response": ""
+          "response": "You can build skills in both settings."
         },
         {
           "value": "s09_a04",
@@ -862,7 +862,7 @@
             0,
             0
           ],
-          "response": ""
+          "response": "Try both settings and see what fits."
         }
       ],
       "type": "guidedChoice",
@@ -1454,7 +1454,7 @@
             0,
             2
           ],
-          "response": ""
+          "response": "Start with a plan for extra income."
         },
         {
           "value": "s19_a02",
@@ -1473,7 +1473,7 @@
             4,
             3
           ],
-          "response": ""
+          "response": "Build toward a new career in stages."
         },
         {
           "value": "s19_a03",
@@ -1492,7 +1492,7 @@
             2,
             3
           ],
-          "response": ""
+          "response": "Explore what working for yourself would require."
         },
         {
           "value": "s19_a04",
@@ -1511,7 +1511,7 @@
             1,
             2
           ],
-          "response": ""
+          "response": "A practical skill can broaden your options."
         },
         {
           "value": "s19_a05",
@@ -1530,7 +1530,7 @@
             2,
             3
           ],
-          "response": ""
+          "response": "Look for a path that fits your schedule."
         }
       ],
       "imageKey": "panel_s19",

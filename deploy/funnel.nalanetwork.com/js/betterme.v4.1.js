@@ -945,7 +945,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.5", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.6", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {
