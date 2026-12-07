@@ -179,14 +179,13 @@
     }
 
     bind(screen) {
-      this.main.querySelector("[data-submit-answer]")?.addEventListener("click", () => this.submitAnswer(screen));
       this.main.querySelectorAll("[data-advance]").forEach((button) => {
         button.addEventListener("click", () => this.advance());
       });
 
       this.main.querySelectorAll("[data-choice]").forEach((button) => {
         button.addEventListener("click", () => this.select(screen, button.dataset.choice));
-        button.addEventListener("keydown", (event) => this.navigateChoices(event, screen));
+        button.addEventListener("keydown", (event) => this.navigateChoices(event));
       });
 
       if (screen.type === "welcome") {
@@ -222,38 +221,22 @@
 
       this.saveAnswer(screen, option);
 
-      this.main.querySelectorAll("[data-choice]").forEach((button) => {
-        const selected = button.dataset.choice === value;
-        button.classList.toggle("is-selected", selected);
-        button.setAttribute("aria-checked", String(selected));
-        button.tabIndex = selected ? 0 : -1;
-      });
-      this.main.querySelector("[data-submit-answer]").disabled = false;
-    }
-
-    submitAnswer(screen) {
-      const answer = this.answer(screen);
-      if (!answer?.value) return;
-      const option = this.option(screen, answer.value);
-      if (screen.type === "location" || screen.type === "roadmapSetup" ||
-          (screen.type === "guidedChoice" && !option?.response)) {
-        this.advance();
-        return;
-      }
-      if (!option) return;
-
       if (screen.type === "guidedChoice") {
         this.track("dynamic_response_viewed", { answer_key: screen.key });
         this.track("insight_viewed", { answer_key: screen.key });
       }
 
       if (screen.type === "guidedChoice" && option.response) this.track("bridge_viewed", {answer_id: option.answerId || option.value});
+      this.showFeedback(screen);
+    }
+
+    showFeedback(screen) {
       this.state.feedbackScreenId = screen.id;
       this.persist();
       this.render({ track: false });
     }
 
-    navigateChoices(event, screen) {
+    navigateChoices(event) {
       const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
       if (!direction) return;
 
@@ -263,8 +246,8 @@
 
       event.preventDefault();
       const next = choices[(current + direction + choices.length) % choices.length];
+      choices.forEach((button) => { button.tabIndex = button === next ? 0 : -1; });
       next.focus();
-      this.select(screen, next.dataset.choice);
     }
 
     complete(screen) {
@@ -306,15 +289,11 @@
 
     shell(screen, body, modifier) {
       const isQuestion = screen.questionId && screen.type !== "dob" && !this.showingFeedback(screen);
-      const submit = isQuestion
-        ? `<div class="question-actions">${this.button(this.config.app.submitLabel || "Submit", "data-submit-answer" + (this.answer(screen)?.value ? "" : " disabled"), "primary-button--wide")}</div>`
-        : "";
       return `
         <section class="screen ${modifier || ""}${isQuestion ? " screen--question" : ""}" data-screen-id="${this.escape(screen.id)}">
           <div class="screen__content">
             ${screen.step ? `<p class="screen__step">${this.escape(screen.step)}</p>` : ""}
             ${body}
-            ${submit}
           </div>
         </section>`;
     }
@@ -547,7 +526,7 @@
       const selected = answer ? answer.value : "";
       const option = answer ? this.option(screen, selected) : null;
       if (this.showingFeedback(screen) && option) {
-        return this.feedbackPage(screen, this.title(option.response) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
+        return this.feedbackPage(screen, this.title(option.response || this.config.app.defaultResponse) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
       }
 
       return this.shell(screen, `${this.title(screen.title)}${this.description(screen.description)}${this.choices(screen, selected)}`, "screen--choice");
@@ -569,7 +548,7 @@
         `<option value="${code}" ${value === code ? "selected" : ""}>${this.escape(label)}</option>`).join("");
       const selected = (value, expected) => value === expected ? "selected" : "";
       const locality = this.config.stateRules.localities[answer.value];
-      return this.shell(screen, `${this.title(screen.title)}
+      const body = `${this.title(screen.title)}
         <div class="location-fields">
           <label>Planned work state<select data-work-state><option value="">Select a state</option>${options(answer.value)}<option value="UNKNOWN" ${selected(answer.value, "UNKNOWN")}>I’m not sure yet</option></select></label>
           ${locality ? `<label>${this.escape(screen.locality)}<select data-work-locality><option value="">Select an area if it applies</option><option value="${this.escape(locality.id)}" ${selected(answer.locality, locality.id)}>${this.escape(locality.label)}</option></select></label>` : ""}
@@ -578,7 +557,9 @@
           ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>I live outside the United States</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>Prefer not to say</option></select></label>
           <p>We use this to check course availability.</p>
         </div>
-        ${answer.value ? this.workRequirements() : ""}`, "screen--choice");
+        ${this.showingFeedback(screen) && answer.value ? this.workRequirements() : ""}`;
+      if (this.showingFeedback(screen) && answer.value) return this.feedbackPage(screen, body, "screen--location-feedback");
+      return this.shell(screen, body, "screen--choice");
     }
 
     bindLocation(screen) {
@@ -593,7 +574,16 @@
           locality: workChanged ? "" : (locality?.value || "").trim()};
         this.persist();
       };
-      work.addEventListener("change", () => { save(true); this.render({track:false,focus:false}); this.main.querySelector("[data-work-state]").focus(); });
+      work.addEventListener("change", () => {
+        save(true);
+        if (work.value) {
+          this.showFeedback(screen);
+        } else {
+          this.state.feedbackScreenId = null;
+          this.render({ track: false, focus: false });
+          this.main.querySelector("[data-work-state]").focus();
+        }
+      });
       residence.addEventListener("change", () => save(false));
       locality?.addEventListener("change", () => { save(false); this.render({track:false,focus:false}); this.main.querySelector("[data-work-locality]").focus(); });
     }
@@ -610,7 +600,7 @@
       if (current && rules.local.includes(answer.value)) text = `Some cities or counties in ${state} may have additional locksmith requirements. Check with the city or county where you plan to work.`;
       if (current && rules.reviewed.includes(answer.value)) text = "We did not identify a statewide locksmith-specific licensing requirement. Local or other business requirements may still apply.";
       const local = rules.localities[answer.value];
-      const confirmedLocality = local?.id === answer.locality;
+      const confirmedLocality = Boolean(local && local.id === answer.locality);
       const afterTransition = local?.effective && today >= local.effective;
       const source = (current || (confirmedLocality && afterTransition)) ?
         (confirmedLocality ? (afterTransition ? local.transitionSource : local.currentSource) : rules.sources[answer.value]) : "";
@@ -715,6 +705,10 @@
     renderRoadmapSetup(screen) {
       const answer = this.answer(screen);
       const selected = answer ? answer.value : "";
+      if (this.showingFeedback(screen)) {
+        const option = this.option(screen, selected);
+        return this.feedbackPage(screen, this.title(option?.response || this.config.app.defaultResponse) + this.description(option?.label), "screen--choice-feedback");
+      }
       const cards = screen.dataCards.map((card) => `<article class="data-card">${this.icon(card.icon)}<div><strong>${this.escape(card.label)}</strong>${card.lines.map((line) => `<span>${this.escape(line)}</span>`).join("")}</div></article>`).join("");
       const body = `
         <div class="roadmap-lock" aria-hidden="true"><span></span><i></i></div>
@@ -951,7 +945,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.4", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.5", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {

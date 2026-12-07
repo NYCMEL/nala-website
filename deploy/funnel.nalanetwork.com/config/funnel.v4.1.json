@@ -8,7 +8,7 @@
     "title": "NALA Personal Roadmap",
     "chapter": "Career Advisor",
     "continueLabel": "Continue",
-    "submitLabel": "Submit",
+    "defaultResponse": "Your answer shapes your roadmap.",
     "insightLabel": "Did you know?"
   },
   "screens": [
