@@ -1161,6 +1161,13 @@ a:focus-visible {
   width: min(100%, 970px);
 }
 
+.screen--facts .screen__title + .fact-card,
+.screen--facts .fact-card + .primary-button,
+.screen--choice .choice-list + .primary-button,
+.screen--choice .location-fields + .primary-button {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
 .fact-card {
   min-height: 170px;
   padding: 26px 18px;
