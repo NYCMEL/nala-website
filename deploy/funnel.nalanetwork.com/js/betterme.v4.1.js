@@ -85,6 +85,10 @@
       return this.config.screens[this.state.current];
     }
 
+    screenByKey(key) {
+      return this.config.screens.find((screen) => screen.key === key);
+    }
+
     answer(screen) {
       return screen.key ? this.state.answers[screen.key] : null;
     }
@@ -200,7 +204,10 @@
       if (screen.type === "location") this.bindLocation(screen);
 
       if (screen.type === "final") {
-        this.main.querySelector("[data-back-roadmap]")?.addEventListener("click", () => { this.state.current = 21; this.render(); });
+        this.main.querySelector("[data-back-roadmap]")?.addEventListener("click", () => {
+          this.state.current = this.config.screens.findIndex((screen) => screen.type === "roadmap");
+          this.render();
+        });
         const cta = this.main.querySelector("[data-final-cta]");
         if (cta) cta.addEventListener("click", () => {
           this.track("cta_click", { cta_label: screen.action });
@@ -589,7 +596,7 @@
     }
 
     workRequirements() {
-      const answer = this.answer(this.config.screens[19]) || {};
+      const answer = this.answer(this.screenByKey("screen_20")) || {};
       const state = this.config.stateNames[answer.value];
       const rules = this.config.stateRules;
       let text = "Check state and local locksmith requirements before offering paid services.";
@@ -722,7 +729,7 @@
 
     renderRoadmap(screen) {
       const roadmap = this.buildRoadmap();
-      const echo = this.answer(this.config.screens[20])?.label;
+      const echo = this.answer(this.screenByKey("preferred_work_path"))?.label;
       const narrative = roadmap.scores.secondary ? "" : this.config.profiles[roadmap.scores.primary];
       return this.shell(screen, `
         <div class="roadmap-heading"><p>${this.escape(roadmap.path.label)} · ${this.escape(roadmap.path.hours)}</p>${this.title(screen.title)}${this.description(screen.subhead)}</div>
@@ -809,7 +816,7 @@
       const maxima = Array(12).fill(0);
       const signals = Array(12).fill(0);
       for (const screen of this.config.screens) {
-        if (screen.questionId === "Q18" || (pacingOnly && ["S05","S16"].includes(screen.id))) continue;
+        if (screen.type === "roadmapSetup" || (pacingOnly && screen.key === "change_concern")) continue;
         const option = this.option(screen, this.answer(screen)?.value);
         if (!option?.score) continue;
         option.score.forEach((value, index) => {
@@ -820,11 +827,11 @@
       }
       const axes = ["BUSINESS","CAREER_CHANGE","SIDE_INCOME","EMPLOYMENT"];
       const signal = (screen, axis) => this.option(screen, this.answer(screen)?.value)?.score?.[axis] || 0;
-      const diagnostics = this.config.screens.filter((screen) => screen.questionId !== "Q18").reverse();
-      const workPath = this.answer(this.config.screens[20])?.value;
+      const diagnostics = this.config.screens.filter((screen) => screen.type !== "roadmapSetup").reverse();
+      const workPath = this.answer(this.screenByKey("screen_20"))?.value;
       const preferences = workPath === "side" ? [2] : workPath === "full" ? [1,3] : [];
       const compare = (a,b) => totals[b] - totals[a] ||
-        signal(this.config.screens[18],b) - signal(this.config.screens[18],a) ||
+        signal(this.screenByKey("primary_profile"),b) - signal(this.screenByKey("primary_profile"),a) ||
         (diagnostics.map((screen) => signal(screen,b) - signal(screen,a)).find(Boolean) || 0);
       const order = [0,1,2,3].sort((a,b) => compare(a,b) ||
         Number(preferences.includes(b)) - Number(preferences.includes(a)) ||
@@ -843,7 +850,7 @@
 
     buildRoadmap() {
       const config = this.config.roadmap;
-      const key = this.answer(this.config.screens[20])?.value;
+      const key = this.answer(this.screenByKey("preferred_work_path"))?.value;
       const path = config.paths[key];
       const position = (screen) => {
         const answer = this.answer(screen);
@@ -852,8 +859,13 @@
         if (screen.questionId === "Q07") return index < 3 ? screen.options[index].score[4] / 3 : 0;
         return screen.options[index].score[4] / Math.max(...screen.options.map((option) => option.score[4]));
       };
-      const inputs = [6,5,7,16].map((index) => position(this.config.screens[index]));
-      const readiness = inputs.reduce((sum, input, index) => sum + input * config.readinessWeights[index], 0);
+      const pacingScreens = this.config.screens.filter((screen) => {
+        if (!screen.options || screen.type === "roadmapSetup") return false;
+        const values = screen.options.map((option) => option.score?.[4]).filter(Number.isFinite);
+        return values.length && Math.max(...values) !== Math.min(...values);
+      });
+      const inputs = pacingScreens.map((screen) => position(screen));
+      const readiness = inputs.length ? inputs.reduce((sum, input) => sum + input, 0) / inputs.length : .5;
       const [min,max] = path.bounds;
       const center = min + (max-min)*readiness;
       const bounds = [Math.max(min, Math.round(center * .9 / 100) * 100), Math.min(max, Math.round(center * 1.1 / 100) * 100)];
@@ -903,7 +915,7 @@
 
     renderFinal(screen) {
       const included = screen.included.map((item) => `<li><span aria-hidden="true">✓</span>${this.escape(item)}</li>`).join("");
-      const residence = this.answer(this.config.screens[19])?.residenceState;
+      const residence = this.answer(this.screenByKey("screen_20"))?.residenceState;
       const enrollmentMessage = this.config.enrollment[residence] === "HOLD" ? "Course enrollment is not currently available in Louisiana. You can still view your Personal Roadmap." : "You can explore your Personal Roadmap. Course enrollment in your state is currently under review.";
       const assurances = screen.assurances.map((item) => `<li>${this.escape(item)}</li>`).join("");
       const body = `
@@ -945,7 +957,7 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.6", document.baseURI));
+      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.7", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
     } catch (error) {
@@ -960,3 +972,4 @@
     boot();
   }
 }());
+
