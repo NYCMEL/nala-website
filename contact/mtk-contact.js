@@ -32,6 +32,12 @@
             };
         }
 
+        t(key, fallback) {
+            if (!window.i18n || typeof window.i18n.t !== "function") return fallback;
+            const value = window.i18n.t(key);
+            return value === key ? fallback : value;
+        }
+
         prefill() {
             const profile = this.profile();
             if (this.nameInput && !this.nameInput.value) this.nameInput.value = profile.name;
@@ -117,7 +123,7 @@
         submit() {
             this.syncMessage();
             if (this.messageInput && !this.messageInput.value.trim()) {
-                if (this.status) this.status.textContent = "Please enter a message.";
+                if (this.status) this.status.textContent = this.t("contact.validation.message", "Please enter a message.");
                 if (this.editor) this.editor.focus();
                 return;
             }
@@ -137,13 +143,13 @@
             payload.images = this.images;
 
             if (this.submitButton) this.submitButton.disabled = true;
-            if (this.status) this.status.textContent = "Sending...";
+            if (this.status) this.status.textContent = this.t("contact.status.sending", "Sending...");
             wc.publish("mtk-contact:submit", payload);
         }
 
         onSent() {
             if (this.submitButton) this.submitButton.disabled = false;
-            if (this.status) this.status.textContent = "Message sent.";
+            if (this.status) this.status.textContent = this.t("contact.status.sent", "Message sent.");
             this.form.reset();
             if (this.editor) this.editor.innerHTML = "";
             this.images = [];
@@ -153,7 +159,7 @@
 
         onError() {
             if (this.submitButton) this.submitButton.disabled = false;
-            if (this.status) this.status.textContent = "Could not send the message. Please try again.";
+            if (this.status) this.status.textContent = this.t("contact.error", "Could not send the message. Please try again.");
         }
     }
 

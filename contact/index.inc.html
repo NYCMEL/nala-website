@@ -4,11 +4,11 @@
     <section class="mtk-contact__shell">
         <div class="mtk-contact__intro">
             <p class="mtk-contact__eyebrow" data-i18n="nav.contact">Contact</p>
-            <h1 class="mtk-contact__title">Contact us.</h1>
+            <h1 class="mtk-contact__title" data-i18n="contact.title">Contact us.</h1>
         </div>
 
         <form class="mtk-contact__form" novalidate>
-            <p class="mtk-contact__required-note">Fields marked with an asterisk (*) are required.</p>
+            <p class="mtk-contact__required-note" data-i18n="contact.requiredNote">Fields marked with an asterisk (*) are required.</p>
             <label class="mtk-contact__field">
                 <span data-i18n="contact.name">Name <strong aria-hidden="true">*</strong></span>
                 <input name="name" type="text" autocomplete="name" required>
@@ -25,12 +25,12 @@
             </label>
 
             <label class="mtk-contact__field mtk-contact__field--full">
-                <span>Subject <strong aria-hidden="true">*</strong></span>
+                <span data-i18n="contact.subject">Subject *</span>
                 <input name="subject" type="text" required>
             </label>
 
             <label class="mtk-contact__field mtk-contact__field--full">
-                <span>Message <strong aria-hidden="true">*</strong></span>
+                <span data-i18n="contact.message">Message *</span>
                 <div class="mtk-contact__editor" data-contact-editor>
                     <div class="mtk-contact__toolbar" aria-label="Message formatting">
                         <button type="button" data-format-command="bold" aria-label="Bold"><strong>B</strong></button>
@@ -52,7 +52,7 @@
             <div class="mtk-contact__actions">
                 <button class="mtk-contact__submit" type="submit">
                     <span class="material-icons" aria-hidden="true">send</span>
-                    Send message
+                    <span data-i18n="contact.send">Send message</span>
                 </button>
                 <p class="mtk-contact__status" aria-live="polite"></p>
             </div>
