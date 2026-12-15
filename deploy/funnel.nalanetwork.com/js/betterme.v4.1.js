@@ -737,7 +737,10 @@
       const selected = answer ? answer.value : "";
       if (this.showingFeedback(screen)) {
         const option = this.option(screen, selected);
-        return this.feedbackPage(screen, this.title(option?.response || this.config.app.defaultResponse) + this.description(option?.label), "screen--choice-feedback");
+        const response = this.state.language === "es"
+          ? "Tu respuesta ayuda a definir tu hoja de ruta."
+          : (option?.response || this.config.app.defaultResponse);
+        return this.feedbackPage(screen, this.title(response) + this.description(option?.label), "screen--choice-feedback");
       }
       const cards = screen.dataCards.map((card) => `<article class="data-card">${this.icon(card.icon)}<div><strong>${this.escape(card.label)}</strong>${card.lines.map((line) => `<span>${this.escape(line)}</span>`).join("")}</div></article>`).join("");
       const body = `
@@ -754,17 +757,27 @@
       const roadmap = this.buildRoadmap();
       const echo = this.answer(this.screenByKey("preferred_work_path"))?.label;
       const narrative = roadmap.scores.secondary ? "" : this.config.profiles[roadmap.scores.primary];
+      const es = this.state.language === "es";
+      const pathLabels = {"Side Income":"Ingresos adicionales", "Balanced":"Equilibrado", "Full Time":"Tiempo completo"};
+      const pathLabel = es ? (pathLabels[roadmap.path.label] || roadmap.path.label) : roadmap.path.label;
+      const pathHours = es ? roadmap.path.hours.replace("hours/week", "horas/semana") : roadmap.path.hours;
+      const narrativeHtml = es && narrative
+        ? this.description("Tus respuestas sugieren que la flexibilidad es importante para ti.")
+        : (narrative ? this.description(narrative) : "");
+      const confidenceHtml = roadmap.scores.confidenceSupport
+        ? this.description(es ? "Ruta paso a paso. Comienza con los fundamentos y gana confianza mediante la práctica." : this.config.confidenceCopy)
+        : "";
       return this.shell(screen, `
-        <div class="roadmap-heading"><p>${this.escape(roadmap.path.label)} · ${this.escape(roadmap.path.hours)}</p>${this.title(screen.title)}${this.description(screen.subhead)}</div>
+        <div class="roadmap-heading"><p>${this.escape(pathLabel)} · ${this.escape(pathHours)}</p>${this.title(screen.title)}${this.description(screen.subhead)}</div>
         <p class="chart-caption">${this.escape(screen.metric)}</p>
         <p data-roadmap-status class="roadmap-status" aria-hidden="true"></p>
         ${this.roadmapChart(roadmap)}
         <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"></article>
-        ${echo ? `<p>You chose ${this.escape(echo)}.</p>` : ""}
-        ${narrative ? this.description(narrative) : ""}
-        ${roadmap.scores.confidenceSupport ? this.description(this.config.confidenceCopy) : ""}
+        ${echo ? `<p>${es ? "Elegiste" : "You chose"} ${this.escape(echo)}.</p>` : ""}
+        ${narrativeHtml}
+        ${confidenceHtml}
         ${this.description(screen.rangeFraming)}
-        <p><strong>How this roadmap was calculated</strong></p><p>${this.escape(screen.methodology)}</p>
+        <p><strong>${es ? "Cómo se calculó esta hoja de ruta" : "How this roadmap was calculated"}</strong></p><p>${this.escape(screen.methodology)}</p>
         <p class="legal-note">${this.escape(screen.disclaimer)}</p>
         ${this.workRequirements()}
         <div class="screen__actions roadmap-next">${this.button(screen.action, "data-advance data-roadmap-next hidden")}</div>`, "screen--roadmap screen--roadmap-result");
@@ -786,11 +799,13 @@
         dot.setAttribute("cx", point.x);
         dot.setAttribute("cy", point.y);
       };
-      const labels = {1:"Training foundation",4:"Early progress",8:"Building consistency",12:"Estimated monthly range"};
+      const labels = this.state.language === "es"
+        ? {1:"Fundamentos de la capacitación",4:"Progreso inicial",8:"Desarrollo de constancia",12:"Rango mensual estimado"}
+        : {1:"Training foundation",4:"Early progress",8:"Building consistency",12:"Estimated monthly range"};
       const milestone = (month, track) => {
         const value = month === 12 ? model.bounds.map((amount) => this.money(amount)).join("–") + "/mo"
           : month === 1 ? "" : this.money(Math.round(model.values[month - 1] / 100) * 100) + "/mo";
-        card.innerHTML = `<span>Month ${month}</span><h2>${labels[month]}</h2>${value ? `<strong>${this.escape(value)}</strong>` : ""}`;
+        card.innerHTML = `<span>${this.state.language === "es" ? "Mes" : "Month"} ${month}</span><h2>${labels[month]}</h2>${value ? `<strong>${this.escape(value)}</strong>` : ""}`;
         this.main.querySelector(`[data-month-marker="${month}"]`)?.classList.add("is-visible");
         if (track) this.track("roadmap_milestone_viewed", {month});
       };
