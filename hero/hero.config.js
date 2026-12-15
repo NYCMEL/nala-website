@@ -3,7 +3,7 @@ window.app = window.app || {};
 window.app.hero = [
     {
 	title:       (window.i18n ? window.i18n.t('hero.title')       : 'Master the art of professional locksmithing'),
-	description: (window.i18n ? window.i18n.t('hero.description') : 'Join thousands of students learning modern security technology with bilingual courses, hands-on training, and industry-recognized certifications.'),
+	description: (window.i18n ? window.i18n.t('hero.description') : 'Learn modern security technology through bilingual courses and practical, hands-on training.'),
 	cta:         (window.i18n ? window.i18n.t('hero.cta')         : 'Get Started'),
 	image: "img/homepage-ofir-wed-0819/nala-ofir-wed-0819-image-01.jpg",
 	backgroundImage: "",

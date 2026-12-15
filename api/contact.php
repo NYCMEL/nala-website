@@ -21,10 +21,14 @@ function nala_contact_html($value) {
     return nl2br(htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'));
 }
 
+function nala_contact_first_filled($primary, $fallback) {
+    return trim((string) $primary) !== '' ? $primary : $fallback;
+}
+
 $profile = is_array($data['profile'] ?? null) ? $data['profile'] : array();
-$name = nala_contact_clean($profile['name'] ?? ($data['name'] ?? ''));
-$email = filter_var(trim((string) ($profile['email'] ?? ($data['email'] ?? ''))), FILTER_VALIDATE_EMAIL);
-$phone = nala_contact_clean($profile['phone'] ?? ($data['phone'] ?? ''));
+$name = nala_contact_clean(nala_contact_first_filled($data['name'] ?? '', $profile['name'] ?? ''));
+$email = filter_var(trim((string) nala_contact_first_filled($data['email'] ?? '', $profile['email'] ?? '')), FILTER_VALIDATE_EMAIL);
+$phone = nala_contact_clean(nala_contact_first_filled($data['phone'] ?? '', $profile['phone'] ?? ''));
 $userId = nala_contact_clean($profile['userId'] ?? '');
 $subject = nala_contact_clean($data['subject'] ?? '');
 $message = trim((string) ($data['message'] ?? ''));

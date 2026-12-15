@@ -9,7 +9,20 @@
 
         <form class="mtk-contact__form" novalidate>
             <p class="mtk-contact__required-note">Fields marked with an asterisk (*) are required.</p>
-            <div class="mtk-contact__profile-note" data-profile-note hidden></div>
+            <label class="mtk-contact__field">
+                <span data-i18n="contact.name">Name <strong aria-hidden="true">*</strong></span>
+                <input name="name" type="text" autocomplete="name" required>
+            </label>
+
+            <label class="mtk-contact__field">
+                <span data-i18n="contact.email">Email <strong aria-hidden="true">*</strong></span>
+                <input name="email" type="email" autocomplete="email" required>
+            </label>
+
+            <label class="mtk-contact__field mtk-contact__field--full">
+                <span data-i18n="contact.phone">Phone</span>
+                <input name="phone" type="tel" autocomplete="tel">
+            </label>
 
             <label class="mtk-contact__field mtk-contact__field--full">
                 <span>Subject <strong aria-hidden="true">*</strong></span>

@@ -23,32 +23,8 @@ window.app.footer = {
     },
     social: {
 	title: _footerT('footer.social.title', 'Social Media'),
-	links: [
-	    {
-		platform: "facebook",
-		url: "https://facebook.com/nala-association",
-		icon: "fab fa-facebook-f",
-		label: "Facebook"
-	    },
-	    {
-		platform: "instagram",
-		url: "https://instagram.com/nala-association",
-		icon: "fab fa-instagram",
-		label: "Instagram"
-	    },
-	    {
-		platform: "linkedin",
-		url: "https://linkedin.com/company/nala-association",
-		icon: "fab fa-linkedin-in",
-		label: "LinkedIn"
-	    },
-	    {
-		platform: "youtube",
-		url: "https://youtube.com/nala-association",
-		icon: "fab fa-youtube",
-		label: "YouTube"
-	    }
-	]
+	// Keep unverified or placeholder profiles out of the rendered site.
+	links: []
     },
     copyright: {
 	text: _footerT('footer.copyright', '2026 NALA - North American Locksmith Association')

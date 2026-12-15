@@ -198,9 +198,12 @@
     }
 
     function buildCTA(plan) {
-        var btn = document.createElement("div");
+        var btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "btn btn-lg btn-path";
         btn.textContent = plan.cta || "";
+        btn.dataset.purchasePlan = plan.id || "";
+        btn.setAttribute("aria-label", (plan.cta || "Select") + " " + (plan.title || "plan"));
 
         btn.addEventListener("click", function () {
             wc.publish("mtk-path:click", { plan: plan.id });

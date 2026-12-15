@@ -240,6 +240,25 @@
       en: 'Could not send your message. Please try again.',
       es: 'No se pudo enviar tu mensaje. Inténtalo de nuevo.'
     },
+    'contact.name': { en: 'Name *', es: 'Nombre *' },
+    'contact.email': { en: 'Email *', es: 'Correo electrónico *' },
+    'contact.phone': { en: 'Phone', es: 'Teléfono' },
+    'home.story.training.eyebrow': { en: 'Online training platform', es: 'Plataforma de capacitación en línea' },
+    'home.story.training.heading': { en: 'Learn modern locksmithing with a clear digital path.', es: 'Aprende cerrajería moderna con una ruta digital clara.' },
+    'home.story.training.body': { en: 'NALA brings the lessons, tools, smart-lock concepts, and practical course flow into one guided student experience you can follow at your own pace.', es: 'NALA reúne las lecciones, las herramientas, los conceptos de cerraduras inteligentes y el contenido práctico en una experiencia guiada que puedes seguir a tu propio ritmo.' },
+    'home.story.training.cta': { en: 'Start learning', es: 'Comienza a aprender' },
+    'home.story.curriculum.eyebrow': { en: 'What you will learn', es: 'Lo que aprenderás' },
+    'home.story.curriculum.heading': { en: 'Build practical skill across real locksmith services.', es: 'Desarrolla habilidades prácticas para servicios reales de cerrajería.' },
+    'home.story.curriculum.body': { en: 'The course path introduces core work areas, from residential hardware and smart locks to automotive tools, cylinders, key duplication, safes, and commercial systems.', es: 'La ruta del curso presenta áreas de trabajo esenciales, desde herrajes residenciales y cerraduras inteligentes hasta herramientas automotrices, cilindros, duplicado de llaves, cajas fuertes y sistemas comerciales.' },
+    'home.story.curriculum.cta': { en: 'See the course', es: 'Ver el curso' },
+    'home.story.career.eyebrow': { en: 'Career opportunity', es: 'Oportunidad profesional' },
+    'home.story.career.heading': { en: 'Turn training into services people need.', es: 'Convierte tu capacitación en servicios que la gente necesita.' },
+    'home.story.career.body': { en: 'Students learn skills that can support real customer work, local service calls, and a flexible path toward independent business ownership.', es: 'Los estudiantes adquieren habilidades para atender clientes reales, realizar servicios locales y avanzar con flexibilidad hacia la creación de su propio negocio.' },
+    'home.story.career.cta': { en: 'Build your path', es: 'Construye tu camino' },
+    'home.story.technology.eyebrow': { en: 'Modern locksmithing', es: 'Cerrajería moderna' },
+    'home.story.technology.heading': { en: 'Smart technology made practical and approachable.', es: 'Tecnología inteligente, práctica y accesible.' },
+    'home.story.technology.body': { en: 'NALA helps students understand modern access hardware, smart locks, and everyday locksmith technology in a way that feels clear, hands-on, and usable.', es: 'NALA ayuda a los estudiantes a comprender los sistemas modernos de acceso, las cerraduras inteligentes y la tecnología cotidiana de cerrajería de una forma clara, práctica y útil.' },
+    'home.story.technology.cta': { en: 'Get started', es: 'Comenzar' },
     'dashboard.biabSetupTitle': {
       en: 'Complete Business in a Box setup',
       es: 'Completa la configuración de Negocio en una Caja'
@@ -259,8 +278,8 @@
       es: 'Domina el arte de la cerrajería profesional'
     },
     'hero.description': {
-      en: 'Join thousands of students learning modern security technology with bilingual courses, hands-on training, and industry-recognized certifications.',
-      es: 'Únete a miles de estudiantes que aprenden tecnología de seguridad moderna con cursos bilingües, entrenamiento práctico y certificaciones reconocidas por la industria.'
+      en: 'Learn modern security technology through bilingual courses and practical, hands-on training.',
+      es: 'Aprende tecnología de seguridad moderna mediante cursos bilingües y capacitación práctica.'
     },
     'hero.cta': {
       en: 'Get Started',

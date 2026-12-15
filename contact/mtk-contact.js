@@ -9,7 +9,9 @@
             this.messageInput = root.querySelector('[name="message"]');
             this.messageHtmlInput = root.querySelector('[name="messageHtml"]');
             this.attachmentsEl = root.querySelector("[data-attachments]");
-            this.profileNote = root.querySelector("[data-profile-note]");
+            this.nameInput = root.querySelector('[name="name"]');
+            this.emailInput = root.querySelector('[name="email"]');
+            this.phoneInput = root.querySelector('[name="phone"]');
             this.images = [];
             this.prefill();
             this.bind();
@@ -32,18 +34,9 @@
 
         prefill() {
             const profile = this.profile();
-            const missing = [];
-            if (!profile.name) missing.push("name");
-            if (!profile.email) missing.push("email");
-            if (!profile.phone) missing.push("phone");
-            if (!this.profileNote) return;
-            if (!missing.length) {
-                this.profileNote.hidden = true;
-                this.profileNote.innerHTML = "";
-                return;
-            }
-            this.profileNote.hidden = false;
-            this.profileNote.innerHTML = 'Your profile is missing ' + missing.join(", ") + '. <button type="button" data-open-profile>Fill in personal info</button>, or include those details in your message.';
+            if (this.nameInput && !this.nameInput.value) this.nameInput.value = profile.name;
+            if (this.emailInput && !this.emailInput.value) this.emailInput.value = profile.email;
+            if (this.phoneInput && !this.phoneInput.value) this.phoneInput.value = profile.phone;
         }
 
         bind() {
@@ -57,13 +50,6 @@
                 if (formatButton) {
                     event.preventDefault();
                     this.applyFormat(formatButton.getAttribute("data-format-command"));
-                }
-                if (event.target.closest("[data-open-profile]")) {
-                    event.preventDefault();
-                    window.__nalaSettingsTargetTab = "privacy";
-                    if (window.wc && wc.pages && typeof wc.pages.show === "function") {
-                        wc.pages.show("settings");
-                    }
                 }
             });
             this.form.addEventListener("input", () => this.syncMessage());
@@ -141,7 +127,13 @@
             formData.forEach((value, key) => {
                 payload[key] = String(value || "").trim();
             });
-            payload.profile = this.profile();
+            const profile = this.profile();
+            payload.profile = {
+                name: payload.name || profile.name,
+                email: payload.email || profile.email,
+                phone: payload.phone || profile.phone,
+                userId: profile.userId
+            };
             payload.images = this.images;
 
             if (this.submitButton) this.submitButton.disabled = true;

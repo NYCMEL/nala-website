@@ -46,7 +46,7 @@
         var regular = premium && addOn ? premium + addOn : full;
 
         if (!regular) {
-            regular = parsePrice("$3,998");
+            regular = parsePrice("$4,199");
         }
 
         var discounted = Math.max(regular - discount, 0);
@@ -59,7 +59,7 @@
 
     function _buildPath() {
         var t = window.i18n ? window.i18n.t.bind(window.i18n) : function(k){ return k; };
-        var premiumTotal = getDisplayPrice('premium', "$1,999");
+        var premiumTotal = getDisplayPrice('premium', "$1,499");
         var businessBundle = businessBundlePricing();
         var businessTotal = businessBundle.total;
         return {

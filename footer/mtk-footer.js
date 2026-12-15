@@ -110,9 +110,17 @@
 	    ].join('');
 	    
 	    // Build social links
-	    const socialLinks = data.social.links
+	    const socialLinks = (data.social && Array.isArray(data.social.links) ? data.social.links : [])
 		  .map(social => createSocialLink(social))
 		  .join('');
+	    const columnClass = socialLinks ? 'col-12 col-md-4' : 'col-12 col-md-6';
+	    const socialColumn = socialLinks ? `
+            <div class="col-12 col-md-4">
+              <div class="mtk-footer__social">
+                <h3 class="mtk-footer__section-title">${data.social.title}</h3>
+                <ul class="mtk-footer__social-list">${socialLinks}</ul>
+              </div>
+            </div>` : '';
 	    
 	    // Build complete footer HTML
 	    const footerHTML = `
@@ -120,7 +128,7 @@
           <div class="row">
             
             <!-- Brand Column -->
-            <div class="col-12 col-md-4">
+            <div class="${columnClass}">
               <div class="mtk-footer__brand">
                 <img 
                   src="${data.brand.logo}" 
@@ -132,7 +140,7 @@
             </div>
             
             <!-- Contact Column -->
-            <div class="col-12 col-md-4">
+            <div class="${columnClass}">
               <div class="mtk-footer__contact">
                 <h3 class="mtk-footer__section-title">${data.contact.title}</h3>
                 <ul class="mtk-footer__contact-list">
@@ -141,15 +149,7 @@
               </div>
             </div>
             
-            <!-- Social Column -->
-            <div class="col-12 col-md-4">
-              <div class="mtk-footer__social">
-                <h3 class="mtk-footer__section-title">${data.social.title}</h3>
-                <ul class="mtk-footer__social-list">
-                  ${socialLinks}
-                </ul>
-              </div>
-            </div>
+            ${socialColumn}
             
           </div>
           
