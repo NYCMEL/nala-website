@@ -21,7 +21,7 @@
   }
 
   waitForElement("#mtk-carousel-root", (root) => {
-    const config = window.app && window.app.carousel;
+    let config = window.app && window.app.carousel;
     if (!config) return;
 
     const track = root.querySelector(".mtk-carousel-track");
@@ -84,6 +84,15 @@
 
     root.querySelector(".next").addEventListener("click", next);
     root.querySelector(".prev").addEventListener("click", prev);
+
+    document.addEventListener("carousel:rebuild", () => {
+      config = window.app && window.app.carousel;
+      if (!config || !Array.isArray(config.slides) || !config.slides.length) return;
+      index = Math.min(index, config.slides.length - 1);
+      clearInterval(timer);
+      build();
+      startAutoplay();
+    });
 
     build();
     startAutoplay();

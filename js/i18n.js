@@ -1818,7 +1818,7 @@
     setTimeout(function () {
       applyDOM();
       var rebuildEvents = [
-        'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
+        'hero:rebuild', 'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
         'path:rebuild', 'certification:rebuild', 'gift:rebuild', 'final:rebuild'
       ];
       rebuildEvents.forEach(function (evtName) {
@@ -1882,7 +1882,7 @@
 
       // 3. Fire per-component rebuild events so JS-rendered content redraws
       var rebuildEvents = [
-        'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
+        'hero:rebuild', 'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
         'path:rebuild', 'certification:rebuild', 'gift:rebuild', 'final:rebuild'
       ];
       rebuildEvents.forEach(function (evtName) {
@@ -1897,7 +1897,7 @@
       applyAllConfigs();
       applyDOM(document);
       var rebuildEvents = [
-        'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
+        'hero:rebuild', 'carousel:rebuild', 'tiles:rebuild', 'courses:rebuild',
         'path:rebuild', 'certification:rebuild', 'gift:rebuild', 'final:rebuild'
       ];
       rebuildEvents.forEach(function (evtName) {

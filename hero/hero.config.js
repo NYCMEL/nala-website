@@ -21,5 +21,6 @@ document.addEventListener('i18n:changed', function () {
 	window.app.hero[0].title       = window.i18n.t('hero.title');
 	window.app.hero[0].description = window.i18n.t('hero.description');
 	window.app.hero[0].cta         = window.i18n.t('hero.cta');
+	document.dispatchEvent(new CustomEvent('hero:rebuild'));
     }
 });

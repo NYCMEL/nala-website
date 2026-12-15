@@ -281,4 +281,6 @@
         var container = root && root.querySelector(".container");
         if (container) schedulePathCardAlignment(container);
     });
+
+    document.addEventListener("path:rebuild", init);
 })();

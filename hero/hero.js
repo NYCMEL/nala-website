@@ -152,6 +152,12 @@
 	}, 100);
     }
 
+    document.addEventListener("hero:rebuild", function() {
+	if (window.app && window.app.hero && window.app.hero[0]) {
+	    initHero(window.app.hero[0]);
+	}
+    });
+
     // Wait for container and hero data before rendering
     waitForElement("#MTK-hero", function(container) {
 	wc.log("hero: waitForElement...", app.hero)
