@@ -32,12 +32,6 @@
         return money(amount, Math.round(amount) === amount ? 0 : 2);
     }
 
-    function monthlyPrice(totalDisplay) {
-        var total = parsePrice(totalDisplay);
-        if (!total) return "";
-        return money(total / 24, 2);
-    }
-
     function businessBundlePricing() {
         var discount = 200;
         var premium = getPriceAmount("premium");
@@ -84,7 +78,7 @@
                 {
                     id:          "premium",
                     title:       t('path.premium.title'),
-                    price:       monthlyPrice(premiumTotal),
+                    price:       premiumTotal,
                     period:      t('path.premium.period'),
                     totalPrice:  t('path.totalPrice').replace('{price}', premiumTotal),
                     bonusLabel:  t('path.bonusLabel'),
@@ -103,7 +97,7 @@
                 {
                     id:          "business",
                     title:       t('path.business.title'),
-                    price:       monthlyPrice(businessTotal),
+                    price:       businessTotal,
                     period:      t('path.business.period'),
                     totalPrice:  t('path.totalPrice').replace('{price}', businessTotal),
                     discountNote: t('path.business.discountNote')

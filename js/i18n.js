@@ -751,8 +751,8 @@
     'path.trial.f4': { en: 'Upgrade anytime',                 es: 'Mejora en cualquier momento' },
     'path.premium.title':       { en: 'Premium', es: 'Premium' },
     'path.premium.period': {
-      en: 'per month for 24 months with Klarna',
-      es: 'por mes durante 24 meses con Klarna'
+      en: 'one-time price; financing options may appear at checkout',
+      es: 'precio único; pueden aparecer opciones de financiamiento al pagar'
     },
     'path.totalPrice': {
       en: 'Total price {price}',
@@ -785,8 +785,8 @@
     'path.premium.f5': { en: 'Car lockout kit included',           es: 'Kit de apertura de autos incluido' },
     'path.business.title':       { en: 'Business in a Box',       es: 'Negocio en una Caja' },
     'path.business.period': {
-      en: 'per month for 24 months with Klarna',
-      es: 'por mes durante 24 meses con Klarna'
+      en: 'one-time price; financing options may appear at checkout',
+      es: 'precio único; pueden aparecer opciones de financiamiento al pagar'
     },
     'path.business.bonus': {
       en: 'A lock pick tool set is included with your Business in a Box purchase.',

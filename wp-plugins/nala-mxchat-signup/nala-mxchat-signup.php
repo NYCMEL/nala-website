@@ -749,10 +749,10 @@ function nala_mxchat_signup_fast_answer(string $message): string
 
     if ($asks_trust) {
         if ($lang === 'es') {
-            return 'Si, NALA es un programa real de capacitacion en cerrajeria. Tiene mas de 10 anos de experiencia, mas de 20K estudiantes capacitados, lecciones gratis antes de comprar y una muestra de certificado en la pagina principal.' . "\n\n" . 'La forma inteligente de comprobarlo es empezar gratis y ver el entrenamiento: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
+            return 'Si, NALA ofrece un programa de capacitacion en cerrajeria con lecciones gratis antes de comprar y una muestra de certificado en la pagina principal.' . "\n\n" . 'La forma inteligente de comprobar si encaja contigo es empezar gratis y ver el entrenamiento: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
-        return 'Yes, NALA is a real locksmith training program. It has 10+ years of experience, 20K+ students trained, free lessons before purchase, and a sample certificate on the homepage.' . "\n\n" . 'The smart way to check the fit is to start free and see the training: [Start free lessons / Register](' . $register_link . ').';
+        return 'NALA offers a locksmith training program with free lessons before purchase and a sample certificate on the homepage.' . "\n\n" . 'The smart way to check the fit is to start free and see the training: [Start free lessons / Register](' . $register_link . ').';
     }
 
     if ($asks_business_launch) {
@@ -765,10 +765,10 @@ function nala_mxchat_signup_fast_answer(string $message): string
 
     if ($asks_job_guarantee) {
         if ($lang === 'es') {
-            return 'NALA no debe prometer un trabajo o ingresos garantizados. Lo valioso es la preparacion: habilidades practicas, certificacion, practica repetible y Business in a Box si quieres lanzar tu propio servicio. NALA tambien destaca 95% de colocacion laboral como una senal fuerte de enfoque practico.' . "\n\n" . 'Empieza gratis y mira si el camino te motiva: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
+            return 'NALA no promete trabajo, ingresos ni colocacion garantizados. Lo valioso es la preparacion: habilidades practicas, certificacion, practica repetible y Business in a Box si quieres lanzar tu propio servicio.' . "\n\n" . 'Empieza gratis y mira si el camino te motiva: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
-        return 'NALA should not promise a guaranteed job or guaranteed income. The value is preparation: practical skills, certification, replayable training, and Business in a Box if you want to launch your own service. NALA also highlights 95% job placement as a strong signal that the program is built around practical outcomes.' . "\n\n" . 'Start free and see if the path motivates you: [Start free lessons / Register](' . $register_link . ').';
+        return 'NALA does not promise a guaranteed job, income, or placement. The value is preparation: practical skills, certification, replayable training, and Business in a Box if you want to launch your own service.' . "\n\n" . 'Start free and see if the path motivates you: [Start free lessons / Register](' . $register_link . ').';
     }
 
     if ($asks_price) {
@@ -809,31 +809,31 @@ function nala_mxchat_signup_fast_answer(string $message): string
 
     if ($asks_placement) {
         if ($lang === 'es') {
-            return 'NALA destaca un 95% de colocacion laboral, una senal fuerte de que el programa esta orientado a resultados practicos: habilidades reales, certificacion y preparacion para oportunidades.' . "\n\n" . 'Si tu meta es trabajar, enfocate en el camino: aprende las habilidades, practica en serio, aprueba los examenes requeridos y gana confianza para servicios reales.' . $personal('placement') . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Empieza gratis y mira si este camino te motiva: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
+            return 'NALA no publica aqui una tasa de colocacion verificada ni garantiza empleo. Si tu meta es trabajar, enfocate en el camino: aprende las habilidades, practica en serio, completa los requisitos aplicables y gana confianza para servicios reales.' . $personal('placement') . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Empieza gratis y mira si este camino te motiva: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
-        return 'NALA highlights 95% job placement, which is a strong signal that the program is built around practical outcomes: real skills, certification, and preparation for opportunities.' . "\n\n" . 'If your goal is work, focus on the path: learn the skills, practice seriously, pass the required exams, and build confidence for real service opportunities.' . $personal('placement') . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Start free and see if this path motivates you: [Start free lessons / Register](' . $register_link . ').';
+        return 'NALA does not publish a verified placement rate here or guarantee employment. If your goal is work, focus on the path: learn the skills, practice seriously, complete applicable requirements, and build confidence for real service opportunities.' . $personal('placement') . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Start free and see if this path motivates you: [Start free lessons / Register](' . $register_link . ').';
     }
 
     if ($asks_origin) {
         if ($lang === 'es') {
-            return 'NALA es un programa internacional de capacitacion en cerrajeria que ahora se expande en EE. UU. Tiene mas de 10 anos de experiencia y mas de 20K estudiantes capacitados, asi que no estas probando algo improvisado: estas entrando a un camino de entrenamiento ya probado.' . $personal('identity') . "\n\n" . 'Empieza gratis aqui para habilidades practicas y certificacion: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
+            return 'NALA ofrece capacitacion online en cerrajeria para estudiantes en EE. UU. Puedes revisar las lecciones gratuitas antes de decidir si el camino te conviene.' . $personal('identity') . "\n\n" . 'Empieza gratis aqui para conocer el entrenamiento: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
-        return 'NALA is an international locksmith training program now expanding in the U.S. It has 10+ years of experience and 20K+ students trained, so you are not testing something improvised: you are stepping into a proven training path.' . $personal('identity') . "\n\n" . 'Start free here for practical skills and certification: [Start free lessons / Register](' . $register_link . ').';
+        return 'NALA offers online locksmith training for students in the U.S. You can review the free lessons before deciding whether the path fits you.' . $personal('identity') . "\n\n" . 'Start free here to see the training: [Start free lessons / Register](' . $register_link . ').';
     }
 
     if ($asks_identity || $asks_history || $asks_students) {
         if ($lang === 'es') {
             return 'NALA es la North American Locksmith Association. Ofrece capacitacion online de cerrajeria enfocada en habilidades practicas para trabajo automotriz, residencial, comercial, puertas y cajas fuertes. Es una forma emocionante de aprender una habilidad real desde casa, a tu propio ritmo, con un camino claro hacia certificacion y posibles servicios pagados.' . $personal('identity') . "\n\n"
-                . '- Experiencia: mas de 10 anos' . "\n"
-                . '- Estudiantes capacitados: mas de 20K' . "\n\n"
+                . '- Lecciones gratuitas disponibles antes de comprar' . "\n"
+                . '- Aprende online y a tu propio ritmo' . "\n\n"
                 . 'El mejor paso es probarlo ahora: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
         return 'NALA is the North American Locksmith Association. It offers online locksmith training focused on practical skills for automotive, residential, commercial, door, and safe-related work. It is an exciting way to build a real-world trade skill from home, at your own pace, with a clear path toward certification and potential paid services.' . $personal('identity') . "\n\n"
-            . '- Experience: 10+ years' . "\n"
-            . '- Students trained: 20K+' . "\n\n"
+            . '- Free lessons available before purchase' . "\n"
+            . '- Online, self-paced learning' . "\n\n"
             . 'The best next step is to try it now: [Start free lessons / Register](' . $register_link . ').';
     }
 
@@ -886,22 +886,11 @@ function nala_mxchat_signup_message_asks_pricing(string $message): bool
 
 function nala_mxchat_signup_klarna_payment_phrase(string $lang): string
 {
-    $prices = nala_mxchat_signup_pricing_data();
-    $premium = nala_mxchat_signup_format_plan_price($prices['premium'] ?? []);
-
     if ($lang === 'es') {
-        if ($premium) {
-            return "\n\n" . 'Cuando estes listo, Klarna muestra Premium como ' . $premium['monthly'] . ' por mes durante 24 meses en checkout cuando esta disponible y aprobado.';
-        }
-
-        return "\n\n" . 'Cuando esta disponible y aprobado, Klarna divide el pago durante 24 meses en checkout.';
+        return "\n\n" . 'Las opciones y condiciones de financiamiento, cuando esten disponibles y seas aprobado, se muestran al pagar.';
     }
 
-    if ($premium) {
-        return "\n\n" . 'When you are ready, Klarna shows Premium as ' . $premium['monthly'] . ' per month for 24 months at checkout when available and approved.';
-    }
-
-    return "\n\n" . 'When available and approved, Klarna spreads the payment over 24 months at checkout.';
+    return "\n\n" . 'Financing options and terms, when available and approved, are shown at checkout.';
 }
 
 function nala_mxchat_signup_skill_investment_phrase(string $lang): string
@@ -942,19 +931,19 @@ function nala_mxchat_signup_pricing_answer(string $lang, string $register_link, 
 
     if (!$premium && !$business) {
         if ($lang === 'es') {
-            return 'NALA empieza con lecciones gratis y se vuelve mas valioso cuando actualizas para convertir la curiosidad en una habilidad practica. Cuando Klarna esta disponible, el pago mensual se calcula sobre 24 meses. Premium desbloquea el entrenamiento completo, certificacion y kit de apertura de autos; los estudiantes deben esperar comprar herramientas adicionales con el tiempo. Business in a Box agrega herramientas para lanzar el negocio.' . $personal . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Empieza gratis y mira las opciones de compra: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
+            return 'NALA empieza con lecciones gratis y se vuelve mas valioso cuando actualizas para convertir la curiosidad en una habilidad practica. Las opciones y condiciones de financiamiento, cuando esten disponibles y seas aprobado, se muestran al pagar. Premium desbloquea el entrenamiento completo, certificacion y kit de apertura de autos; los estudiantes deben esperar comprar herramientas adicionales con el tiempo. Business in a Box agrega herramientas para lanzar el negocio.' . $personal . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Empieza gratis y mira las opciones de compra: [Empezar lecciones gratis / Registrarte](' . $register_link . ').';
         }
 
-        return 'NALA starts with free lessons and becomes more valuable when you upgrade to turn curiosity into a practical skill. When Klarna is available, monthly pricing is calculated over 24 months. Premium unlocks the full training, certification path, and car lockout kit; students should expect to buy additional tools over time. Business in a Box adds tools to launch the business.' . $personal . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Start free and see the purchase options: [Start free lessons / Register](' . $register_link . ').';
+        return 'NALA starts with free lessons and becomes more valuable when you upgrade to turn curiosity into a practical skill. Financing options and terms, when available and approved, are shown at checkout. Premium unlocks the full training, certification path, and car lockout kit; students should expect to buy additional tools over time. Business in a Box adds tools to launch the business.' . $personal . nala_mxchat_signup_skill_investment_phrase($lang) . "\n\n" . 'Start free and see the purchase options: [Start free lessons / Register](' . $register_link . ').';
     }
 
     if ($lang === 'es') {
         $lines = ['NALA empieza gratis, pero el valor esta en actualizar cuando quieras convertir el interes en una habilidad practica.', '', 'Las opciones son:'];
         if ($premium) {
-            $lines[] = '- Premium: ' . $premium['monthly'] . ' por mes durante 24 meses con Klarna. Total: ' . $premium['total'] . '. Incluye entrenamiento completo, certificacion y kit de apertura de autos. Debes esperar comprar herramientas adicionales con el tiempo.';
+            $lines[] = '- Premium: precio total ' . $premium['total'] . '. Incluye entrenamiento completo, certificacion y kit de apertura de autos. Las opciones de financiamiento, si estan disponibles y eres aprobado, aparecen al pagar. Debes esperar comprar herramientas adicionales con el tiempo.';
         }
         if ($business) {
-            $lines[] = '- Premium + Business in a Box: ' . $business['monthly'] . ' por mes durante 24 meses con Klarna. Total: ' . $business['total'] . ' despues del descuento de paquete de ' . $business['discount'] . ' (regular ' . $business['regular'] . '). Agrega sitio web, logo, facturas, resenas y herramientas de lanzamiento.';
+            $lines[] = '- Premium + Business in a Box: precio total ' . $business['total'] . ' despues del descuento de paquete de ' . $business['discount'] . ' (regular ' . $business['regular'] . '). Las opciones de financiamiento, si estan disponibles y eres aprobado, aparecen al pagar. Agrega sitio web, logo, facturas, resenas y herramientas de lanzamiento.';
         }
         if ($business_addon) {
             $lines[] = '- Business in a Box despues de comprar Premium por separado: total ' . $business_addon['total'] . '.';
@@ -970,10 +959,10 @@ function nala_mxchat_signup_pricing_answer(string $lang, string $register_link, 
 
     $lines = ['NALA starts free, but the value is upgrading when you want to turn interest into a practical skill.', '', 'The options are:'];
     if ($premium) {
-        $lines[] = '- Premium: ' . $premium['monthly'] . ' per month for 24 months with Klarna. Total: ' . $premium['total'] . '. Includes full training, certification path, and car lockout kit. Expect to buy additional tools over time.';
+        $lines[] = '- Premium: total price ' . $premium['total'] . '. Includes full training, certification path, and car lockout kit. Financing options, when available and approved, appear at checkout. Expect to buy additional tools over time.';
     }
     if ($business) {
-        $lines[] = '- Premium + Business in a Box: ' . $business['monthly'] . ' per month for 24 months with Klarna. Total: ' . $business['total'] . ' after the ' . $business['discount'] . ' bundle discount (regular ' . $business['regular'] . '). Adds website, logo, invoices, reviews, and launch tools.';
+        $lines[] = '- Premium + Business in a Box: total price ' . $business['total'] . ' after the ' . $business['discount'] . ' bundle discount (regular ' . $business['regular'] . '). Financing options, when available and approved, appear at checkout. Adds website, logo, invoices, reviews, and launch tools.';
     }
     if ($business_addon) {
         $lines[] = '- Business in a Box after buying Premium separately: total ' . $business_addon['total'] . '.';
@@ -1006,7 +995,7 @@ function nala_mxchat_signup_pricing_context(): string
             continue;
         }
 
-        $line = '- ' . $name . ': ' . $plan['monthly'] . ' per month for 24 months with Klarna; total price ' . $plan['total'];
+        $line = '- ' . $name . ': total price ' . $plan['total'] . '; financing options, when available and approved, appear at checkout';
         if (!empty($plan['discount']) && !empty($plan['regular'])) {
             $line .= ' after ' . $plan['discount'] . ' bundle discount; regular total ' . $plan['regular'];
         }
