@@ -609,6 +609,7 @@
       const answer = this.answer(this.screenByKey("screen_20")) || {};
       const state = this.config.stateNames[answer.value];
       const rules = this.config.stateRules;
+      const spanish = this.state.language === "es";
       let text = "Check state and local locksmith requirements before offering paid services.";
       const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
       const current = today <= rules.reviewDue;
@@ -616,14 +617,23 @@
       if (current && rules.county.includes(answer.value)) text = `${state} law sets requirements administered by the county. Check with the relevant county office.`;
       if (current && rules.local.includes(answer.value)) text = `Some cities or counties in ${state} may have additional locksmith requirements. Check with the city or county where you plan to work.`;
       if (current && rules.reviewed.includes(answer.value)) text = "We did not identify a statewide locksmith-specific licensing requirement. Local or other business requirements may still apply.";
+      if (spanish) {
+        text = `Consulta los requisitos estatales y locales de cerrajería antes de ofrecer servicios remunerados.`;
+        if (current && rules.state.includes(answer.value)) text = `${state} regula los servicios de cerrajería. Los requisitos pueden depender de los servicios que ofrezcas y de si trabajas para una empresa o por cuenta propia.`;
+        if (current && rules.county.includes(answer.value)) text = `La ley de ${state} establece requisitos administrados por el condado. Consulta con la oficina correspondiente del condado.`;
+        if (current && rules.local.includes(answer.value)) text = `Algunas ciudades o condados de ${state} pueden tener requisitos adicionales. Consulta con la ciudad o el condado donde planeas trabajar.`;
+        if (current && rules.reviewed.includes(answer.value)) text = `No identificamos un requisito estatal específico de licencia de cerrajero. Aun así, pueden aplicarse requisitos locales o comerciales.`;
+      }
       const local = rules.localities[answer.value];
       const confirmedLocality = Boolean(local && local.id === answer.locality);
       const afterTransition = local?.effective && today >= local.effective;
       const source = (current || (confirmedLocality && afterTransition)) ?
         (confirmedLocality ? (afterTransition ? local.transitionSource : local.currentSource) : rules.sources[answer.value]) : "";
-      const link = source ? ` <a href="${this.escape(source)}" target="_blank" rel="noopener noreferrer">View official requirements</a>` : "";
+      const link = source ? ` <a href="${this.escape(source)}" target="_blank" rel="noopener noreferrer">${spanish ? "Ver requisitos oficiales" : "View official requirements"}</a>` : "";
       const overlay = confirmedLocality && (current || afterTransition) ? `<p>${this.escape(afterTransition ? local.later : local.current)}${link}</p>` : "";
-      return `<aside class="work-requirements"><h2>${this.escape(state ? "Working as a locksmith in " + state : "Locksmith work requirements")}</h2><p>${this.escape(text)}${overlay ? "" : link}</p>${overlay}<p>NALA issues a certificate of course completion. Check with the relevant licensing authority before offering paid locksmith services.</p></aside>`;
+      const heading = state ? (spanish ? "Trabajar como cerrajero/a en " : "Working as a locksmith in ") + state : (spanish ? "Requisitos para trabajar en cerrajería" : "Locksmith work requirements");
+      const certificate = spanish ? "NALA emite un certificado de finalización del curso. Consulta con la autoridad de licencias correspondiente antes de ofrecer servicios remunerados de cerrajería." : "NALA issues a certificate of course completion. Check with the relevant licensing authority before offering paid locksmith services.";
+      return `<aside class="work-requirements"><h2>${this.escape(heading)}</h2><p>${this.escape(text)}${overlay ? "" : link}</p>${overlay}<p>${certificate}</p></aside>`;
     }
 
     renderDiscovery(screen) {
@@ -969,11 +979,78 @@
     try {
       const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.7", document.baseURI));
       if (!response.ok) throw new Error("Funnel configuration unavailable");
-      window.nalaCareerAdvisor = new NalaCareerAdvisor(root, await response.json());
+      const config = await response.json();
+      if (new URLSearchParams(window.location.search).get("lang") === "es") localizeSpanish(config);
+      window.nalaCareerAdvisor = new NalaCareerAdvisor(root, config);
     } catch (error) {
       root.querySelector("[data-main]").textContent = "The assessment is temporarily unavailable. Please reload to try again.";
       console.error(error);
     }
+  }
+
+  function localizeSpanish(config) {
+    document.documentElement.lang = "es";
+    config.app.chapter = "Asesor profesional";
+    config.app.continueLabel = "Continuar";
+    config.app.defaultResponse = "Tu respuesta ayuda a crear tu hoja de ruta.";
+    config.app.insightLabel = "¿Sabías que?";
+
+    const translations = {
+      S01: ["Tu próximo capítulo", "Tu futuro puede estar más cerca de lo que imaginas.", "Responde unas preguntas breves y descubre si la cerrajería puede convertirse en tu próxima oportunidad.", "Esta experiencia dura unos 3 minutos y ofrece una evaluación personalizada basada en tus respuestas.", "Continuar"],
+      S02: ["Conociéndote", "Selecciona tu rango de edad", "Esto nos ayuda a personalizar tu hoja de ruta.", null, null, ["16–35", "35–65", "65+"]],
+      S03: ["Tu punto de partida", "¿Cuál opción describe mejor tu situación actual?", "", null, null, ["Trabajo a tiempo completo", "Trabajo a tiempo parcial", "Trabajo por cuenta propia", "Soy estudiante", "Estoy jubilado/a", "Actualmente estoy entre empleos"]],
+      S04: ["Lo que más importa", "¿Qué te gustaría mejorar ahora mismo?", "Elige la respuesta que mejor refleje tu situación actual.", null, null, ["Ganar más dinero", "Tener más libertad y control de mi tiempo", "Construir un futuro más seguro", "Mejorar la vida de mi familia", "Aprender una habilidad valiosa", "Comenzar un nuevo capítulo"]],
+      S05: ["Planifica tu apoyo", "¿Cuál es tu mayor inquietud al hacer un cambio?", "", null, null, ["No tengo suficiente tiempo", "Elegir el camino equivocado", "Me falta experiencia", "Tal vez no tenga éxito", "Quizá sea demasiado mayor", "Las decisiones importantes me abruman"]],
+      S06: ["Preparación para aprender", "¿Qué te ayuda a mantener el compromiso con el aprendizaje?", "Elige la respuesta que mejor te represente.", null, null, ["Seguir un plan claro paso a paso", "Aprender a mi propio ritmo", "Conocer el resultado final", "Ver mi progreso", "Recibir apoyo cuando lo necesito", "Integrar el aprendizaje en mi rutina"]],
+      S07: ["Tu horario", "¿Cuánto tiempo puedes dedicar a aprender cada semana?", "", null, null, ["Menos de 3 horas", "3–5 horas", "5–10 horas", "Más de 10 horas"]],
+      S08: ["Fortalezas personales", "¿Cuál de estas frases te describe mejor?", "Elige la frase que más se parezca a ti.", null, null, ["Cumplo lo que me propongo", "Encuentro soluciones", "Trabajo duro por metas valiosas", "Disfruto aprender y mejorar", "Las personas pueden contar conmigo", "Las decisiones correctas cambian el futuro"]],
+      S09: ["Tu forma de trabajar", "¿Qué tipo de trabajo te resulta más natural?", "", null, null, ["Trabajar de forma independiente", "Trabajar en equipo", "Una combinación de ambos", "Todavía lo estoy descubriendo"]],
+      S17: ["Aprendizaje moderno", "¿Qué estilo de aprendizaje te resulta más natural hoy?", "", null, null, ["Clases con horario fijo", "Libros y manuales impresos", "Aprendizaje flexible en casa y a mi ritmo", "Repetir las lecciones hasta sentir confianza", "La flexibilidad es lo más importante"]],
+      S18: ["Tu futuro", "Imagina esto...", "Una familia que no conoces espera a alguien en quien pueda confiar. Minutos después, sonríe porque tú llegaste para ayudar.", null, null, ["Orgullo", "Alivio", "Más confianza", "Preparación para la próxima llamada", "Todo lo anterior"]],
+      S19: ["Tu meta", "¿Cómo se vería el éxito al principio?", "", null, null, ["Ganar ingresos adicionales", "Construir una nueva carrera", "Trabajar por cuenta propia", "Crear más estabilidad", "Tener más libertad"]],
+      S20: ["Tu lugar de trabajo previsto", "¿Dónde trabajarás como cerrajero/a?", null, null, "Continuar"],
+      S21: ["Tu hoja de ruta personal", "Construyamos tu hoja de ruta personal.", "Antes compartiste lo que más te importa. Ahora convertiremos esas metas en una hoja de ruta personal.", null, "Crear mi hoja de ruta", ["Ingresos adicionales — 5–10 horas/semana", "Equilibrado — 10–20 horas/semana", "Tiempo completo — más de 20 horas/semana"]],
+      S22: ["Tu hoja de ruta personal", "Tu hoja de ruta personal", null, null, "Ver el siguiente paso"],
+      S23: ["NALA", "Tu futuro ya te está esperando.", "Tú tomas la decisión de avanzar. NALA aporta la estructura de capacitación y la orientación.", null, "Continuar"],
+      S24: ["Tu decisión", "¿Estás listo/a?", "Ya viste la oportunidad y construiste tu hoja de ruta. Ahora debes decidir si quieres comenzar.", null, "Sí, estoy listo/a"]
+    };
+
+    config.screens.forEach((screen) => {
+      const t = translations[screen.id];
+      if (!t) return;
+      if (t[0] != null) screen.chapter = t[0];
+      if (t[1] != null) screen.title = t[1];
+      if (t[2] != null) screen.description = t[2];
+      if (t[3] != null) screen.supporting = t[3];
+      if (t[4] != null) screen.action = t[4];
+      if (Array.isArray(t[5]) && Array.isArray(screen.options)) {
+        screen.options.forEach((option, index) => { if (t[5][index]) option.label = t[5][index]; });
+      }
+      if (screen.step) screen.step = screen.step.replace("Question", "Pregunta").replace("of", "de");
+      if (screen.question && t[1]) screen.question = t[1];
+    });
+
+    const location = config.screens.find((screen) => screen.id === "S20");
+    if (location) {
+      location.residence = "¿Dónde vives actualmente? (Opcional)";
+      location.locality = "¿En qué ciudad o condado planeas trabajar? (Opcional)";
+    }
+    const roadmap = config.screens.find((screen) => screen.id === "S22");
+    if (roadmap) {
+      roadmap.loadingSteps = ["Creando tu hoja de ruta personal…", "Revisando tus metas…", "Adaptando tu ruta de trabajo…", "Preparando tu hoja de ruta…"];
+      roadmap.disclaimer = "Los resultados individuales varían. Las estimaciones son ilustrativas y no garantizan ingresos, clientes, empleo ni resultados comerciales.";
+      roadmap.metric = "Ingresos mensuales estimados por servicios";
+      roadmap.subhead = "Basado en las metas, preferencias y ruta de trabajo que compartiste.";
+      roadmap.methodology = "Tu hoja de ruta personal es una estimación ilustrativa basada en la información que proporcionaste, la ruta elegida y supuestos documentados del sector. Los ingresos mensuales estimados son ingresos brutos antes de gastos e impuestos.";
+      roadmap.rangeFraming = "Tu hoja de ruta muestra un rango ilustrativo basado en la ruta y los supuestos de planificación seleccionados.";
+    }
+    const reveal = config.screens.find((screen) => screen.id === "S23");
+    if (reveal) {
+      reveal.secondTitle = "Estamos aquí para ayudarte a abrir esa puerta.";
+      reveal.support = "El programa de NALA enseña cerrajería paso a paso, desde los fundamentos hasta habilidades profesionales prácticas.";
+    }
+    const final = config.screens.find((screen) => screen.id === "S24");
+    if (final) final.closing = "Comienza con la capacitación y desarrolla la habilidad paso a paso.";
   }
 
   if (document.readyState === "loading") {
