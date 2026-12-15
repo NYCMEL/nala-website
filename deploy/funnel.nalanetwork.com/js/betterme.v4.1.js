@@ -536,7 +536,8 @@
     }
 
     feedbackPage(screen, body, modifier) {
-      return this.shell(screen, `<div class="feedback-page"><p class="feedback-page__eyebrow">Your response</p>${body}<div class="screen__actions screen__actions--feedback">${this.button(this.config.app.continueLabel, "data-advance", "primary-button--wide")}</div></div>`, `screen--feedback ${modifier || ""}`);
+      const responseLabel = this.state.language === "es" ? "Tu respuesta" : "Your response";
+      return this.shell(screen, `<div class="feedback-page"><p class="feedback-page__eyebrow">${responseLabel}</p>${body}<div class="screen__actions screen__actions--feedback">${this.button(this.config.app.continueLabel, "data-advance", "primary-button--wide")}</div></div>`, `screen--feedback ${modifier || ""}`);
     }
 
     renderGuidedChoice(screen) {
@@ -566,14 +567,15 @@
         `<option value="${code}" ${value === code ? "selected" : ""}>${this.escape(label)}</option>`).join("");
       const selected = (value, expected) => value === expected ? "selected" : "";
       const locality = this.config.stateRules.localities[answer.value];
+      const es = this.state.language === "es";
       const body = `${this.title(screen.title)}
         <div class="location-fields">
-          <label>Planned work state<select data-work-state><option value="">Select a state</option>${options(answer.value)}<option value="UNKNOWN" ${selected(answer.value, "UNKNOWN")}>I’m not sure yet</option></select></label>
-          ${locality ? `<label>${this.escape(screen.locality)}<select data-work-locality><option value="">Select an area if it applies</option><option value="${this.escape(locality.id)}" ${selected(answer.locality, locality.id)}>${this.escape(locality.label)}</option></select></label>` : ""}
-          <label>${this.escape(screen.residence)}<select data-residence><option value="">Select a location</option>
-          ${names[answer.value] ? `<option value="SAME" ${selected(answer.residenceChoice, "SAME")}>Same as my planned work state</option>` : ""}
-          ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>I live outside the United States</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>Prefer not to say</option></select></label>
-          <p>We use this to check course availability.</p>
+          <label>${es ? "Estado donde planeas trabajar" : "Planned work state"}<select data-work-state><option value="">${es ? "Selecciona un estado" : "Select a state"}</option>${options(answer.value)}<option value="UNKNOWN" ${selected(answer.value, "UNKNOWN")}>${es ? "Aún no estoy seguro/a" : "I’m not sure yet"}</option></select></label>
+          ${locality ? `<label>${this.escape(screen.locality)}<select data-work-locality><option value="">${es ? "Selecciona un área si corresponde" : "Select an area if it applies"}</option><option value="${this.escape(locality.id)}" ${selected(answer.locality, locality.id)}>${this.escape(locality.label)}</option></select></label>` : ""}
+          <label>${this.escape(screen.residence)}<select data-residence><option value="">${es ? "Selecciona una ubicación" : "Select a location"}</option>
+          ${names[answer.value] ? `<option value="SAME" ${selected(answer.residenceChoice, "SAME")}>${es ? "El mismo estado donde planeo trabajar" : "Same as my planned work state"}</option>` : ""}
+          ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>${es ? "Vivo fuera de Estados Unidos" : "I live outside the United States"}</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>${es ? "Prefiero no decirlo" : "Prefer not to say"}</option></select></label>
+          <p>${es ? "Usamos esta información para comprobar la disponibilidad del curso." : "We use this to check course availability."}</p>
         </div>
         ${this.showingFeedback(screen) && answer.value ? this.workRequirements() : ""}`;
       if (this.showingFeedback(screen) && answer.value) return this.feedbackPage(screen, body, "screen--location-feedback");
