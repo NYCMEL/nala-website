@@ -46,6 +46,7 @@
 
     restore() {
       const fallback = this.initialState();
+      if (new URLSearchParams(window.location.search).get("start") === "1") return fallback;
 
       try {
         const saved = JSON.parse(localStorage.getItem(this.config.storageKey));
