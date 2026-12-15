@@ -950,11 +950,11 @@
 
     document.addEventListener('i18n:changed', () => {
         const localizedConfig = buildDashboardConfig();
-        if (window.wc && typeof wc.publish === 'function') {
-            wc.publish('mtk-dashboard:config-update', localizedConfig);
-        } else if (window.__mtkDashboardInstance) {
+        if (window.__mtkDashboardInstance) {
             window.__mtkDashboardInstance.config = localizedConfig;
             window.__mtkDashboardInstance.render();
+        } else if (window.wc && typeof wc.publish === 'function') {
+            wc.publish('mtk-dashboard:config-update', localizedConfig);
         }
     });
 })();

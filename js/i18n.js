@@ -978,6 +978,7 @@
 
     // ── DASHBOARD ─────────────────────────────────────────────────
     'dashboard.continue':        { en: 'Continue with Program',         es: 'Continuar con el programa' },
+    'dashboard.resetBiab':       { en: 'Reset Business in a Box',       es: 'Restablecer Negocio en una Caja' },
     'dashboard.progress.label':  { en: 'Your progress to date:',       es: 'Tu progreso hasta la fecha:' },
     'dashboard.course.title':    { en: 'NALA locksmith course',       es: 'Curso de cerrajería de NALA' },
     'dashboard.chooseNext':      { en: 'Choose your next step:',        es: 'Elige tu siguiente paso:' },
