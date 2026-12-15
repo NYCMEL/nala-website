@@ -1435,7 +1435,11 @@ class _febe {
 }
 
 /* auto-init */
-window._febe = new _febe();
+try {
+    window._febe = new _febe();
+} catch (error) {
+    console.error("NALA controller initialization failed", error);
+}
 
 /* Checkout fallback kept in this core bundle because some privacy tools block
  * standalone commerce-named script files. */
