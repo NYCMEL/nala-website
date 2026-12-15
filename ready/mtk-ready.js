@@ -24,6 +24,10 @@ if (typeof MtkReady === 'undefined') {
             const btn = this.el.querySelector('.mtk-ready-btn');
             if (!btn) return;
             btn.addEventListener('click', () => {
+                if (typeof window.nalaStartAssessment === 'function') {
+                    window.nalaStartAssessment('trial');
+                    return;
+                }
                 wc.publish('mtk-ready:click', {
                     component: 'mtk-ready',
                     id: 'primary',

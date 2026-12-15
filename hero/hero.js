@@ -71,6 +71,10 @@
     }
 
     function showRegister() {
+	if (typeof window.nalaStartAssessment === 'function') {
+	    window.nalaStartAssessment('trial');
+	    return;
+	}
 	const pagesShell = document.getElementById('mtk-pages') || document.querySelector('mtk-pages');
 	if (pagesShell && typeof pagesShell.show === 'function') {
 	    pagesShell.show('register');

@@ -292,13 +292,7 @@
         function openRegister() {
             stopAboutFeaturedVideo();
 
-            if (typeof nalaShowRegister === "function") {
-                nalaShowRegister();
-            } else if (window.wc && wc.pages && typeof wc.pages.show === "function") {
-                wc.pages.show("register");
-            } else if (window.wc && typeof wc.publish === "function") {
-                wc.publish("mtk-ready:click");
-            }
+            if (typeof window.nalaStartAssessment === "function") window.nalaStartAssessment("trial");
         }
 
         function initAboutVideoGallery() {

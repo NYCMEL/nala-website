@@ -19,9 +19,14 @@
     }
 
     initialState() {
+      const query = new URLSearchParams(window.location.search);
+      const requestedPlan = ["trial", "premium", "business"].includes(query.get("plan")) ? query.get("plan") : "trial";
+      const requestedLanguage = query.get("lang") === "es" ? "es" : "en";
       return {
         version: this.config.version,
-        current: 0,
+        current: query.get("start") === "1" ? 1 : 0,
+        selectedPlan: requestedPlan,
+        language: requestedLanguage,
         answers: {},
         completed: {},
         roadmapRevealed: false,
@@ -54,6 +59,8 @@
           roadmapRevealed: Boolean(saved.roadmapRevealed),
           feedbackScreenId: typeof saved.feedbackScreenId === "string" ? saved.feedbackScreenId : null,
           sessionId: typeof saved.sessionId === "string" ? saved.sessionId : fallback.sessionId,
+          selectedPlan: fallback.selectedPlan,
+          language: fallback.language,
           updatedAt: saved.updatedAt || fallback.updatedAt
         };
 
@@ -215,9 +222,12 @@
             this.complete(screen);
             this.track("funnel_completed");
           }
-          this.main.querySelector("[data-enrollment-status]").hidden = false;
-          this.main.querySelector("[data-enrollment-status]").focus();
-          this.main.querySelector("[data-back-roadmap]").hidden = false;
+          const target = new URL("/", window.location.origin);
+          target.searchParams.set("assessment", "complete");
+          target.searchParams.set("plan", this.state.selectedPlan || "trial");
+          target.searchParams.set("lang", this.state.language || "en");
+          target.hash = (this.state.selectedPlan === "trial") ? "register" : "dashboard";
+          window.location.assign(target.toString());
         });
       }
     }

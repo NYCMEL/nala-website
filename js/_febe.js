@@ -1071,13 +1071,8 @@ class _febe {
 
     handlePathClick(data) {
 	const payload = data || {};
-	const buy = (window.wc && window.wc.buy) || window.nalaBuy;
-	if (
-	    (payload.plan === "premium" || payload.plan === "business") &&
-	    buy &&
-	    typeof buy.handlePurchasePlan === "function"
-	) {
-	    buy.handlePurchasePlan(payload.plan);
+	if (typeof window.nalaStartAssessment === "function") {
+	    window.nalaStartAssessment(payload.plan || "trial");
 	    return;
 	}
 
