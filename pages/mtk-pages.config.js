@@ -9,7 +9,7 @@ window.app.pages = [
         "cache": "true",
         "page":  "home",
         "label": "Home",
-        "url":   "<wc-include href='home/index.inc.html' />"
+        "url":   "<wc-include href='home/index.inc.html?v=20261215-i18n-rebuild' />"
     },
     {
         "cache": "true",
