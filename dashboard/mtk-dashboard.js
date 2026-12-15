@@ -904,6 +904,8 @@
 
         try {
             window.myConfig.user.fullName = fullName || 'User';
+            window.myConfig.progress.label = _t('dashboard.progress.label', 'Your progress to date:');
+            window.myConfig.progress.courseTitle = _t('dashboard.course.title', 'NALA locksmith course');
             window.myConfig.progress.percentage = Number(dashboard.progress || 0);
             const subscriptions = getDashboardPurchaseOptions();
             window.myConfig.subscriptions.title = subscriptions.title;
@@ -943,6 +945,16 @@
         if (window.__mtkDashboardInstance && typeof window.__mtkDashboardInstance.updateSubscriptions === 'function') {
             const subscriptions = getDashboardPurchaseOptions();
             window.__mtkDashboardInstance.updateSubscriptions(subscriptions);
+        }
+    });
+
+    document.addEventListener('i18n:changed', () => {
+        const localizedConfig = buildDashboardConfig();
+        if (window.wc && typeof wc.publish === 'function') {
+            wc.publish('mtk-dashboard:config-update', localizedConfig);
+        } else if (window.__mtkDashboardInstance) {
+            window.__mtkDashboardInstance.config = localizedConfig;
+            window.__mtkDashboardInstance.render();
         }
     });
 })();
