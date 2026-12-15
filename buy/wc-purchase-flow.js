@@ -247,4 +247,6 @@
     wc.buy.handlePurchasePlan = handlePurchasePlan;
     wc.buy.syncPurchaseButtons = syncPurchaseButtons;
     wc.buy.loadPurchaseModalApi = loadPurchaseModalApi;
+    // Keep a stable reference even if a late-loaded legacy component replaces window.wc.
+    window.nalaBuy = wc.buy;
 }());

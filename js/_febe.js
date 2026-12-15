@@ -1034,17 +1034,18 @@ class _febe {
     ///// HANDLERS
     //////////////////////////////////////////////////////////////////
     handleDashboardClicks(data) {
-	if (!wc.buy || typeof wc.buy.handlePurchasePlan !== "function") {
+	const buy = (window.wc && window.wc.buy) || window.nalaBuy;
+	if (!buy || typeof buy.handlePurchasePlan !== "function") {
 	    return;
 	}
 
 	const payload = data || {};
 	if (payload.subscriptionId === "business-in-a-box") {
-	    wc.buy.handlePurchasePlan("business");
+	    buy.handlePurchasePlan("business");
 	    return;
 	}
 
-	wc.buy.handlePurchasePlan("premium");
+	buy.handlePurchasePlan("premium");
     }
 
     //////////////////////////////////////////////////////////////////
@@ -1070,12 +1071,13 @@ class _febe {
 
     handlePathClick(data) {
 	const payload = data || {};
+	const buy = (window.wc && window.wc.buy) || window.nalaBuy;
 	if (
 	    (payload.plan === "premium" || payload.plan === "business") &&
-	    wc.buy &&
-	    typeof wc.buy.handlePurchasePlan === "function"
+	    buy &&
+	    typeof buy.handlePurchasePlan === "function"
 	) {
-	    wc.buy.handlePurchasePlan(payload.plan);
+	    buy.handlePurchasePlan(payload.plan);
 	    return;
 	}
 
