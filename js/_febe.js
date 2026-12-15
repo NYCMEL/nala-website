@@ -1436,3 +1436,65 @@ class _febe {
 
 /* auto-init */
 window._febe = new _febe();
+
+/* Checkout fallback kept in this core bundle because some privacy tools block
+ * standalone commerce-named script files. */
+(function initNalaPurchaseFallback() {
+    if (window.nalaBuy && typeof window.nalaBuy.handlePurchasePlan === "function") return;
+    const bus = wc;
+
+    function user() { return bus.session && bus.session.user ? bus.session.user : null; }
+    function premium(u) { return !!(u && Number(u.has_premium) === 1); }
+    function business(u) { return !!(u && Number(u.has_business_in_a_box) === 1); }
+    function allowed(plan) {
+        const u = user();
+        if (!u || business(u)) return false;
+        if (plan === "premium") return !premium(u);
+        return plan === "business";
+    }
+    function say(message) {
+        if (window.MTKMsgs && typeof MTKMsgs.show === "function") {
+            MTKMsgs.show({ type: "warning", icon: "warning", message: message, timer: 8 });
+        } else window.alert(message);
+    }
+    function loadModal() {
+        if (window.WCPurchaseModal) return Promise.resolve(window.WCPurchaseModal);
+        return new Promise(function(resolve, reject) {
+            const script = document.createElement("script");
+            script.src = (app.baseUrl || "/") + "js/nala-dialog.js?v=20261215-launch-qa";
+            script.onload = function() { resolve(window.WCPurchaseModal); };
+            script.onerror = function() { reject(new Error("Unable to load shipping form.")); };
+            document.head.appendChild(script);
+        });
+    }
+    async function handlePurchasePlan(plan) {
+        const u = user();
+        if (!u) { wc.pages.show("login"); return; }
+        if (!allowed(plan)) { say("That purchase option is not available for this account."); return; }
+        try {
+            const needsShipping = plan === "premium" || (plan === "business" && !premium(u));
+            const payload = needsShipping
+                ? await (await loadModal()).showPremiumShippingModal(u, { plan: plan })
+                : { plan: plan };
+            if (plan === "business" && !premium(u)) {
+                payload.bundle_discount = true;
+                payload.bundle_discount_amount = 20000;
+            }
+            if (plan === "premium") {
+                payload.business_addon_bundle_discount = true;
+                payload.business_addon_discount_amount = 20000;
+            }
+            const response = await fetch("/api/create_checkout_session.php", {
+                method: "POST", credentials: "include",
+                headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (!response.ok || !result.url) throw new Error(result.error || "Unable to start checkout.");
+            window.location.href = result.url;
+        } catch (error) {
+            if (error && error.message === "Checkout canceled") return;
+            say(error && error.message ? error.message : "Unable to start checkout.");
+        }
+    }
+    window.nalaBuy = { handlePurchasePlan: handlePurchasePlan, canPurchasePlan: allowed };
+}());
