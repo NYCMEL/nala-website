@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# Neutral public aliases avoid browser content blockers that reject /buy/ URLs.
+RewriteRule ^checkout/flow\.js$ buy/wc-purchase-flow.js [L]
+RewriteRule ^checkout/modal\.js$ buy/wc-purchase-modal.js [L]
+
 RewriteRule ^robots\.txt$ robots.php [L]
 
 # Route the public chatbot REST endpoints into the private WordPress install.

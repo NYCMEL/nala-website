@@ -130,7 +130,7 @@
             }
 
             const script = document.createElement("script");
-            script.src = getBaseUrl() + "buy/wc-purchase-modal.js";
+            script.src = getBaseUrl() + "checkout/modal.js";
             script.async = true;
             script.setAttribute("data-wc-purchase-modal", "1");
             script.onload = function () {
