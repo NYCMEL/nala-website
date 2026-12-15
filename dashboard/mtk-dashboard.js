@@ -141,7 +141,8 @@
 
         renderProgress() {
             const progress = this.config.progress || {};
-            const target = Number(progress.percentage || 0);
+            const rawTarget = Number(progress.percentage || 0);
+            const target = Number.isFinite(rawTarget) ? Math.min(Math.max(rawTarget, 0), 100) : 0;
 
             if (this.elements.progressLabel) {
                 this.elements.progressLabel.textContent = progress.label || 'Your progress to date:';
@@ -165,7 +166,7 @@
                 const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3);
 
                 const tick = (now) => {
-                    const progressValue = Math.min((now - startTime) / duration, 1);
+                    const progressValue = Math.min(Math.max((now - startTime) / duration, 0), 1);
                     const current = target * easeOutCubic(progressValue);
                     this.elements.progressPercentage.textContent = `${Math.round(current)}%`;
                     if (progressValue < 1) requestAnimationFrame(tick);
