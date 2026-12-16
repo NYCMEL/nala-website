@@ -890,32 +890,13 @@
       const config = this.config.roadmap;
       const key = this.answer(this.screenByKey("preferred_work_path"))?.value;
       const path = config.paths[key];
-      const position = (screen) => {
-        const answer = this.answer(screen);
-        const index = screen.options.findIndex((choice) => choice.value === answer?.value);
-        if (index < 0) return .5;
-        if (screen.questionId === "Q07") return index < 3 ? screen.options[index].score[4] / 3 : 0;
-        return screen.options[index].score[4] / Math.max(...screen.options.map((option) => option.score[4]));
-      };
-      const pacingScreens = this.config.screens.filter((screen) => {
-        if (!screen.options || screen.type === "roadmapSetup") return false;
-        const values = screen.options.map((option) => option.score?.[4]).filter(Number.isFinite);
-        return values.length && Math.max(...values) !== Math.min(...values);
-      });
-      const inputs = pacingScreens.map((screen) => position(screen));
-      const readiness = inputs.length ? inputs.reduce((sum, input) => sum + input, 0) / inputs.length : .5;
       const [min,max] = path.bounds;
-      const center = min + (max-min)*readiness;
+      // Ofir's 13Q pilot uses Q13 to select the economic band. Q6 belongs
+      // to the separate study plan and must not alter the revenue curve.
+      const center = (min + max) / 2;
       const bounds = [Math.max(min, Math.round(center * .9 / 100) * 100), Math.min(max, Math.round(center * 1.1 / 100) * 100)];
       const scores = this.deriveScores();
-      const multiplier = this.deriveScores(true).fastTrack ? config.rampMultiplier.fast : readiness < config.lowerThreshold ? config.rampMultiplier.lower : config.rampMultiplier.standard;
-      const values = config.ramp.map((value,index) => {
-        const last = config.ramp.length - 1;
-        if (index === last) return center;
-        const virtual = Math.min(last,index*multiplier);
-        const lower = Math.floor(virtual);
-        return center * (config.ramp[lower] + (config.ramp[Math.min(last,lower+1)]-config.ramp[lower])*(virtual-lower));
-      });
+      const values = config.ramp.map((value) => center * value);
       return {path, values, bounds, scores, modelVersion:this.config.version};
     }
 
