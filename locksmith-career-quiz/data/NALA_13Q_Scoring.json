@@ -1,0 +1,702 @@
+{
+  "version": "13Q-pilot-1",
+  "weights": {
+    "q01": 5,
+    "q02": 5,
+    "q03": 0,
+    "q04": 10,
+    "q05": 0,
+    "q06": 30,
+    "q07": 10,
+    "q08": 15,
+    "q09": 5,
+    "q10": 0,
+    "q11": 20,
+    "q12": 0,
+    "q13": 0
+  },
+  "score": "sum(points * weight) / 4",
+  "tier_minimum": {
+    "GOLD_LEAD": 95,
+    "GOOD_LEAD": 85,
+    "DEVELOPING": 0
+  },
+  "age_exit": "Under 18",
+  "optional_fields": [
+    "q12_01",
+    "q12_02"
+  ],
+  "biab_any": [
+    "q02_03",
+    "q03_02",
+    "q08_01",
+    "q11_03"
+  ],
+  "high_priority_biab_all": [
+    "GOLD_LEAD",
+    "SELF_EMPLOYED"
+  ],
+  "additional_tags": {
+    "q03_06": [
+      "CAREER_CHANGE"
+    ]
+  },
+  "course_hours": null,
+  "weekly_examples": [
+    2,
+    4,
+    7,
+    12
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "original": "Select your age range",
+      "label": "Select your age range",
+      "choices": [
+        {
+          "id": "q01_01",
+          "original": "16–35",
+          "label": "18–24",
+          "points": 2,
+          "tag": "AGE_18_24",
+          "reason": "Ofir’s entry-level marketing segment.",
+          "roadmap": "Start with one core skill and a short study routine."
+        },
+        {
+          "id": "q01_02",
+          "original": "16–35 and 35–65",
+          "label": "25–34",
+          "points": 3,
+          "tag": "AGE_25_34",
+          "reason": "Ofir’s good-fit segment.",
+          "roadmap": "Build a practical skill around your current commitments."
+        },
+        {
+          "id": "q01_03",
+          "original": "35–65 and 65+",
+          "label": "35–75",
+          "points": 4,
+          "tag": "AGE_35_75",
+          "reason": "Ofir’s highest-priority segment.",
+          "roadmap": "Choose a first milestone that fits your next professional goal."
+        },
+        {
+          "id": "q01_04",
+          "original": "65+",
+          "label": "76+",
+          "points": 4,
+          "tag": "AGE_76_PLUS",
+          "reason": "Ofir assigns the same priority above 75.",
+          "roadmap": "Choose a comfortable study pace and replay lessons as needed."
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "original": "Which best describes your current situation?",
+      "label": "Which best describes your current situation?",
+      "choices": [
+        {
+          "id": "q02_01",
+          "original": "I work full-time",
+          "label": "I work full-time",
+          "points": 4,
+          "tag": "FULL_TIME_JOB",
+          "reason": "Fits a gradual second-income route.",
+          "roadmap": "Choose two recurring study slots around work."
+        },
+        {
+          "id": "q02_02",
+          "original": "I work part-time",
+          "label": "I work part-time",
+          "points": 4,
+          "tag": "PART_TIME_JOB",
+          "reason": "Can build a second activity gradually.",
+          "roadmap": "Reserve a regular study block between shifts."
+        },
+        {
+          "id": "q02_03",
+          "original": "I’m self-employed",
+          "label": "I’m self-employed",
+          "points": 4,
+          "tag": "SELF_EMPLOYED",
+          "reason": "Existing business may suit a service extension.",
+          "roadmap": "Check which existing clients might need a related service. Explore Business in a Box later."
+        },
+        {
+          "id": "q02_04",
+          "original": "I’m a student",
+          "label": "I’m a student",
+          "points": 3,
+          "tag": "STUDENT",
+          "reason": "Good fit alongside existing study commitments.",
+          "roadmap": "Set flexible weekly goals around classes and exams."
+        },
+        {
+          "id": "q02_05",
+          "original": "I’m retired",
+          "label": "I’m retired",
+          "points": 4,
+          "tag": "RETIRED",
+          "reason": "Flexible activity matches Ofir’s priority segment.",
+          "roadmap": "Choose how much time you want to spend learning and working."
+        },
+        {
+          "id": "q02_06",
+          "original": "I’m currently between jobs",
+          "label": "I’m currently between jobs",
+          "points": 4,
+          "tag": "BETWEEN_JOBS",
+          "reason": "A transition can support a new career goal.",
+          "roadmap": "Set a first training milestone and review entry-level roles."
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "original": "What would you most improve right now?",
+      "label": "What would you most like to improve?",
+      "choices": [
+        {
+          "id": "q03_01",
+          "original": "Earn more money",
+          "label": "Earn more money",
+          "points": 4,
+          "tag": "INCOME",
+          "reason": "Explicit income goal.",
+          "roadmap": "Finish training and check local requirements before planning a first paid job."
+        },
+        {
+          "id": "q03_02",
+          "original": "Gain freedom and time control",
+          "label": "More freedom and control over my time",
+          "points": 4,
+          "tag": "FREEDOM",
+          "reason": "Control over time can fit independent work.",
+          "roadmap": "Choose a weekly work window you could manage consistently."
+        },
+        {
+          "id": "q03_03",
+          "original": "Build a more secure future",
+          "label": "Build a more financially secure future",
+          "points": 4,
+          "tag": "SECURITY_STABILITY",
+          "reason": "Financial security is a clear goal.",
+          "roadmap": "Build skills while keeping your existing income where possible."
+        },
+        {
+          "id": "q03_04",
+          "original": "Build a better family life",
+          "label": "Build a better life for my family",
+          "points": 4,
+          "tag": "FAMILY",
+          "reason": "A personally meaningful reason to start.",
+          "roadmap": "Reserve two weekly study slots that fit family routines."
+        },
+        {
+          "id": "q03_05",
+          "original": "Learn a valuable new skill",
+          "label": "Learn a valuable new skill",
+          "points": 4,
+          "tag": "NEW_SKILL",
+          "reason": "A concrete learning goal.",
+          "roadmap": "Complete your first module and aim for at least 80% on its quiz."
+        },
+        {
+          "id": "q03_06",
+          "original": "Start a new life chapter",
+          "label": "Start a new chapter in my life",
+          "points": 4,
+          "tag": "FRESH_START",
+          "reason": "Clear interest in a new direction.",
+          "roadmap": "Start with one module, then map your next career step."
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "original": "What’s your biggest concern about making a change?",
+      "label": "What’s your biggest concern about making a change?",
+      "choices": [
+        {
+          "id": "q04_01",
+          "original": "I don’t have enough time",
+          "label": "I don’t have enough time",
+          "points": 3,
+          "tag": "TIME_LIMIT",
+          "reason": "Scheduling is an immediate barrier.",
+          "roadmap": "Try 20–30 minute sessions within your weekly time budget."
+        },
+        {
+          "id": "q04_02",
+          "original": "Choosing the wrong direction",
+          "label": "Making the wrong career choice",
+          "points": 4,
+          "tag": "DIRECTION",
+          "reason": "Needs evidence to assess fit.",
+          "roadmap": "Preview a sample lesson and a typical workday before deciding."
+        },
+        {
+          "id": "q04_03",
+          "original": "I lack experience",
+          "label": "I have no previous experience",
+          "points": 4,
+          "tag": "BEGINNER",
+          "reason": "The course starts with fundamentals.",
+          "roadmap": "Begin with core terms, tool familiarity and a basic guided exercise."
+        },
+        {
+          "id": "q04_04",
+          "original": "I may not succeed",
+          "label": "I’m afraid I might fail",
+          "points": 4,
+          "tag": "CONFIDENCE_SUPPORT",
+          "reason": "A measurable first win can help.",
+          "roadmap": "Finish module one, review difficult sections and aim for 80% on the quiz."
+        },
+        {
+          "id": "q04_05",
+          "original": "I may be too old",
+          "label": "I may be too old to start something new",
+          "points": 4,
+          "tag": "CONFIDENCE_SUPPORT",
+          "reason": "A self-paced start addresses the concern.",
+          "roadmap": "Replay lessons at your own pace. Your experience with people can be useful."
+        },
+        {
+          "id": "q04_06",
+          "original": "Big decisions feel overwhelming",
+          "label": "Making a big change feels overwhelming",
+          "points": 3,
+          "tag": "STEP_BY_STEP",
+          "reason": "A smaller first decision may help.",
+          "roadmap": "Start with one lesson. Decide on the next step once you finish it."
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "original": "What helps you stay committed to learning?",
+      "label": "What helps you stay committed to learning?",
+      "choices": [
+        {
+          "id": "q05_01",
+          "original": "Following a clear step-by-step plan",
+          "label": "Having a clear step-by-step plan",
+          "points": 4,
+          "tag": "STRUCTURED_LEARNING",
+          "reason": "A sequenced plan fits modular study.",
+          "roadmap": "Each week, choose lessons, practice and a quiz. Check off each step."
+        },
+        {
+          "id": "q05_02",
+          "original": "Learning at my own pace",
+          "label": "Learning at my own pace",
+          "points": 4,
+          "tag": "SELF_PACED",
+          "reason": "Self-paced delivery matches the preference.",
+          "roadmap": "Set a flexible target and replay sections as needed."
+        },
+        {
+          "id": "q05_03",
+          "original": "Knowing the final outcome",
+          "label": "Knowing what I’ll achieve",
+          "points": 4,
+          "tag": "GOAL_ORIENTED",
+          "reason": "An explicit goal supports persistence.",
+          "roadmap": "Review the skills covered, certificate requirements and steps toward work."
+        },
+        {
+          "id": "q05_04",
+          "original": "Seeing progress along the way",
+          "label": "Seeing progress along the way",
+          "points": 4,
+          "tag": "PROGRESS_DRIVEN",
+          "reason": "Visible milestones encourage consistency.",
+          "roadmap": "Check your progress every day. Review completed modules, quiz scores and your next weekly target."
+        },
+        {
+          "id": "q05_05",
+          "original": "Having support when needed",
+          "label": "Having support when needed",
+          "points": 4,
+          "tag": "SUPPORT_DRIVEN",
+          "reason": "Access to guidance can sustain study.",
+          "roadmap": "Use the support channels in your dashboard and revisit challenging lessons."
+        },
+        {
+          "id": "q05_06",
+          "original": "Fitting learning into my routine",
+          "label": "Learning around my daily schedule",
+          "points": 4,
+          "tag": "LIFESTYLE_FLEXIBILITY",
+          "reason": "Schedule flexibility fits online study.",
+          "roadmap": "Divide your weekly study time into sessions that fit your routine."
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "original": "How much can you learn weekly?",
+      "label": "How much time can you study each week?",
+      "choices": [
+        {
+          "id": "q06_01",
+          "original": "Less than 3 hours",
+          "label": "Less than 3 hours",
+          "points": 2,
+          "tag": "PACE_LIGHT",
+          "reason": "Limited time requires smaller milestones.",
+          "roadmap": "Plan four 30-minute sessions if two hours fit your week."
+        },
+        {
+          "id": "q06_02",
+          "original": "3–5 hours",
+          "label": "3–5 hours",
+          "points": 3,
+          "tag": "PACE_STEADY",
+          "reason": "Regular weekly practice is feasible.",
+          "roadmap": "Try four one-hour sessions, including review and quizzes."
+        },
+        {
+          "id": "q06_03",
+          "original": "5–10 hours",
+          "label": "Over 5 to 10 hours",
+          "points": 4,
+          "tag": "PACE_FOCUSED",
+          "reason": "More time allows sustained practice.",
+          "roadmap": "Split seven hours across lessons, practice and review."
+        },
+        {
+          "id": "q06_04",
+          "original": "10+ hours",
+          "label": "More than 10 hours",
+          "points": 4,
+          "tag": "PACE_INTENSIVE",
+          "reason": "A larger time budget supports a faster plan.",
+          "roadmap": "Plan focused blocks and keep time for practice and quizzes."
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "original": "Which of these statements describes you best?",
+      "label": "Which statement fits you best?",
+      "choices": [
+        {
+          "id": "q07_01",
+          "original": "I follow through",
+          "label": "I follow through",
+          "points": 4,
+          "tag": "FOLLOW_THROUGH",
+          "reason": "Direct completion signal.",
+          "roadmap": "Set a module deadline and check your result at week’s end."
+        },
+        {
+          "id": "q07_02",
+          "original": "I find solutions",
+          "label": "I find solutions",
+          "points": 4,
+          "tag": "PROBLEM_SOLVER",
+          "reason": "Useful for practical learning.",
+          "roadmap": "Review a practice scenario and explain your reasoning."
+        },
+        {
+          "id": "q07_03",
+          "original": "I work hard for worthy goals",
+          "label": "I work hard for goals that matter",
+          "points": 4,
+          "tag": "COMMITTED",
+          "reason": "Effort linked to a goal.",
+          "roadmap": "Choose a skill and record one measurable improvement."
+        },
+        {
+          "id": "q07_04",
+          "original": "I enjoy learning and improving",
+          "label": "I enjoy learning and improving",
+          "points": 4,
+          "tag": "GROWTH",
+          "reason": "Practice and review fit this preference.",
+          "roadmap": "Repeat one exercise and compare your two attempts."
+        },
+        {
+          "id": "q07_05",
+          "original": "People can count on me",
+          "label": "People can count on me",
+          "points": 3,
+          "tag": "RELIABLE",
+          "reason": "Service strength with indirect study intent.",
+          "roadmap": "Prepare a customer communication checklist."
+        },
+        {
+          "id": "q07_06",
+          "original": "Right decisions change futures",
+          "label": "I believe one decision can change my future",
+          "points": 3,
+          "tag": "FUTURE_FOCUS",
+          "reason": "A broad belief gives less evidence of follow-through.",
+          "roadmap": "Choose a first lesson and schedule it this week."
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "original": "Which type of work feels most natural to you?",
+      "label": "Which type of work feels most natural to you?",
+      "choices": [
+        {
+          "id": "q08_01",
+          "original": "Working independently",
+          "label": "Working independently",
+          "points": 4,
+          "tag": "INDEPENDENT",
+          "reason": "Clear interest in autonomy.",
+          "roadmap": "Plan a supervised practice session, then review business setup requirements."
+        },
+        {
+          "id": "q08_02",
+          "original": "Working with a team",
+          "label": "Working with a team",
+          "points": 4,
+          "tag": "TEAM",
+          "reason": "Clear preference for a structured start.",
+          "roadmap": "Explore a trainee role with a local employer."
+        },
+        {
+          "id": "q08_03",
+          "original": "A mix of both",
+          "label": "A mix of both",
+          "points": 4,
+          "tag": "MIXED_STYLE",
+          "reason": "Flexible about first work arrangements.",
+          "roadmap": "Compare a team role with an independent service plan."
+        },
+        {
+          "id": "q08_04",
+          "original": "I’m still figuring that out",
+          "label": "I’m still figuring that out",
+          "points": 2,
+          "tag": "EXPLORING",
+          "reason": "Work route remains undecided.",
+          "roadmap": "Talk with a working professional and compare both routes."
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "original": "Which learning style feels natural today?",
+      "label": "How do you prefer to learn?",
+      "choices": [
+        {
+          "id": "q09_01",
+          "original": "Fixed-time classroom learning",
+          "label": "Classes at set times",
+          "points": 3,
+          "tag": "FIXED_SCHEDULE",
+          "reason": "Prefers scheduled structure.",
+          "roadmap": "Put recurring lessons on your calendar. This course is online and self-paced."
+        },
+        {
+          "id": "q09_02",
+          "original": "Books and printed manuals",
+          "label": "Books and manuals",
+          "points": 3,
+          "tag": "READING",
+          "reason": "Prefers text-based learning.",
+          "roadmap": "Keep a written summary beside each video lesson."
+        },
+        {
+          "id": "q09_03",
+          "original": "Flexible, self-paced home learning",
+          "label": "At home, at my own pace",
+          "points": 4,
+          "tag": "HOME_STUDY",
+          "reason": "Direct match to delivery.",
+          "roadmap": "Build study blocks around your week."
+        },
+        {
+          "id": "q09_04",
+          "original": "Replaying lessons until confident",
+          "label": "By replaying lessons",
+          "points": 4,
+          "tag": "REPLAY",
+          "reason": "Fits video review.",
+          "roadmap": "Replay the hardest section before the quiz."
+        },
+        {
+          "id": "q09_05",
+          "original": "Flexible learning matters most",
+          "label": "A mix of formats on a flexible schedule",
+          "points": 4,
+          "tag": "FLEX_FORMAT",
+          "reason": "Flexible delivery matters most.",
+          "roadmap": "Alternate videos, your own notes and practice as your schedule allows."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "original": "How would helping this family feel?",
+      "label": "How would you feel after helping this family?",
+      "choices": [
+        {
+          "id": "q10_01",
+          "original": "Proud",
+          "label": "Proud",
+          "points": 3,
+          "tag": "PROUD",
+          "reason": "Positive service response.",
+          "roadmap": "After your first supervised exercise, note what you handled well."
+        },
+        {
+          "id": "q10_02",
+          "original": "Relieved",
+          "label": "Relieved",
+          "points": 3,
+          "tag": "RELIEVED",
+          "reason": "Shows concern for the customer.",
+          "roadmap": "Practice explaining what will happen next in simple terms."
+        },
+        {
+          "id": "q10_03",
+          "original": "More confident",
+          "label": "More confident",
+          "points": 3,
+          "tag": "CONFIDENT",
+          "reason": "Values confidence through practice.",
+          "roadmap": "Review one skill you can now perform more confidently."
+        },
+        {
+          "id": "q10_04",
+          "original": "Ready for the next service call",
+          "label": "Ready for the next service call",
+          "points": 4,
+          "tag": "NEXT_CALL",
+          "reason": "Expresses an action preference.",
+          "roadmap": "Prepare a checklist for your next supervised practice job."
+        },
+        {
+          "id": "q10_05",
+          "original": "All of the above",
+          "label": "All of the above",
+          "points": 3,
+          "tag": "BROAD_RESPONSE",
+          "reason": "Positive but less specific.",
+          "roadmap": "Write down one success and one skill to practice next."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "original": "What would success look like first?",
+      "label": "What would your first success look like?",
+      "choices": [
+        {
+          "id": "q11_01",
+          "original": "Earning extra income",
+          "label": "Earning extra income",
+          "points": 4,
+          "tag": "EXTRA_INCOME",
+          "reason": "Concrete first paid milestone.",
+          "roadmap": "Track your first paid job and record expenses once you meet local requirements."
+        },
+        {
+          "id": "q11_02",
+          "original": "Building a new career",
+          "label": "Building a new career",
+          "points": 4,
+          "tag": "NEW_CAREER",
+          "reason": "Specific career direction.",
+          "roadmap": "Complete training and prepare your first application for a suitable role."
+        },
+        {
+          "id": "q11_03",
+          "original": "Working for myself",
+          "label": "Working for myself",
+          "points": 4,
+          "tag": "OWN_BUSINESS",
+          "reason": "Specific independent-work goal.",
+          "roadmap": "Draft your service list and check the requirements for operating a business."
+        },
+        {
+          "id": "q11_04",
+          "original": "Creating more stability",
+          "label": "Creating more stability",
+          "points": 3,
+          "tag": "STABILITY",
+          "reason": "Goal needs a measurable first step.",
+          "roadmap": "Complete a weekly study plan for four consecutive weeks."
+        },
+        {
+          "id": "q11_05",
+          "original": "Having more freedom",
+          "label": "Having more freedom",
+          "points": 3,
+          "tag": "TIME_CONTROL",
+          "reason": "Schedule preference needs a concrete target.",
+          "roadmap": "Choose a sustainable work window and test it against your routine."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "original": "Where will you work as a locksmith?",
+      "label": "Where will you work as a locksmith?",
+      "choices": [
+        {
+          "id": "q12_01",
+          "original": "Where do you currently live?",
+          "label": "Where do you currently live?",
+          "points": 0,
+          "tag": "RESIDENCE",
+          "reason": "Optional routing data.",
+          "roadmap": "Use residence for course availability. Blank → allow roadmap access and request location at enrollment if needed."
+        },
+        {
+          "id": "q12_02",
+          "original": "What city or county are you planning to work in?",
+          "label": "Where do you plan to work? (City or county and state)",
+          "points": 0,
+          "tag": "WORK_LOCATION",
+          "reason": "Location disambiguates local guidance.",
+          "roadmap": "Match a verified jurisdiction. Blank or ambiguous → show general guidance and preserve Continue."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "original": "Which path fits the future you want?",
+      "label": "How many hours a week would you like to work as a locksmith?",
+      "choices": [
+        {
+          "id": "q13_01",
+          "original": "Side Income — 5–10 hours/week",
+          "label": "Side Income — 5–10 hours/week",
+          "points": 4,
+          "tag": "SIDE_INCOME",
+          "reason": "A clear part-time commitment.",
+          "roadmap": "Reserve one consistent service window. First-year goal: establish a repeatable side schedule."
+        },
+        {
+          "id": "q13_02",
+          "original": "Balanced — 10–20 hours/week",
+          "label": "Balanced — over 10 to 20 hours/week",
+          "points": 4,
+          "tag": "BALANCED",
+          "reason": "A defined recurring work schedule.",
+          "roadmap": "Plan several service windows. First-year goal: maintain a regular weekly workload."
+        },
+        {
+          "id": "q13_03",
+          "original": "Full Time — 20+ hours/week",
+          "label": "Full Time — more than 20 hours/week",
+          "points": 4,
+          "tag": "FULL_TIME",
+          "reason": "A defined full-time direction.",
+          "roadmap": "Build a weekly work plan. First-year goal: sustain a workable schedule and monitor costs."
+        }
+      ]
+    }
+  ]
+}
