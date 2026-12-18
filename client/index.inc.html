@@ -1,7 +1,7 @@
 <!-- client/index.inc.html -->
 <!-- Partial only. Safe for wc-include. No html, head, body, base tag, or recursive wc-include. -->
 
-<link href="client/css/client.css" rel="stylesheet">
+<link href="client/css/client.css?v=20261218-biab-pages" rel="stylesheet">
 
 <div id="client-access-root">
   <div class="container-fluid px-0">
@@ -82,41 +82,57 @@
                 </div>
               </header>
 
-              <section class="client-stats" id="clientStats"></section>
+              <nav class="client-site-nav" id="clientSiteNav" aria-label="Business website pages">
+                <a href="#" data-site-nav="home">Home</a>
+                <a href="#" data-site-nav="services">Services</a>
+                <a href="#" data-site-nav="about">About</a>
+                <a href="#" data-site-nav="contact">Contact</a>
+                <a href="#" data-site-nav="reviews">Reviews</a>
+              </nav>
+
+              <section class="client-stats" id="clientStats" data-site-pages="home"></section>
               <nav class="client-tabs" id="clientTabs"></nav>
 
               <div class="client-content">
-                <section class="content-section" id="aboutSection">
+                <section class="content-section" id="servicesSection" data-site-pages="services">
+                  <h2>Locksmith services</h2>
+                  <p class="client-page-intro" id="servicesIntro"></p>
+                  <div class="client-service-grid" id="clientServiceGrid"></div>
+                  <p class="client-page-note">Need something not listed? Contact us with the details and we will let you know how we can help.</p>
+                </section>
+
+                <section class="content-section" id="aboutSection" data-site-pages="home about">
                   <h2>About</h2>
                   <p class="about-text" id="aboutText" data-editable></p>
                 </section>
 
-                <section class="content-section">
+                <section class="content-section" data-site-pages="about">
                   <h2 id="businessHoursTitle"></h2>
                   <p id="businessHoursText" data-editable></p>
                 </section>
 
-                <section class="content-section">
+                <section class="content-section" data-site-pages="about">
                   <h2 id="paymentMethodsTitle"></h2>
                   <p id="paymentMethodsText" data-editable></p>
                 </section>
 
-                <section class="content-section">
+                <section class="content-section" data-site-pages="contact">
                   <h2 id="socialMediaTitle"></h2>
                   <div id="socialMediaLinks" data-editable></div>
                 </section>
 
-                <section class="content-section" id="businessProfileSection">
+                <section class="content-section" id="businessProfileSection" data-site-pages="contact">
                   <h2>Contact information</h2>
+                  <p class="client-page-intro">Call, email, or send an estimate request. Share the service you need and your location so we can respond quickly.</p>
                   <div class="client-business-profile" id="clientBusinessProfile"></div>
                 </section>
 
-                <section class="content-section" id="reviewsSection" style="display:none">
+                <section class="content-section" id="reviewsSection" data-site-pages="reviews" style="display:none">
                   <h2>Reviews</h2>
                   <div class="client-reviews" id="clientReviews"></div>
                 </section>
 
-                <section class="content-section" id="topProSection" style="display:none">
+                <section class="content-section" id="topProSection" data-site-pages="about reviews" style="display:none">
                   <h2 id="topProTitle"></h2>
                   <p id="topProDescription"></p>
                   <div class="top-pro-badges" id="topProBadges"></div>
@@ -124,7 +140,7 @@
               </div>
             </main>
 
-            <aside class="client-sidebar">
+            <aside class="client-sidebar" data-site-pages="home contact">
               <div class="card contact-card">
                 <div class="contact-header">
                   <span class="material-icons">chat_bubble_outline</span>
@@ -254,6 +270,7 @@
   }
 
   loadScriptOnce("client-js", "client/js/client.js", function () {
+    if (window.__nalaPublicBiabSite) return;
     loadScriptOnce("client-config-js", "client/js/client.config.js", bootClient);
   });
 

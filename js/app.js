@@ -133,7 +133,7 @@ document.addEventListener("click", function (e) {
 
 // Client website URLs: short public URLs for Business in a Box customers.
 (function setupClientUrlHelper() {
-    const BASE_URL = "https://pro.nalanetwork.com";
+    const BASE_URL = "https://nala-test.com/locksmiths";
     const FALLBACK_SLUG = "local-locksmith";
 
     function cleanText(value) {
@@ -285,7 +285,7 @@ document.addEventListener("click", function (e) {
     }
 
     function isLegacyUrl(value) {
-        return /\/repo_deploy\/client\/index\.html/i.test(String(value || ""));
+        return /\/repo_deploy\/client\/index\.html|\/\/pro\.nalanetwork\.com\//i.test(String(value || ""));
     }
 
     window.nalaClientUrl = {

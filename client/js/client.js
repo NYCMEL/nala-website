@@ -38,6 +38,13 @@ class ClientProfile {
 	this.data = data
 	this.data.business = this.data.business || {}
 	this.data.contact = this.data.contact || {}
+	this.data.about = this.data.about || { description: 'Reliable local locksmith service for homes, businesses, and vehicles.', readMoreLink: '' }
+	this.data.businessHours = this.data.businessHours || { title: 'Business hours', text: 'Call for current availability.' }
+	this.data.paymentMethods = this.data.paymentMethods || { title: 'Payment methods', methods: 'Contact us to confirm available payment methods.' }
+	this.data.socialMedia = this.data.socialMedia || { title: 'Follow us', links: [] }
+	this.data.guarantee = this.data.guarantee || { title: (this.data.business.name || 'Our') + ' Guarantee', text: 'We stand behind our locksmith work. Contact us for service-specific guarantee details.', learnMoreLink: '' }
+	this.data.topProStatus = this.data.topProStatus || { title: '', description: '', years: [] }
+	this.data.tabs = Array.isArray(this.data.tabs) ? this.data.tabs : []
 	this.data.stats = Array.isArray(this.data.stats) ? this.data.stats : []
 	this.data.reviews = Array.isArray(this.data.reviews) ? this.data.reviews : []
 	this.init()
@@ -52,6 +59,7 @@ class ClientProfile {
 	this.renderTabs()
 	this.renderContent()
 	this.renderSidebar()
+	this.applySitePage()
 	this.attachEventListeners()
 	this.initGlobalClickListener()
 	// Always show header bar
@@ -196,6 +204,7 @@ class ClientProfile {
     }
 
     loadSavedReviews() {
+	if (this.getPublicSiteRoute()) return
 	const uid = new URLSearchParams(window.location.search).get('nalaUID') || (this.data && this.data.nalaUID) || ''
 	if (!uid || !window.fetch) return
 
@@ -379,7 +388,7 @@ class ClientProfile {
 	    })
 	}
 	const slug = uid ? String(uid).toLowerCase().replace(/[^a-z0-9-]+/g, '-') : 'local-locksmith'
-	return 'https://pro.nalanetwork.com/' + slug
+	return 'https://nala-test.com/locksmiths/' + slug
     }
 
     _generateConfigJs(changes) {
@@ -692,6 +701,7 @@ class ClientProfile {
 
 	this.renderReviews()
 	this.renderBusinessProfile()
+	this.renderServicesPage()
 
 	// Top Pro status
 	// Only show Top Pro section if isTopPro is true
@@ -749,14 +759,77 @@ class ClientProfile {
 
     isReviewsPage() {
 	const params = new URLSearchParams(window.location.search)
-	return params.get("view") === "reviews" || window.location.hash === "#reviews"
+	return this.getSitePage() === "reviews" || params.get("view") === "reviews" || window.location.hash === "#reviews"
     }
 
     getReviewsUrl() {
+	const route = this.getPublicSiteRoute()
+	if (route) return route.baseUrl + "/reviews"
 	const uid = this.data && this.data.nalaUID ? String(this.data.nalaUID) : (new URLSearchParams(window.location.search).get("nalaUID") || "")
 	const url = new URL(this.getPersonalUrl(uid))
 	url.searchParams.set("view", "reviews")
 	return url.toString()
+    }
+
+    getPublicSiteRoute() {
+	const match = window.location.pathname.match(/\/locksmiths\/([a-z0-9][a-z0-9-]{1,57})(?:\/(services|about|contact|reviews))?\/?$/i)
+	if (!match) return null
+	return {
+	    slug: match[1].toLowerCase(),
+	    page: (match[2] || "home").toLowerCase(),
+	    baseUrl: window.location.origin + "/locksmiths/" + match[1].toLowerCase()
+	}
+    }
+
+    getSitePage() {
+	const route = this.getPublicSiteRoute()
+	if (route) return route.page
+	return new URLSearchParams(window.location.search).get("sitePage") || "home"
+    }
+
+    applySitePage() {
+	const page = this.getSitePage()
+	const route = this.getPublicSiteRoute()
+	const allowed = ["home", "services", "about", "contact", "reviews"]
+	const current = allowed.indexOf(page) > -1 ? page : "home"
+
+	document.querySelectorAll("[data-site-pages]").forEach(function(element) {
+	    const pages = String(element.getAttribute("data-site-pages") || "").split(/\s+/)
+	    element.style.display = pages.indexOf(current) > -1 ? "" : "none"
+	})
+
+	document.querySelectorAll("[data-site-nav]").forEach(function(link) {
+	    const target = link.getAttribute("data-site-nav") || "home"
+	    link.classList.toggle("is-active", target === current)
+	    link.setAttribute("aria-current", target === current ? "page" : "false")
+	    if (route) link.href = route.baseUrl + (target === "home" ? "" : "/" + target)
+	})
+
+	const names = { home: "Home", services: "Services", about: "About", contact: "Contact", reviews: "Reviews" }
+	const businessName = (this.data.business && this.data.business.name) || "Local Locksmith"
+	document.title = current === "home" ? businessName : names[current] + " | " + businessName
+    }
+
+    renderServicesPage() {
+	const intro = document.getElementById("servicesIntro")
+	const grid = document.getElementById("clientServiceGrid")
+	if (!intro || !grid) return
+	const business = this.data.business || {}
+	const contact = this.data.contact || {}
+	const serviceArea = business.serviceArea || contact.serviceArea || "the local area"
+	const configured = String(business.services || contact.services || "")
+	    .split(/[,;\n]+/)
+	    .map(function(value) { return value.trim() })
+	    .filter(Boolean)
+	const services = configured.length ? configured : ["Emergency lockouts", "Lock repair and replacement", "Rekeying", "Residential and commercial locksmith service"]
+	intro.textContent = "Professional locksmith help in " + serviceArea + ". Review our core services below, then contact us for availability and an estimate."
+	grid.innerHTML = services.map((service) => `
+	    <article class="client-service-card">
+		<span class="material-icons" aria-hidden="true">lock</span>
+		<h3>${this._escapeHtml(service)}</h3>
+		<p>Dependable service with clear communication. Contact us with the lock type, location, and urgency so we can recommend the next step.</p>
+	    </article>
+	`).join("")
     }
 
     renderBusinessProfile() {

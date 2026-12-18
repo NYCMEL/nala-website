@@ -6,6 +6,10 @@ RewriteRule ^js/nala-dialog\.js$ buy/wc-purchase-modal.js [L]
 
 RewriteRule ^robots\.txt$ robots.php [L]
 
+# Public Business in a Box demo sites. The selected slug is resolved to the
+# saved customer profile by client/index.html.
+RewriteRule ^locksmiths/([a-z0-9][a-z0-9-]{1,57})(?:/(services|about|contact|reviews))?/?$ client/index.html?siteSlug=$1&sitePage=$2 [QSA,L,NC]
+
 # Route the public chatbot REST endpoints into the private WordPress install.
 RewriteRule ^wp-json/(mxchat.*)$ chatbot-router.php?wp_json_path=$1 [QSA,L]
 

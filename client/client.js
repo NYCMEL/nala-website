@@ -352,7 +352,7 @@ class ClientProfile {
 	    })
 	}
 	const slug = uid ? String(uid).toLowerCase().replace(/[^a-z0-9-]+/g, '-') : 'local-locksmith'
-	return 'https://pro.nalanetwork.com/' + slug
+	return 'https://nala-test.com/locksmiths/' + slug
     }
 
     _generateConfigJs(changes) {
