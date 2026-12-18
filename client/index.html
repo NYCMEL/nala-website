@@ -37,9 +37,9 @@
 	<!-- COMMON STUFF -->
 	<script src="js/i18n.js"></script>
 	<script src="js/_wc.js"></script>
-	<script src="js/app.js"></script>
+	<script src="js/app.js?v=20261218-biab-pages"></script>
 	<script src="buy/wc-purchase-flow.js"></script>
-	<script src="js/_febe.js" defer></script>
+	<script src="js/_febe.js?v=20261218-biab-pages" defer></script>
 	
 	<!-- YOUR CODE FROM HERE... -->
 
@@ -51,7 +51,8 @@
 	<link href="client/css/client.css" rel="stylesheet">
 
 	<!-- CLIENT -->
-	<script src="client/js/client.js"></script>
+	<script>window.__nalaPublicBiabSite = /\/locksmiths\/[a-z0-9-]+/i.test(window.location.pathname);</script>
+	<script id="client-js" src="client/js/client.js?v=20261218-biab-pages-2"></script>
 
 	<div id="client-access-root">
 	    <wc-include href="client/index.inc.html"/>
@@ -65,8 +66,11 @@
 		    return value === key ? fallback : value;
 		}
 
-		var uid = new URLSearchParams(window.location.search).get('nalaUID');
-		if (uid) return;
+		var pathMatch = window.location.pathname.match(/\/locksmiths\/([a-z0-9][a-z0-9-]{1,57})(?:\/(services|about|contact|reviews))?\/?$/i);
+		var params = new URLSearchParams(window.location.search);
+		var uid = params.get('nalaUID');
+		var siteSlug = params.get('siteSlug') || (pathMatch && pathMatch[1]);
+		if (uid || siteSlug) return;
 
 		function renderLockedState(mode) {
 		    var root = document.getElementById('client-access-root');
@@ -145,8 +149,29 @@
 		    });
 		}
 
-		var uid = new URLSearchParams(window.location.search).get('nalaUID');
+		var pathMatch = window.location.pathname.match(/\/locksmiths\/([a-z0-9][a-z0-9-]{1,57})(?:\/(services|about|contact|reviews))?\/?$/i);
+		var params = new URLSearchParams(window.location.search);
+		var uid = params.get('nalaUID');
+		var siteSlug = params.get('siteSlug') || (pathMatch && pathMatch[1]);
 		if (uid) return;
+
+		if (siteSlug && /^[a-z0-9][a-z0-9-]{1,57}$/.test(siteSlug)) {
+		    fetch(window.location.origin + '/api/business_in_a_box_site.php?slug=' + encodeURIComponent(siteSlug), {
+			credentials: 'omit'
+		    }).then(function(res) {
+			return res.json().then(function(json) {
+			    if (!res.ok) throw new Error((json && json.error) || 'Website not found.');
+			    return json;
+			});
+		    }).then(function(json) {
+			bootProfile(json.profile);
+			document.title = (json.profile && json.profile.business && json.profile.business.name) || 'Local Locksmith';
+		    }).catch(function(err) {
+			console.warn('[client] Failed to load public BIAB website', err);
+			loadDefaultConfig();
+		    });
+		    return;
+		}
 
 		wc.getSession(function(loggedIn, session) {
 		    var user = session && session.user ? session.user : {};

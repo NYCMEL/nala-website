@@ -348,6 +348,13 @@ body {
   height: 100%;
   object-fit: cover;
 }
+.client-logo--artwork {
+  padding: 14px;
+  background: #ffffff;
+}
+.client-logo--artwork img {
+  object-fit: contain;
+}
 
 .client-info {
   flex: 1;

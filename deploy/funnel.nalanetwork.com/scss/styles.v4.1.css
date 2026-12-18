@@ -2334,16 +2334,16 @@ a:focus-visible {
 .screen--roadmap-result .legal-note { color: #f7f3eb; }
 .screen--roadmap-result .roadmap-chart {
   min-height: 20rem;
-  border-color: #d6ad48;
-  background: #fbfaf7;
+  border: 2px solid #173b63;
+  background: #ffffff;
   box-shadow: 0 18px 45px rgba(0, 0, 0, .35);
 }
-.screen--roadmap-result .chart-gridline { stroke: #e7dcc9; }
-.screen--roadmap-result .chart-line { stroke: #bd8720; stroke-width: 5; }
-.screen--roadmap-result .roadmap-marker text { fill: #9c6d12; font-weight: 700; }
+.screen--roadmap-result .chart-gridline { stroke: #cbd5e1; stroke-width: 1.5; }
+.screen--roadmap-result .chart-line { stroke: #0b3a67; stroke-width: 6; filter: drop-shadow(0 3px 3px rgba(11, 58, 103, .28)); }
+.screen--roadmap-result .roadmap-marker text { fill: #102a43; font-weight: 800; }
 .screen--roadmap-result .roadmap-marker circle,
-.screen--roadmap-result .roadmap-dot { fill: #e6bd58; stroke: #bd8720; }
-.screen--roadmap-result .roadmap-band { fill: #e6bd58; }
+.screen--roadmap-result .roadmap-dot { fill: #ffffff; stroke: #0b3a67; stroke-width: 4; }
+.screen--roadmap-result .roadmap-band { fill: #4f9dd9; }
 .roadmap-status { min-height: 1.4em; margin: .4rem 0; }
 .roadmap-milestone, .work-requirements { border: 1px solid currentColor; border-radius: 12px; padding: .8rem 1rem; margin: .65rem 0; }
 .roadmap-milestone { min-height: 6rem; color: #f0ce79; }
@@ -2351,8 +2351,7 @@ a:focus-visible {
 .roadmap-chart svg { display: block; width: 100%; height: auto; min-height: 18rem; }
 .roadmap-marker, .roadmap-band { opacity: 0; }
 .roadmap-marker.is-visible { opacity: 1; }
-.roadmap-band.is-visible { opacity: .26; }
-.roadmap-marker text, .roadmap-marker circle, .roadmap-band, .roadmap-dot { fill: #e6bd58; }
+.roadmap-band.is-visible { opacity: .34; }
 .roadmap-marker text { font-size: 17px; }
 .roadmap-next { min-height: 3.2rem; }
 .roadmap-next [hidden], [data-enrollment-status][hidden] { display: none !important; }

@@ -585,7 +585,16 @@ class _febe {
 	    credentials: "include",
 	    headers: { "Content-Type": "application/json" },
 	    body: JSON.stringify(profile)
-	}).then(res => this.readBiabJsonResponse(res, this.t("biab.error.save", "Could not save Business in a Box changes.")));
+	}).then(res => this.readBiabJsonResponse(res, this.t("biab.error.save", "Could not save Business in a Box changes.")))
+	.then(saved => {
+	    const publicProfile = saved && saved.profile ? saved.profile : profile;
+	    return fetch(wc.apiURL + "/api/business_in_a_box_site.php", {
+		method: "POST",
+		credentials: "include",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ website: website, profile: publicProfile })
+	    }).then(res => this.readBiabJsonResponse(res, this.t("biab.error.save", "Could not publish the Business in a Box website.")));
+	});
     }
 
     readStoredBiabBrand(uid) {

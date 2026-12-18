@@ -1563,7 +1563,7 @@
 
     _renderClientUrlOption(option, selectedUrl) {
       const isSelected = option && option.url === selectedUrl;
-      const base = (window.nalaClientUrl && window.nalaClientUrl.baseUrl) || "https://pro.nalanetwork.com";
+      const base = (window.nalaClientUrl && window.nalaClientUrl.baseUrl) || "https://nala-test.com/locksmiths";
       return `
         <button
           class="mtk-biab__url-option${isSelected ? " is-selected" : ""}"
