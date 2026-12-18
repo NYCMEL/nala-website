@@ -73,6 +73,15 @@
         const shell = document.querySelector("mtk-pages");
         if (shell) shell.style.visibility = "hidden";
 
+        // Public content must never stay hidden because session discovery or
+        // a late-loading component failed.
+        window.setTimeout(function () {
+            const currentShell = document.querySelector("mtk-pages");
+            if (currentShell && currentShell.style.visibility !== "visible") {
+                currentShell.style.visibility = "visible";
+            }
+        }, 2500);
+
         if (!window.wc || typeof wc.getSession !== "function") {
             window.__nalaSessionBootComplete = true;
             if (shell) shell.style.visibility = "visible";
@@ -130,3 +139,4 @@
         bootstrapInitialPage();
     }
 }());
+

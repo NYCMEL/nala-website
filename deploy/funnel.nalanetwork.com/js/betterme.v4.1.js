@@ -772,7 +772,7 @@
         <p class="chart-caption">${this.escape(screen.metric)}</p>
         <p data-roadmap-status class="roadmap-status" aria-hidden="true"></p>
         ${this.roadmapChart(roadmap)}
-        <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"></article>
+        <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"><span>${es ? "Mes" : "Month"} 12</span><h2>${es ? "Rango mensual bruto estimado" : "Estimated monthly gross service revenue"}</h2><strong>${this.escape(roadmap.bounds.map((amount) => this.money(amount)).join("–") + "/mo")}</strong><p>${this.escape(pathLabel)} · ${this.escape(pathHours)}</p></article>
         ${echo ? `<p>${es ? "Elegiste" : "You chose"} ${this.escape(echo)}.</p>` : ""}
         ${narrativeHtml}
         ${confidenceHtml}
@@ -901,7 +901,7 @@
     }
 
     roadmapChart(model) {
-      const width = 640, height = 230, left = 22, right = 110, bottom = 183, top = 15;
+      const width = 720, height = 290, left = 88, right = 46, bottom = 230, top = 22;
       const ceiling = model.path.bounds[1] * 1.12;
       const y = (value) => bottom - value / ceiling * (bottom-top);
       const points = model.values.map((value,index) => [left + index*(width-left-right)/11, y(value)]);
@@ -911,15 +911,24 @@
         const middle = (last[0]+point[0])/2;
         return `${path} C ${middle} ${last[1]}, ${middle} ${point[1]}, ${point.join(" ")}`;
       }, "");
-      const grid = [.25,.5,.75,1].map((fraction) => `<line class="chart-gridline" x1="${left}" x2="${width-28}" y1="${y(ceiling*fraction)}" y2="${y(ceiling*fraction)}"/>`).join("");
+      const ticks = [0,.25,.5,.75,1];
+      const grid = ticks.map((fraction) => {
+        const tickValue = ceiling * fraction;
+        const tickY = y(tickValue);
+        return `<g class="chart-y-tick"><line class="chart-gridline" x1="${left}" x2="${width-right}" y1="${tickY}" y2="${tickY}"/><text x="${left-12}" y="${tickY+5}" text-anchor="end">${this.money(Math.round(tickValue/100)*100)}</text></g>`;
+      }).join("");
       const markers = [1,4,8,12].map((month) => {
         const [x,pointY] = points[month-1];
-        return `<g class="roadmap-marker" data-month-marker="${month}" data-x="${x}"><circle cx="${x}" cy="${pointY}" r="5"/><text x="${x}" y="${height-13}" text-anchor="${month===1?"start":"middle"}">Month ${month}</text></g>`;
+        return `<g class="roadmap-marker is-visible" data-month-marker="${month}" data-x="${x}"><circle cx="${x}" cy="${pointY}" r="5"/><text x="${x}" y="${bottom+28}" text-anchor="${month===1?"start":month===12?"end":"middle"}">Month ${month}</text></g>`;
       }).join("");
-      return `<div class="roadmap-chart" role="img" aria-label="Illustrative 12-month service revenue roadmap. Milestones at months 1, 4, 8 and 12."><svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grid}
-        <rect class="roadmap-band" data-roadmap-band x="${points[11][0]-14}" y="${y(model.bounds[1])}" width="78" height="${y(model.bounds[0])-y(model.bounds[1])}"/>
-        <path class="chart-line" data-roadmap-line pathLength="1" d="${curve}" style="stroke-dasharray:1;stroke-dashoffset:1"/>${markers}
-        <circle class="roadmap-dot" data-roadmap-dot r="6" cx="${points[0][0]}" cy="${points[0][1]}"/></svg></div>`;
+      const range = model.bounds.map((amount) => this.money(amount)).join("–");
+      return `<div class="roadmap-chart" role="img" aria-label="Illustrative 12-month gross service revenue roadmap. The selected ${this.escape(model.path.label)} path reaches an estimated ${this.escape(range)} per month at month 12."><svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grid}
+        <line class="chart-axis" x1="${left}" x2="${left}" y1="${top}" y2="${bottom}"/><line class="chart-axis" x1="${left}" x2="${width-right}" y1="${bottom}" y2="${bottom}"/>
+        <text class="chart-axis-title" x="18" y="${(top+bottom)/2}" text-anchor="middle" transform="rotate(-90 18 ${(top+bottom)/2})">Estimated gross service revenue / month</text>
+        <text class="chart-axis-title" x="${(left+width-right)/2}" y="${height-8}" text-anchor="middle">Months after beginning paid locksmith work</text>
+        <rect class="roadmap-band is-visible" data-roadmap-band x="${points[11][0]-20}" y="${y(model.bounds[1])}" width="40" height="${y(model.bounds[0])-y(model.bounds[1])}"/>
+        <path class="chart-line" data-roadmap-line pathLength="1" d="${curve}" style="stroke-dasharray:1;stroke-dashoffset:0"/>${markers}
+        <circle class="roadmap-dot" data-roadmap-dot r="6" cx="${points[11][0]}" cy="${points[11][1]}"/></svg></div>`;
     }
 
     money(value) {
@@ -1058,4 +1067,5 @@
     boot();
   }
 }());
+
 

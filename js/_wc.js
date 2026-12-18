@@ -1209,7 +1209,9 @@ wc.getSession = function (callback) {
             callback(false, null, err);
         }
 
-        throw err;
+        // Session discovery is optional on public pages. Do not turn an API
+        // outage into an unhandled rejection that interrupts the page shell.
+        return false;
     });
 };
 
@@ -1764,4 +1766,5 @@ wc.unfixFooter = function() {
         pageContent.style.removeProperty("min-height");
     }
 };
+
 

@@ -2340,6 +2340,9 @@ a:focus-visible {
 }
 .screen--roadmap-result .chart-gridline { stroke: #cbd5e1; stroke-width: 1.5; }
 .screen--roadmap-result .chart-line { stroke: #0b3a67; stroke-width: 6; filter: drop-shadow(0 3px 3px rgba(11, 58, 103, .28)); }
+.screen--roadmap-result .chart-axis { stroke: #102a43; stroke-width: 2.5; }
+.screen--roadmap-result .chart-y-tick text,
+.screen--roadmap-result .chart-axis-title { fill: #102a43; font-size: 15px; font-weight: 800; }
 .screen--roadmap-result .roadmap-marker text { fill: #102a43; font-weight: 800; }
 .screen--roadmap-result .roadmap-marker circle,
 .screen--roadmap-result .roadmap-dot { fill: #ffffff; stroke: #0b3a67; stroke-width: 4; }
@@ -2349,9 +2352,9 @@ a:focus-visible {
 .roadmap-milestone { min-height: 6rem; color: #f0ce79; }
 .roadmap-milestone h2, .work-requirements h2 { font-size: 1.05rem; margin: .2rem 0; }
 .roadmap-chart svg { display: block; width: 100%; height: auto; min-height: 18rem; }
-.roadmap-marker, .roadmap-band { opacity: 0; }
+.roadmap-marker, .roadmap-band { opacity: 1; }
 .roadmap-marker.is-visible { opacity: 1; }
-.roadmap-band.is-visible { opacity: .34; }
+.roadmap-band.is-visible { opacity: .42; }
 .roadmap-marker text { font-size: 17px; }
 .roadmap-next { min-height: 3.2rem; }
 .roadmap-next [hidden], [data-enrollment-status][hidden] { display: none !important; }
@@ -2402,3 +2405,4 @@ a:focus-visible {
 .screen--feedback .feedback-page .screen__actions--feedback {
   margin-top: clamp(1.5rem, 4vw, 2rem);
 }
+
