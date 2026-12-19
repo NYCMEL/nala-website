@@ -2438,7 +2438,7 @@
 
     _loadSavedLogo() {
       try {
-        const logo = JSON.parse(window.localStorage.getItem(this._logoStorageKey()) || "null");
+        const logo = JSON.parse(window.localStorage.getItem(this._logoStorageKey()) || window.localStorage.getItem("nalaBiabLogo") || "null");
         if (this._isJunkLogo(logo)) {
           window.localStorage.removeItem(this._logoStorageKey());
           return null;
@@ -2462,7 +2462,7 @@
           this.brand = brand;
           this._saveBrandLocal(brand, savedLogo);
         }
-        window.localStorage.setItem(this._logoStorageKey(), JSON.stringify(savedLogo));
+        const serializedLogo = JSON.stringify(savedLogo);\n        window.localStorage.setItem(this._logoStorageKey(), serializedLogo);\n        window.localStorage.setItem("nalaBiabLogo", serializedLogo);
       } catch (err) {
         console.warn("Could not save logo state", err);
       }
