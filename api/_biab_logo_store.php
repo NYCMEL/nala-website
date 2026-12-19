@@ -21,7 +21,11 @@ function biab_logo_uid($value) {
 }
 
 function biab_logo_dir() {
-    $dir = __DIR__ . '/../websites/logos';
+    $appRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim((string)$_SERVER['DOCUMENT_ROOT'], '/\\') : dirname(__DIR__);
+    if (basename($appRoot) === 'repo_deploy') {
+        $appRoot = dirname($appRoot);
+    }
+    $dir = $appRoot . '/websites/logos';
     if (!is_dir($dir)) {
         mkdir($dir, 0755, true);
     }
