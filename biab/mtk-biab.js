@@ -976,6 +976,14 @@
     _goToNextSection(options) {
       const orderedSections = this._orderedSetupSections();
       const currentIndex = orderedSections.findIndex((section) => section.id === this.activeId);
+      const currentSection = currentIndex > -1 ? orderedSections[currentIndex] : null;
+      if (currentSection && currentSection.setupType === "logo" && this.selectedLogoId) {
+        const selectedLogo = this.logoOptions.find((option) => option.id === this.selectedLogoId);
+        if (selectedLogo && this._logoSignature(selectedLogo) !== this._logoSignature(this.logo)) {
+          this._saveSelectedLogo();
+          return;
+        }
+      }
       const nextSection = currentIndex > -1 ? orderedSections[currentIndex + 1] : null;
 
       if (!nextSection) {
