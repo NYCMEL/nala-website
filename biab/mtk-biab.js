@@ -2097,6 +2097,14 @@
     }
 
     _getCardTemplates(section) {
+      const availableLogo = this.logo || window.nalaBiabSelectedLogo || this._loadSavedLogo();
+      if (availableLogo && this._logoSignature(availableLogo) !== this._logoSignature(this.logo)) {
+        this.logo = this._cleanLogo(availableLogo);
+        this.brand = this.logo ? this._brandFromLogo(this.logo) : this.brand;
+        this.generatedCardTemplates = null;
+        this.cardOptionsPersisted = false;
+      }
+
       if (Array.isArray(section.cardTemplates) && section.cardTemplates.length) {
         if (this._cardTemplatesUseCurrentLogo(section.cardTemplates)) {
           return section.cardTemplates;
