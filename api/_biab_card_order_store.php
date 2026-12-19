@@ -21,7 +21,11 @@ function biab_card_uid($value) {
 }
 
 function biab_card_dir() {
-    $dir = __DIR__ . '/../websites/card_orders';
+    $appRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim((string)$_SERVER['DOCUMENT_ROOT'], '/\\') : dirname(__DIR__);
+    if (basename($appRoot) === 'repo_deploy') {
+        $appRoot = dirname($appRoot);
+    }
+    $dir = $appRoot . '/websites/card_orders';
     if (!is_dir($dir)) {
         mkdir($dir, 0755, true);
     }

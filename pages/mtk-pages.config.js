@@ -57,13 +57,13 @@ window.app.pages = [
         "cache": "false",
         "page":  "settings",
         "label": "Settings",
-        "url":   "<wc-include href='settings/index.inc.html' />"
+        "url":   "<wc-include href='settings/index.inc.html?v=20261219-card-logo-legacy' />"
     },
     {
         "cache": "false",
         "page":  "biab",
         "label": "Settings",
-        "url":   "<wc-include href='settings/index.inc.html' />"
+        "url":   "<wc-include href='settings/index.inc.html?v=20261219-card-logo-legacy' />"
     },
     {
         "cache": "false",

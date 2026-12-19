@@ -27,4 +27,6 @@ RewriteRule ^.*$ construction.php [L]
 <IfModule mod_headers.c>
     SetEnvIfNoCase Host "(^|\.)nala-test\.com$" NALA_STAGING_HOST
     Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet" env=NALA_STAGING_HOST
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" env=NALA_STAGING_HOST
+    Header set Pragma "no-cache" env=NALA_STAGING_HOST
 </IfModule>

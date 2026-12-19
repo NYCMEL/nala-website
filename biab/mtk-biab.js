@@ -132,7 +132,7 @@
       }
 
       if (eventName === "4-mtk-biab:logo-loaded" && data) {
-        this.logo = this._cleanLogo(data.logo);
+        this.logo = this._cleanLogo(data.logo) || this.logo;
         this.logoOptions = Array.isArray(data.options) ? this._cleanLogoOptions(data.options) : this.logoOptions;
         this.logoProviderStatus = data.provider || this.logoProviderStatus;
         if (this.logo) {
@@ -1862,6 +1862,10 @@
       this._saveLogoLocal(logo);
       this.generatedCardTemplates = null;
       this.cardOptionsPersisted = false;
+      const cardSection = this.sections.find((section) => section && section.setupType === "businessCard");
+      if (cardSection) {
+        this._getCardTemplates(cardSection);
+      }
       this._publish("mtk-biab:logo-save", {
         nalaUID: this._businessPageId(),
         testMode: this._isTestMode(),
@@ -2453,6 +2457,9 @@
     _loadSavedLogo() {
       try {
         const logo = JSON.parse(window.localStorage.getItem(this._logoStorageKey()) || window.localStorage.getItem("nalaBiabLogo") || "null");
+        if (logo && logo.logo && !logo.svg && !logo.image && !logo.previewUrl) {
+          logo.image = logo.logo;
+        }
         if (this._isJunkLogo(logo)) {
           window.localStorage.removeItem(this._logoStorageKey());
           return null;
