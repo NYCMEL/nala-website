@@ -721,6 +721,7 @@ class _febe {
 	const uid = (data && data.nalaUID) || this.getBusinessPageId();
 	const testMode = data && data.testMode ? "&testMode=1" : "";
 	return this.getBiabJson("/api/business_in_a_box_logo.php?nalaUID=" + encodeURIComponent(uid) + testMode, this.t("biab.error.generic", "Could not complete that request. Please try again.")).then(json => {
+	    window.nalaBiabSelectedLogo = json.logo || null;
 	    wc.publish("4-mtk-biab:logo-loaded", {
 		nalaUID: uid,
 		logo: json.logo || null,
@@ -756,6 +757,7 @@ class _febe {
 	    action: "save",
 	    logo: payload.logo || {}
 	}, this.t("biab.logo.saved", "Logo saved. Your business card will use this logo."), this.t("biab.error.generic", "Could not complete that request. Please try again.")).then(json => {
+	    window.nalaBiabSelectedLogo = json.logo || payload.logo || null;
 	    wc.publish("4-mtk-biab:logo-saved", {
 		nalaUID: uid,
 		logo: json.logo || payload.logo || null,
