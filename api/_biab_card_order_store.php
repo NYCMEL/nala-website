@@ -117,10 +117,13 @@ function biab_card_save_options($uid, $options) {
     }
 
     $now = gmdate('c');
-    $stmt = biab_card_db()->prepare('INSERT OR IGNORE INTO card_options
+    $stmt = biab_card_db()->prepare('INSERT INTO card_options
         (nala_uid, payload, created_at)
         VALUES
-        (:uid, :payload, :created_at)');
+        (:uid, :payload, :created_at)
+        ON CONFLICT(nala_uid) DO UPDATE SET
+            payload = excluded.payload,
+            created_at = excluded.created_at');
     $stmt->execute(array(
         ':uid' => $uid,
         ':payload' => json_encode($cleanOptions, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),

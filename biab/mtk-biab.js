@@ -109,7 +109,7 @@
       if (eventName === "4-mtk-biab:card-order-loaded" && data) {
         this.orderedCard = data.order || null;
         if (Array.isArray(data.options)) {
-          if (data.options.length) {
+          if (data.options.length && this._cardTemplatesUseCurrentLogo(data.options)) {
             this.generatedCardTemplates = data.options.slice(0, 6);
             this.cardOptionsPersisted = true;
             if (!this.selectedTemplate) {
@@ -2884,7 +2884,7 @@
     }
 
     _cardDesignVersion() {
-      return 3;
+      return 4;
     }
 
     _cardTemplatesUseCurrentLogo(templates) {
