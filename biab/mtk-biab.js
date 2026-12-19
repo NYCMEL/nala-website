@@ -145,6 +145,12 @@
         if (!this._cardTemplatesUseCurrentLogo(this.generatedCardTemplates)) {
           this.generatedCardTemplates = null;
           this.cardOptionsPersisted = false;
+          const activeSection = this._getActiveSection();
+          if (activeSection && activeSection.setupType === "businessCard" && this._isSetupOrInvoiceOpen()) {
+            this.selectedTemplate = null;
+            this._openBusinessCardTemplatePicker(activeSection);
+            return;
+          }
         }
         this._renderWhenSetupIsIdle();
       }
