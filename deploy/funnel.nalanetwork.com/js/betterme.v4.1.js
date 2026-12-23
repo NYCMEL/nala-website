@@ -239,6 +239,13 @@
 
       this.saveAnswer(screen, option);
 
+      if (option.exit === "UNDER_18") {
+        this.state.feedbackScreenId = screen.id;
+        this.persist();
+        this.render({ track: false });
+        return;
+      }
+
       if (screen.type === "guidedChoice") {
         this.track("dynamic_response_viewed", { answer_key: screen.key });
         this.track("insight_viewed", { answer_key: screen.key });
@@ -277,7 +284,7 @@
 
     advance() {
       const screen = this.screen();
-      if (screen.questionId && (!this.answer(screen) || (screen.type === "dob" && !this.answer(screen).age_verified) || (screen.type === "location" && !this.answer(screen).value))) return;
+      if (screen.questionId && screen.type !== "location" && (!this.answer(screen) || (screen.type === "dob" && !this.answer(screen).age_verified))) return;
       if (screen.type === "roadmap") {
         if (!this.state.roadmapRevealed) return;
         this.track("roadmap_cta_clicked");
@@ -544,6 +551,9 @@
       const answer = this.answer(screen);
       const selected = answer ? answer.value : "";
       const option = answer ? this.option(screen, selected) : null;
+      if (this.showingFeedback(screen) && option?.exit === "UNDER_18") {
+        return this.shell(screen, `${this.title("You can explore NALA, but enrollment is for adults.")}${this.description("Ask a parent or guardian to review the program with you. This questionnaire stops before checkout for anyone under 18.")}`, "screen--choice-feedback");
+      }
       if (this.showingFeedback(screen) && option) {
         return this.feedbackPage(screen, this.title(option.response || this.config.app.defaultResponse) + (screen.insight ? `<aside class="insight-card"><p>${this.escape(screen.insight)}</p></aside>` : ""), "screen--choice-feedback");
       }
@@ -577,8 +587,8 @@
           ${options(answer.residenceChoice)}<option value="OUTSIDE" ${selected(answer.residenceChoice, "OUTSIDE")}>${es ? "Vivo fuera de Estados Unidos" : "I live outside the United States"}</option><option value="PRIVATE" ${selected(answer.residenceChoice, "PRIVATE")}>${es ? "Prefiero no decirlo" : "Prefer not to say"}</option></select></label>
           <p>${es ? "Usamos esta información para comprobar la disponibilidad del curso." : "We use this to check course availability."}</p>
         </div>
-        ${this.showingFeedback(screen) && answer.value ? this.workRequirements() : ""}`;
-      if (this.showingFeedback(screen) && answer.value) return this.feedbackPage(screen, body, "screen--location-feedback");
+        ${this.showingFeedback(screen) && answer.value ? this.workRequirements() : ""}
+        <div class="screen__actions">${this.button(screen.action || this.config.app.continueLabel, "data-advance")}</div>`;
       return this.shell(screen, body, "screen--choice");
     }
 
@@ -596,13 +606,9 @@
       };
       work.addEventListener("change", () => {
         save(true);
-        if (work.value) {
-          this.showFeedback(screen);
-        } else {
-          this.state.feedbackScreenId = null;
-          this.render({ track: false, focus: false });
-          this.main.querySelector("[data-work-state]").focus();
-        }
+        this.state.feedbackScreenId = null;
+        this.render({ track: false, focus: false });
+        this.main.querySelector("[data-work-state]").focus();
       });
       residence.addEventListener("change", () => save(false));
       locality?.addEventListener("change", () => { save(false); this.render({track:false,focus:false}); this.main.querySelector("[data-work-locality]").focus(); });
@@ -772,7 +778,8 @@
         <p class="chart-caption">${this.escape(screen.metric)}</p>
         <p data-roadmap-status class="roadmap-status" aria-hidden="true"></p>
         ${this.roadmapChart(roadmap)}
-        <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"><span>${es ? "Mes" : "Month"} 12</span><h2>${es ? "Rango mensual bruto estimado" : "Estimated monthly gross service revenue"}</h2><strong>${this.escape(roadmap.bounds.map((amount) => this.money(amount)).join("–") + "/mo")}</strong><p>${this.escape(pathLabel)} · ${this.escape(pathHours)}</p></article>
+        <article class="roadmap-milestone" data-roadmap-card aria-live="polite" aria-atomic="true"></article>
+        ${this.personalizedRoadmap()}
         ${echo ? `<p>${es ? "Elegiste" : "You chose"} ${this.escape(echo)}.</p>` : ""}
         ${narrativeHtml}
         ${confidenceHtml}
@@ -850,6 +857,28 @@
     }
 
     deriveScores(pacingOnly = false) {
+      if (this.config.scoring) {
+        let weighted = 0;
+        const tags = [];
+        const answers = {};
+        for (const screen of this.config.screens) {
+          if (!screen.scoringQuestionId) continue;
+          const option = this.option(screen, this.answer(screen)?.value);
+          if (!option || option.exit) continue;
+          answers[screen.scoringQuestionId] = option.value;
+          weighted += (option.points || 0) * (this.config.scoring.weights[screen.scoringQuestionId] || 0);
+          if (option.tag) tags.push(option.tag);
+        }
+        const score = weighted / 4;
+        const tier = score >= 95 ? "GOLD_LEAD" : score >= 85 ? "GOOD_LEAD" : "DEVELOPING";
+        const selfEmployed = answers.q02 === "q02_03";
+        const biabPotential = this.config.scoring.biab_any.some((id) => Object.values(answers).includes(id));
+        if (selfEmployed) tags.push("SELF_EMPLOYED");
+        if (biabPotential) tags.push("BIAB_POTENTIAL");
+        if (tier === "GOLD_LEAD" && selfEmployed) tags.push("HIGH_PRIORITY_BIAB");
+        return { primary: "SIDE_INCOME", confidence: "HIGH", secondary: null, theme: "MOMENTUM", fastTrack: false,
+          confidenceSupport: false, score, tier, tags: Array.from(new Set(tags)), biabPotential, answers };
+      }
       const totals = Array(12).fill(0);
       const maxima = Array(12).fill(0);
       const signals = Array(12).fill(0);
@@ -900,8 +929,26 @@
       return {path, values, bounds, scores, modelVersion:this.config.version};
     }
 
+    personalizedRoadmap() {
+      if (!this.config.scoring) return "";
+      const selected = (questionId) => {
+        const screen = this.config.screens.find((item) => item.scoringQuestionId === questionId);
+        return screen ? this.option(screen, this.answer(screen)?.value) : null;
+      };
+      const q4 = selected("q04"), q5 = selected("q05"), q6 = selected("q06"), q8 = selected("q08"), q9 = selected("q09"), q11 = selected("q11");
+      const pace = {q06_01:2,q06_02:4,q06_03:7,q06_04:12}[q6?.value] || 4;
+      const schedule = pace === 2 ? "four 30-minute sessions" : pace === 4 ? "four one-hour sessions" : pace === 7 ? "focused blocks totaling about seven hours" : "focused blocks totaling about twelve hours";
+      return `<div class="personal-roadmap-grid">
+        <article><h2>Your first goal</h2><p>${this.escape(q11?.roadmap || "Complete your first lesson and choose a practical milestone.")}</p></article>
+        <article><h2>Your weekly plan</h2><p>Plan ${this.escape(schedule)} each week. NALA will add a calendar estimate after the full course workload is validated.</p></article>
+        <article><h2>A practical next step</h2><p>${this.escape(q4?.roadmap || "Start with one manageable step.")}</p></article>
+        <article><h2>How to make learning fit</h2><p>${this.escape((q5 || q9)?.roadmap || "Use a weekly plan that fits your routine.")}</p></article>
+        <article><h2>Suggested work route</h2><p>${this.escape(q8?.roadmap || "Compare employment and independent-work routes.")}</p></article>
+      </div>`;
+    }
+
     roadmapChart(model) {
-      const width = 720, height = 290, left = 88, right = 46, bottom = 230, top = 22;
+      const width = 640, height = 230, left = 22, right = 110, bottom = 183, top = 15;
       const ceiling = model.path.bounds[1] * 1.12;
       const y = (value) => bottom - value / ceiling * (bottom-top);
       const points = model.values.map((value,index) => [left + index*(width-left-right)/11, y(value)]);
@@ -911,24 +958,15 @@
         const middle = (last[0]+point[0])/2;
         return `${path} C ${middle} ${last[1]}, ${middle} ${point[1]}, ${point.join(" ")}`;
       }, "");
-      const ticks = [0,.25,.5,.75,1];
-      const grid = ticks.map((fraction) => {
-        const tickValue = ceiling * fraction;
-        const tickY = y(tickValue);
-        return `<g class="chart-y-tick"><line class="chart-gridline" x1="${left}" x2="${width-right}" y1="${tickY}" y2="${tickY}"/><text x="${left-12}" y="${tickY+5}" text-anchor="end">${this.money(Math.round(tickValue/100)*100)}</text></g>`;
-      }).join("");
+      const grid = [.25,.5,.75,1].map((fraction) => `<line class="chart-gridline" x1="${left}" x2="${width-28}" y1="${y(ceiling*fraction)}" y2="${y(ceiling*fraction)}"/>`).join("");
       const markers = [1,4,8,12].map((month) => {
         const [x,pointY] = points[month-1];
-        return `<g class="roadmap-marker is-visible" data-month-marker="${month}" data-x="${x}"><circle cx="${x}" cy="${pointY}" r="5"/><text x="${x}" y="${bottom+28}" text-anchor="${month===1?"start":month===12?"end":"middle"}">Month ${month}</text></g>`;
+        return `<g class="roadmap-marker" data-month-marker="${month}" data-x="${x}"><circle cx="${x}" cy="${pointY}" r="5"/><text x="${x}" y="${height-13}" text-anchor="${month===1?"start":"middle"}">Month ${month}</text></g>`;
       }).join("");
-      const range = model.bounds.map((amount) => this.money(amount)).join("–");
-      return `<div class="roadmap-chart" role="img" aria-label="Illustrative 12-month gross service revenue roadmap. The selected ${this.escape(model.path.label)} path reaches an estimated ${this.escape(range)} per month at month 12."><svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grid}
-        <line class="chart-axis" x1="${left}" x2="${left}" y1="${top}" y2="${bottom}"/><line class="chart-axis" x1="${left}" x2="${width-right}" y1="${bottom}" y2="${bottom}"/>
-        <text class="chart-axis-title" x="18" y="${(top+bottom)/2}" text-anchor="middle" transform="rotate(-90 18 ${(top+bottom)/2})">Estimated gross service revenue / month</text>
-        <text class="chart-axis-title" x="${(left+width-right)/2}" y="${height-8}" text-anchor="middle">Months after beginning paid locksmith work</text>
-        <rect class="roadmap-band is-visible" data-roadmap-band x="${points[11][0]-20}" y="${y(model.bounds[1])}" width="40" height="${y(model.bounds[0])-y(model.bounds[1])}"/>
-        <path class="chart-line" data-roadmap-line pathLength="1" d="${curve}" style="stroke-dasharray:1;stroke-dashoffset:0"/>${markers}
-        <circle class="roadmap-dot" data-roadmap-dot r="6" cx="${points[11][0]}" cy="${points[11][1]}"/></svg></div>`;
+      return `<div class="roadmap-chart" role="img" aria-label="Illustrative 12-month service revenue roadmap. Milestones at months 1, 4, 8 and 12."><svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grid}
+        <rect class="roadmap-band" data-roadmap-band x="${points[11][0]-14}" y="${y(model.bounds[1])}" width="78" height="${y(model.bounds[0])-y(model.bounds[1])}"/>
+        <path class="chart-line" data-roadmap-line pathLength="1" d="${curve}" style="stroke-dasharray:1;stroke-dashoffset:1"/>${markers}
+        <circle class="roadmap-dot" data-roadmap-dot r="6" cx="${points[0][0]}" cy="${points[0][1]}"/></svg></div>`;
     }
 
     money(value) {
@@ -985,14 +1023,55 @@
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
     try {
-      const response = await fetch(new URL("config/funnel.v4.1.json?v=4.1.7", document.baseURI));
-      if (!response.ok) throw new Error("Funnel configuration unavailable");
+      const [response, scoringResponse] = await Promise.all([
+        fetch(new URL("config/funnel.v4.1.json?v=4.1.8", document.baseURI)),
+        fetch(new URL("data/NALA_13Q_Scoring.json?v=13Q-pilot-1", document.baseURI))
+      ]);
+      if (!response.ok || !scoringResponse.ok) throw new Error("Funnel configuration unavailable");
       const config = await response.json();
+      const scoring = await scoringResponse.json();
+      applyOfirSpec(config, scoring);
       if (new URLSearchParams(window.location.search).get("lang") === "es") localizeSpanish(config);
       window.nalaCareerAdvisor = new NalaCareerAdvisor(root, config);
     } catch (error) {
       root.querySelector("[data-main]").textContent = "The assessment is temporarily unavailable. Please reload to try again.";
       console.error(error);
+    }
+  }
+
+  function applyOfirSpec(config, scoring) {
+    config.version = "4.1.8-ofir-13q-pilot-1";
+    config.storageKey = "nala_personal_roadmap_ofir_13q_pilot_1";
+    config.progressSteps = 16;
+    config.scoring = scoring;
+    const screenIds = {q01:"S02",q02:"S03",q03:"S04",q04:"S05",q05:"S06",q06:"S07",q07:"S08",q08:"S09",q09:"S17",q10:"S18",q11:"S19",q12:"S20",q13:"S21"};
+    for (const question of scoring.questions) {
+      const screen = config.screens.find((item) => item.id === screenIds[question.id]);
+      if (!screen) continue;
+      screen.scoringQuestionId = question.id;
+      screen.questionId = question.id.toUpperCase();
+      screen.step = `Question ${Number(question.id.slice(1))} of 13`;
+      if (question.id === "q10" || question.id === "q13") screen.question = question.label;
+      else screen.title = question.label;
+      if (question.id === "q12") {
+        screen.residence = question.choices[0].label + " (Optional)";
+        screen.locality = question.choices[1].label + " (Optional)";
+        continue;
+      }
+      screen.options = question.choices.map((choice) => ({
+        value: choice.id, label: choice.label, points: choice.points, tag: choice.tag,
+        reason: choice.reason, roadmap: choice.roadmap, response: choice.roadmap, answerId: choice.id
+      }));
+      if (question.id === "q01") screen.options.unshift({value:"under_18",label:"Under 18",exit:"UNDER_18",answerId:"under_18"});
+    }
+    const paths = config.roadmap.paths;
+    paths.q13_01 = Object.assign(paths.side, {hours:"5–10 hours/week"});
+    paths.q13_02 = Object.assign(paths.balanced, {hours:"over 10 to 20 hours/week"});
+    paths.q13_03 = Object.assign(paths.full, {hours:"more than 20 hours/week"});
+    const result = config.screens.find((item) => item.id === "S22");
+    if (result) {
+      result.subhead = "Based on the goals, preferences and work path you shared with us.";
+      result.methodology = "This planning scenario uses your selected work-hours band and a $225 average ticket. The graph models the first 12 months of the work phase, separate from course completion. Estimated monthly service revenue is gross revenue before expenses, taxes and fees.";
     }
   }
 
