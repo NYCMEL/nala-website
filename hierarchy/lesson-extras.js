@@ -84,7 +84,7 @@ const nalaLessonExtraDetails = Object.freeze({
     35: {
         background: "UL's fire testing takes account of conditions inside the container during exposure to heat. Some evaluations also include an impact test. This illustrates why a fire claim should be read alongside the exact product label and test description.",
         issues: "Owners may use “fireproof” or “security safe” as general descriptions. Ask what is being protected and identify the model from its documentation. An unreadable label or damaged container is a reason to ask the manufacturer or a safe specialist to confirm the classification.",
-        sources: [["UL Solutions overview of safe fire tests", "https://www.ul.com/news/turning-heat-sneak-peek-uls-fire-testing-safes"]],
+        sources: [["UL Solutions overview of safe fire tests", "https://www.ul.com/news/turning-heat-sneak-peek-uls-fire-testing-safes"], ["SentrySafe X055 owner manual and model page", "https://www.sentrysafe.com/support/product-manuals/X055"]],
     },
     36: {
         background: "Roadside calls can shift from ordinary service to an emergency because of traffic or conditions inside the vehicle. The American Academy of Pediatrics advises calling 911 immediately if you see a child alone in a locked car.",
