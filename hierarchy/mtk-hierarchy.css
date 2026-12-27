@@ -715,6 +715,19 @@ h1.title::after {
   display: block;
   padding: 0.5rem;
 }
+/* Give the Lesson 3 reference diagram room for its labels. */
+.mtk-hierarchy .mtk-image-item[data-full-src$="/L3-Deadbolt1.jpg"],
+.mtk-hierarchy .mtk-image-item[data-full-src="L3-Deadbolt1.jpg"] {
+  grid-column: 1 / -1;
+  max-width: 700px;
+  justify-self: center;
+}
+.mtk-hierarchy .mtk-image-item[data-full-src$="/L3-Deadbolt1.jpg"] img,
+.mtk-hierarchy .mtk-image-item[data-full-src="L3-Deadbolt1.jpg"] img {
+  height: auto;
+  max-height: none;
+  padding: 0;
+}
 .mtk-hierarchy .mtk-photo-lightbox {
   position: fixed;
   inset: 0;
