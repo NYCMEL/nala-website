@@ -17,7 +17,7 @@
 </div>
 <div id="stage" role="img" aria-label="Three-dimensional cutaway of a pin-tumbler cylinder with a matching key"></div>
 <ul class="legend">
-<li style="--color:#c34236">Key handle</li><li style="--color:#df9a46">Key pins</li><li style="--color:#76b5dd">Driver pins</li><li style="--color:#eee3aa">Plug boundary</li>
+<li style="--color:#c34236">Matching key</li><li style="--color:#df9a46">Key pins</li><li style="--color:#76b5dd">Driver pins</li><li style="--color:#eee3aa">Plug boundary</li>
 </ul>
 <h2 id="phase">Resting pins</h2>
 <p id="caption" aria-live="polite">Loading the cutaway.</p>
@@ -59,11 +59,12 @@ for(let i=0;i<positions.length;i++){
  pins.push(pin);drivers.push(driver);springs.push(coil);
 }
 const key=new T.Group();plug.add(key);
+const keyMaterial=material(0xc34236,.52);
 const profile=new T.Shape();
 profile.moveTo(-2.26,-.53);profile.lineTo(2.74,-.53);profile.lineTo(2.74,.21);
 [...positions].reverse().forEach((x,j)=>{const h=lengths[4-j];profile.lineTo(x+.15,1-h);profile.lineTo(x-.15,1-h);});
 profile.lineTo(-2.19,.20);profile.closePath();
-const blade=mesh(new T.ExtrudeGeometry(profile,{depth:.095,bevelEnabled:true,bevelThickness:.018,bevelSize:.016,bevelSegments:2}),brass,key);
+const blade=mesh(new T.ExtrudeGeometry(profile,{depth:.095,bevelEnabled:true,bevelThickness:.018,bevelSize:.016,bevelSegments:2}),keyMaterial,key);
 blade.position.z=-.046;
 const bowProfile=new T.Shape();
 bowProfile.moveTo(2.63,-.46);
@@ -77,7 +78,7 @@ ringHole.absellipse(3.63,-.19,.15,.20,0,Math.PI*2,true);
 bowProfile.holes.push(ringHole);
 const head=mesh(new T.ExtrudeGeometry(bowProfile,{
  depth:.13,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:3,curveSegments:32
-}),material(0xc34236,.52),key);
+}),keyMaterial,key);
 head.position.z=-.065;
 const moments=[
  ['Resting pins','The springs press down on the driver pins. The driver pins cross the plug boundary, so the plug stays still.'],
