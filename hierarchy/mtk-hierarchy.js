@@ -1216,7 +1216,7 @@ class MTKHierarchy {
         return `
           <section class="mtk-images-section mtk-cylinder-reference" aria-label="Interactive diagram">
             <button type="button" class="mtk-image-item mtk-lock-reference mtk-cylinder-reference__tile"
-                    data-lock-viewer="cylinder-${number}.html${number === 6 ? '?v=7' : '?v=5'}" aria-haspopup="dialog">
+                    data-lock-viewer="cylinder-${number}.html${number === 6 ? '?v=8' : '?v=6'}" aria-haspopup="dialog">
               <img src="media/${poster}" alt="" loading="lazy">
               <span>${title} · Open interactive 3D</span>
             </button>
@@ -1255,7 +1255,7 @@ class MTKHierarchy {
         const hasLockViewer = Boolean(reference);
         const isDoorknob = reference && /L4-Doorknob1\.gif$/i.test(reference.url);
         const poster = isDoorknob ? 'lesson-4-doorknob.webp?v=2' : 'lesson-3-lock-diagram.webp?v=2';
-        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=7' : 'lesson-3-lock-viewer.html?v=10';
+        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=8' : 'lesson-3-lock-viewer.html?v=11';
         let galleryHTML = `
       <section class="mtk-images-section" aria-label="Reference photos">
         <div class="mtk-images-section__header">

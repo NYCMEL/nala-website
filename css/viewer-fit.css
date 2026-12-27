@@ -89,3 +89,16 @@ body > main > #caption {
     font-size: .8rem;
   }
 }
+
+@media (max-width: 520px) {
+  body > main .parts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+  }
+  body > main .parts button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
