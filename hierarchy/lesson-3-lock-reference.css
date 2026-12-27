@@ -8,6 +8,7 @@
 }
 .mtk-hierarchy .mtk-lock-reference img {
   height: auto;
+  max-height: none;
   padding: 0;
 }
 .mtk-lock-reference span {
