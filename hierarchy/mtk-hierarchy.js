@@ -1230,7 +1230,7 @@ class MTKHierarchy {
             galleryHTML += `
               <button type="button" class="mtk-image-item mtk-lock-reference"
                       data-lock-viewer aria-haspopup="dialog">
-                <span class="material-icons" aria-hidden="true">view_in_ar</span>
+                <img src="media/lesson-3-lock-diagram.webp" alt="" width="1400" height="817" loading="lazy">
                 <span>Open interactive 3D model</span>
               </button>
             `;
@@ -1292,7 +1292,7 @@ class MTKHierarchy {
             <strong>Interactive 3D lock model</strong>
             <button type="button" autofocus>Close</button>
           </div>
-          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?open=1"></iframe>
+          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?v=2"></iframe>
         `;
         dialog.querySelector('button').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
