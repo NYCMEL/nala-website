@@ -1,0 +1,91 @@
+/* Loaded before the viewer styles. Higher specificity limits this layout to its main panel. */
+body > main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1.4vh, 12px);
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(10px, 2.2vh, 24px) clamp(10px, 3vw, 30px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+body > main > :not(#stage) {
+  flex: 0 0 auto;
+  margin-block: 0;
+}
+
+body > main h1,
+body > main > #phase {
+  margin-block: 0;
+  font-size: clamp(19px, 4vh, 32px);
+  line-height: 1.15;
+}
+
+body > main > #phase {
+  font-size: clamp(15px, 2.5vh, 20px);
+}
+
+body > main p,
+body > main .status {
+  line-height: 1.35;
+}
+
+body > main > #stage {
+  position: relative;
+  flex: 1 1 240px;
+  height: auto;
+  min-height: 118px;
+  margin: 0;
+}
+
+body > main > #stage > canvas,
+body > main > #stage > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body > main > #stage > img {
+  object-fit: contain;
+}
+
+body > main > #stage > canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+body > main .toolbar,
+body > main .parts,
+body > main .controls,
+body > main .legend {
+  gap: 6px;
+}
+
+body > main button {
+  padding: .38rem .55rem;
+  font-size: clamp(.78rem, 1.85vh, .95rem);
+}
+
+body > main .detail {
+  padding-block: 5px 0;
+}
+
+body > main .help,
+body > main > #caption {
+  min-height: 0;
+  font-size: .82rem;
+}
+
+@media (max-height: 600px), (max-width: 520px) {
+  body > main > header p,
+  body > main > p,
+  body > main .detail {
+    font-size: .85rem;
+  }
+  body > main > .legend {
+    font-size: .8rem;
+  }
+}
