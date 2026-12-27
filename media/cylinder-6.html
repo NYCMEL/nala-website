@@ -5,12 +5,15 @@
 <title>NALA Lesson 6 | Pin-tumbler cylinder</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#142438;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(14px,4vw,38px)}h1{line-height:1.12}#stage{height:clamp(280px,52vw,520px);background:#1b2b41;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:.5rem .85rem;color:inherit;background:white;border:1px solid #8697a9;border-radius:7px;cursor:pointer}button[aria-pressed=true],#play{background:#223b56;color:white}button:focus-visible{outline:3px solid #a76a15;outline-offset:2px}.legend{display:flex;gap:1rem;flex-wrap:wrap;padding:0;list-style:none}.legend li::before{display:inline-block;content:"";background:var(--color);width:.8rem;height:.8rem;margin-right:.4rem;border:1px solid #40506a;border-radius:50%}#caption{min-height:3rem}
+
+#play{display:inline-flex;align-items:center;gap:.5em}
+.play-icon{width:0;height:0;border-block:.34em solid transparent;border-inline-start:.52em solid currentColor}
 </style>
 <main>
 <h1>How a pin-tumbler cylinder turns</h1>
 <p>Explore three stages of normal operation in this illustrative cutaway. Use the step buttons or play the sequence.</p>
 <div class="controls">
-<button id="play" disabled>Play sequence</button>
+<button id="play" disabled><span class="play-icon" aria-hidden="true"></span>Play sequence</button>
 <button data-time="0" disabled>Resting pins</button>
 <button data-time="5" disabled>Matching key</button>
 <button data-time="9" disabled>Plug turns</button>
