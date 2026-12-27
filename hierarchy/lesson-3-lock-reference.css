@@ -55,3 +55,24 @@
 }
 .mtk-lock-viewer__bar button { min-height: 44px; padding: .4rem .8rem; }
 .mtk-lock-viewer iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+
+.mtk-hierarchy .mtk-lesson-extra {
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--mtk-border);
+  border-radius: 6px;
+  background: var(--mtk-surface);
+}
+.mtk-hierarchy .mtk-lesson-extra summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.mtk-hierarchy .mtk-lesson-extra h3 {
+  margin: .75rem 0 .3rem;
+  font-size: 1rem;
+}
+.mtk-hierarchy .mtk-lesson-extra p {
+  margin: 0;
+  line-height: 1.55;
+  max-width: 70ch;
+}

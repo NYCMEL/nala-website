@@ -1113,6 +1113,8 @@ class MTKHierarchy {
 
             if (photos.length > 0) {
                 contentHTML += this.buildPhotoGallery(photos, lesson.title);
+            } else if (firstVideo) {
+                contentHTML += this.buildLessonExtra(lesson.lesson_no);
             }
 
             if (videos.length === 0 && photos.length === 0) {
@@ -1174,8 +1176,11 @@ class MTKHierarchy {
       `;
         }
 
+        const lessonContext = this.findLessonContextForResource(resource.id);
         if (photos.length > 0) {
             contentHTML += this.buildPhotoGallery(photos, resource.description);
+        } else if (firstVideo && lessonContext) {
+            contentHTML += this.buildLessonExtra(lessonContext.lessonNo);
         }
 
         if (videos.length === 0 && photos.length === 0) {
@@ -1187,10 +1192,22 @@ class MTKHierarchy {
         this.elements.rhs.innerHTML = contentHTML;
         this.bindPhotoGalleryEvents();
 
-        const lessonContext = this.findLessonContextForResource(resource.id);
         if (firstVideo && lessonContext && Number.isFinite(Number(lessonContext.lessonNo))) {
             this.attachVideoCompletionTracking(Number(lessonContext.lessonNo), lessonContext.moduleId, lessonContext.lessonId);
         }
+    }
+
+    buildLessonExtra(lessonNo) {
+        const extra = nalaLessonExtras[lessonNo];
+        if (!extra) return '';
+        const [title, body] = extra;
+        return `
+          <details class="mtk-lesson-extra">
+            <summary>Worth Knowing</summary>
+            <h3>${this.escapeHtml(title)}</h3>
+            <p>${this.escapeHtml(body)}</p>
+          </details>
+        `;
     }
 
     buildPhotoGallery(photos, contextTitle = '') {
@@ -1200,7 +1217,7 @@ class MTKHierarchy {
         const hasLockViewer = Boolean(reference);
         const isDoorknob = reference && /L4-Doorknob1\.gif$/i.test(reference.url);
         const poster = isDoorknob ? 'lesson-4-doorknob.webp?v=2' : 'lesson-3-lock-diagram.webp?v=2';
-        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=2' : 'lesson-3-lock-viewer.html?v=5';
+        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=3' : 'lesson-3-lock-viewer.html?v=6';
         let galleryHTML = `
       <section class="mtk-images-section" aria-label="Reference photos">
         <div class="mtk-images-section__header">
