@@ -306,13 +306,6 @@
                                     "processed": false,
                                     "description": "Photo",
                                     "url": "../../media/L6-Pin-tumbler-cylinder6.png"
-                                },
-                                {
-                                    "type": "photo",
-                                    "access": false,
-                                    "processed": false,
-                                    "description": "Photo",
-                                    "url": "../../media/L6-Pin-tumbler-cylinder7.jpg"
                                 }
                             ]
                         }

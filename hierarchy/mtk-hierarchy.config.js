@@ -271,11 +271,6 @@ window.app = {
                                 "description": "Photo",
                                 "url": "L6-Pin-tumbler-cylinder6.png",
                                 "type": "photo"
-                            },
-                            {
-                                "description": "Photo",
-                                "url": "L6-Pin-tumbler-cylinder7.jpg",
-                                "type": "photo"
                             }
                         ]
                     }
