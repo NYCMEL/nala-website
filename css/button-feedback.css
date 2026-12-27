@@ -1,0 +1,21 @@
+/* Shared interaction feedback for the course and its standalone viewers. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, input[type="button"], input[type="submit"], a.btn, [role="button"]) {
+    transition: filter 140ms ease-out;
+  }
+}
+
+@media (hover: hover) {
+  :where(button, input[type="button"], input[type="submit"], a.btn, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(.94) saturate(1.08);
+  }
+}
+
+:where(button, input[type="button"], input[type="submit"], a.btn, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+  filter: brightness(.87);
+}
+
+:where(button, input[type="button"], input[type="submit"], a.btn, [role="button"]):focus-visible {
+  outline: 2px solid #ad741b;
+  outline-offset: 3px;
+}

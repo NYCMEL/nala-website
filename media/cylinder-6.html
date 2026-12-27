@@ -2,12 +2,23 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/button-feedback.css?v=1">
 <title>NALA Lesson 6 | Pin-tumbler cylinder</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#142438;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(14px,4vw,38px)}h1{line-height:1.12}#stage{height:clamp(280px,52vw,520px);background:#1b2b41;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:.5rem .85rem;color:inherit;background:white;border:1px solid #8697a9;border-radius:7px;cursor:pointer}button[aria-pressed=true],#play{background:#223b56;color:white}button:focus-visible{outline:3px solid #a76a15;outline-offset:2px}.legend{display:flex;gap:1rem;flex-wrap:wrap;padding:0;list-style:none}.legend li::before{display:inline-block;content:"";background:var(--color);width:.8rem;height:.8rem;margin-right:.4rem;border:1px solid #40506a;border-radius:50%}#caption{min-height:3rem}
 
 #play{display:inline-flex;align-items:center;gap:.5em}
 .play-icon{width:0;height:0;border-block:.34em solid transparent;border-inline-start:.52em solid currentColor}
+
+@media (prefers-reduced-motion: no-preference) {
+  #play.attention:not(:disabled):not(:hover):not(:focus-visible) {
+    animation: play-attention 2.5s ease-in-out 4;
+  }
+}
+@keyframes play-attention {
+  0%, 100% { background-color: #223b56; }
+  50% { background-color: #845810; }
+}
 </style>
 <main>
 <h1>How a pin-tumbler cylinder turns</h1>
@@ -120,11 +131,16 @@ try{
   renderer.setSize(stage.clientWidth,stage.clientHeight,false);show(current);
  };
  new ResizeObserver(resize).observe(stage);resize();
+ play.classList.add('attention');
+ const stopAttention=()=>play.classList.remove('attention');
+ play.addEventListener('animationend',stopAttention,{once:true});
+ play.addEventListener('focus',stopAttention,{once:true});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const setMotionPreference=()=>{play.disabled=reduced.matches;if(reduced.matches)cancelAnimationFrame(animation);};
  reduced.addEventListener('change',setMotionPreference);setMotionPreference();
- steps.forEach(button=>{button.disabled=false;button.onclick=()=>{cancelAnimationFrame(animation);show(Number(button.dataset.time));};});
+ steps.forEach(button=>{button.disabled=false;button.onclick=()=>{stopAttention();cancelAnimationFrame(animation);show(Number(button.dataset.time));};});
  play.onclick=()=>{
+  stopAttention();
   cancelAnimationFrame(animation);
   show(0);
   const start=performance.now();
