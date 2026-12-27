@@ -1214,7 +1214,10 @@ class MTKHierarchy {
         if (!title) return '';
         const poster = number === 6 ? 'L6-Pin-tumbler-cylinder1.jpg' : `cylinder-${number}.webp`;
         return `
-          <section class="mtk-images-section mtk-cylinder-reference" aria-label="Interactive diagram">
+          <section class="mtk-images-section mtk-cylinder-reference" aria-label="Interactive 3D">
+            <div class="mtk-images-section__header">
+              <h3 class="mtk-images-section__title">Interactive 3D</h3>
+            </div>
             <button type="button" class="mtk-image-item mtk-lock-reference mtk-cylinder-reference__tile"
                     data-lock-viewer="cylinder-${number}.html${number === 6 ? '?v=8' : '?v=6'}" aria-haspopup="dialog">
               <img src="media/${poster}" alt="" loading="lazy">
@@ -1257,9 +1260,10 @@ class MTKHierarchy {
         const poster = isDoorknob ? 'lesson-4-doorknob.webp?v=2' : 'lesson-3-lock-diagram.webp?v=2';
         const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=8' : 'lesson-3-lock-viewer.html?v=11';
         let galleryHTML = `
-      <section class="mtk-images-section" aria-label="Reference photos">
-        <div class="mtk-images-section__header">
+      <section class="mtk-images-section" aria-label="${hasLockViewer ? 'Lesson references' : 'Reference photos'}">
+        <div class="mtk-images-section__header${hasLockViewer ? ' mtk-lock-reference-headings' : ''}">
           <h3 class="mtk-images-section__title">Reference Photos</h3>
+          ${hasLockViewer ? '<h3 class="mtk-images-section__title">Interactive 3D</h3>' : ''}
         </div>
         <div class="mtk-images-gallery${hasLockViewer ? ' mtk-lock-reference-gallery' : ''}">
     `;

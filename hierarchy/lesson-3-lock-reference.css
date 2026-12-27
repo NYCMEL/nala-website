@@ -1,3 +1,4 @@
+.mtk-hierarchy .mtk-lock-reference-headings,
 .mtk-hierarchy .mtk-images-gallery.mtk-lock-reference-gallery {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: start;
@@ -116,4 +117,12 @@
   max-width: min(1100px, 94vw);
   max-height: 86vh;
   object-fit: contain;
+}
+
+.mtk-hierarchy .mtk-lock-reference-headings {
+  display: grid;
+  align-items: end;
+}
+.mtk-hierarchy .mtk-cylinder-reference .mtk-images-section__header {
+  margin-bottom: .7rem;
 }
