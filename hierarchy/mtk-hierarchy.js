@@ -1199,8 +1199,8 @@ class MTKHierarchy {
         const reference = photos.find(photo => /(?:^|\/)(L3-Deadbolt1\.jpg|L4-Doorknob1\.gif)$/i.test(photo.url));
         const hasLockViewer = Boolean(reference);
         const isDoorknob = reference && /L4-Doorknob1\.gif$/i.test(reference.url);
-        const poster = isDoorknob ? 'lesson-4-doorknob.webp?v=2' : 'lesson-3-lock-diagram.webp';
-        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=2' : 'lesson-3-lock-viewer.html?v=4';
+        const poster = isDoorknob ? 'lesson-4-doorknob.webp?v=2' : 'lesson-3-lock-diagram.webp?v=2';
+        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html?v=2' : 'lesson-3-lock-viewer.html?v=5';
         let galleryHTML = `
       <section class="mtk-images-section" aria-label="Reference photos">
         <div class="mtk-images-section__header">
