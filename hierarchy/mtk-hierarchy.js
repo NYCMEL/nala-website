@@ -1216,7 +1216,7 @@ class MTKHierarchy {
         return `
           <section class="mtk-images-section mtk-cylinder-reference" aria-label="Interactive diagram">
             <button type="button" class="mtk-image-item mtk-lock-reference mtk-cylinder-reference__tile"
-                    data-lock-viewer="cylinder-${number}.html" aria-haspopup="dialog">
+                    data-lock-viewer="cylinder-${number}.html${number === 6 ? '?v=2' : ''}" aria-haspopup="dialog">
               <img src="media/${poster}" alt="" loading="lazy">
               <span>${title} · Open interactive 3D</span>
             </button>

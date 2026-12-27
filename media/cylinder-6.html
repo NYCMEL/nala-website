@@ -12,8 +12,8 @@
 <div class="controls">
 <button id="play" disabled>Play sequence</button>
 <button data-time="0" disabled>Resting pins</button>
-<button data-time="8" disabled>Matching key</button>
-<button data-time="12" disabled>Plug turns</button>
+<button data-time="5" disabled>Matching key</button>
+<button data-time="9" disabled>Plug turns</button>
 </div>
 <div id="stage" role="img" aria-label="Three-dimensional cutaway of a pin-tumbler cylinder with a matching key"></div>
 <ul class="legend">
@@ -75,7 +75,7 @@ let renderer, current=0, animation=0, lastPhase=-1;
 const smooth=x=>T.MathUtils.smoothstep(x,0,1);
 function show(time){
  current=time;
- const travel=smooth((time-3)/5), rotation=smooth((time-9)/3)*.52;
+ const travel=smooth(time/5), rotation=smooth((time-6)/3)*.52;
  key.position.x=6.2*(1-travel);plug.rotation.x=-rotation;
  for(let i=0;i<pins.length;i++){
   const h=lengths[i], raise=smooth((travel-(4-i)*.115)/.49);
@@ -85,7 +85,7 @@ function show(time){
   springs[i].position.y=join+.36;
   springs[i].scale.y=1.91-springs[i].position.y;
  }
- const state=time<3?0:time<9?1:2;
+ const state=time===0?0:time<6?1:2;
  if(state!==lastPhase){
   lastPhase=state;
   phase.textContent=moments[state][0];caption.textContent=moments[state][1];
@@ -109,8 +109,9 @@ try{
  steps.forEach(button=>{button.disabled=false;button.onclick=()=>{cancelAnimationFrame(animation);show(Number(button.dataset.time));};});
  play.onclick=()=>{
   cancelAnimationFrame(animation);
+  show(0);
   const start=performance.now();
-  const tick=now=>{const t=Math.min(13,(now-start)/1000);show(t);if(t<13)animation=requestAnimationFrame(tick);};
+  const tick=now=>{const t=Math.min(10,(now-start)/1000);show(t);if(t<10)animation=requestAnimationFrame(tick);};
   animation=requestAnimationFrame(tick);
  };
 }catch(error){caption.textContent='WebGL is required to open this draft preview.';console.error(error);}
