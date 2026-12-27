@@ -345,20 +345,6 @@
     box-shadow: var(--mtk-shadow-2);
   }
 
-  /* Give the Lesson 3 reference diagram room for its labels. */
-  .mtk-image-item[data-full-src$="/L3-Deadbolt1.jpg"],
-  .mtk-image-item[data-full-src="L3-Deadbolt1.jpg"] {
-    grid-column: 1 / -1;
-    max-width: 700px;
-    justify-self: center;
-
-    img {
-      height: auto;
-      max-height: none;
-      padding: 0;
-    }
-  }
-
   &.mtk-hierarchy--loading { opacity: 0.6; pointer-events: none; }
 
   @media (max-width: $bp-md) {
