@@ -21,3 +21,107 @@ const nalaLessonExtras = Object.freeze({
     43: ["Separate a physical key from its electronic permission", "A vehicle key can have both a physical blade and an electronic credential. Those functions are useful to discuss separately during intake. Confirm what the owner still has and which supported service options apply to the specific vehicle."],
     44: ["Describe the area you actually serve", "A service business can define where it travels instead of listing a storefront customers cannot visit. Start with areas you can reliably cover and keep the published hours and contact details consistent."],
 });
+const nalaLessonExtraDetails = Object.freeze({
+    0: {
+        background: "Before standardized product catalogs, patent models were one way inventors documented mechanisms. The Smithsonian's collection includes a nineteenth-century time-lock patent model. Looking at how a mechanism was documented is a useful exercise in describing parts and their jobs.",
+        issues: "It is easy to recognize a part in the video and forget its name at the bench. When that happens, note the lesson and timestamp, then describe the part in your own words. Keep product-specific notes labeled with the model so they stay useful later.",
+        sources: [["Smithsonian time-lock patent model", "https://americanhistory.si.edu/collections/object/nmah_850232"]],
+    },
+    2: {
+        background: "The Builders Hardware Manufacturers Association adopted its current name in 1962. Its ANSI/BHMA A156 standards cover several hardware categories, including locks, closers and exit devices. A category matters because it tells you what sort of product the testing criteria describe.",
+        issues: "A quote that says only “Grade 1” leaves out useful information. Record the manufacturer, model, product category and standard before comparing it with another quote. If a door rubs or a bolt binds, check the fit separately from the grade.",
+        sources: [["BHMA history", "https://buildershardware.com/About-Us/BHMA-History"], ["ANSI/BHMA standards by category", "https://buildershardware.com/ANSI-BHMA-Standards/categorical-list"]],
+    },
+    10: {
+        background: "Euro-profile cylinders are sold in configurations that include keyed and thumbturn versions. Yale describes the internal and external lengths separately, so a cylinder can have different lengths on the two sides of the fixing point.",
+        issues: "A total length alone can hide which side is longer. Keep the inside and outside measurements separate when comparing options. Use the instructions for the actual door and hardware when choosing the configuration.",
+        sources: [["Yale Euro-cylinder sizing guide", "https://www.yalehome.com/ae/en/support/product-support/cylinders/what-size-euro-cylinder-do-i-need-"]],
+    },
+    17: {
+        background: "The backset is the distance from the door edge to the center of the main bore. Door thickness, bore layout and frame preparation are separate fit checks. Schlage lists them separately in its door-preparation guidance.",
+        issues: "If the hardware lines up while the door is open but rubs when it closes, note whether the interference is at the door, frame or strike. If components sit crooked before the door moves, revisit the selected product's template and dimensions before changing anything.",
+        sources: [["Schlage door-preparation checklist", "https://www.schlage.com/en/blog/product_updates/install-door-hardware-with-ease-with-this-door-prep-checklist.html"]],
+    },
+    21: {
+        background: "A rekey kit belongs to a cylinder family. Lock makers sell maintenance kits and accessories for different keyways and cores. Keep the kit identification with its chart, especially when several kits use similar cases.",
+        issues: "Two parts can look alike under bench lighting. Keep loose or unidentified parts out of labeled compartments until you can verify them. When a kit runs low, order by the manufacturer's kit or part reference.",
+        sources: [["Falcon key control and maintenance kits", "https://us.allegion.com/en/products/brands/falcon/key-control.html"]],
+    },
+    25: {
+        background: "In a simple master-key system, individual keys can serve separate cylinders while a master key serves a defined group. The access plan is the list of spaces and roles that says who needs each level of access.",
+        issues: "An expansion becomes harder when doors have inconsistent names or nobody knows which version of the plan is current. Use a dated floor plan and a role-by-space table. Review requests for broader access with the facility contact who approves them.",
+        sources: [["Allegion master-key system overview", "https://kc.allegion.com/kb/article/master-key-system/"]],
+    },
+    26: {
+        background: "Key control continues after a system is put into service. Falcon highlights changes in occupancy and building use as reasons to manage keys over time. A handover record helps the next person understand which access assignments are current.",
+        issues: "Room names, staff roles and key holders change at different times. If a name and room number conflict, resolve the mismatch with the facility contact before updating the record. Keep key-holder details in a restricted register.",
+        sources: [["Falcon key-control overview", "https://us.allegion.com/en/products/brands/falcon/key-control.html"]],
+    },
+    30: {
+        background: "Metal reflects a bright point of light differently as you change the viewing angle. Examine a plain practice sample under light from several angles to distinguish a surface feature from glare.",
+        issues: "Fingerprints, burrs and existing scratches can look similar at first glance. Label the sample, keep the work surface clean, and compare observations against a known practice piece. Record uncertain observations as uncertain.",
+    },
+    31: {
+        background: "A job record has two purposes: it documents the agreed service and gives the customer a clear handover. The FTC's small-business guidance recommends keeping only the personal information the business needs and controlling access to it.",
+        issues: "A caller, occupant and person authorized to approve work can be different people. If the authorization is unclear, pause and resolve it through the owner or site contact. Keep sensitive documents out of general job photos and shared notes.",
+        sources: [["FTC guide to protecting personal information", "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"]],
+    },
+    32: {
+        background: "Replacement hardware has to fit the existing door and frame. Backset, door thickness, finish and whether the existing parts can be retained each affect the replacement discussion.",
+        issues: "A similar-looking replacement may have a different latch or strike. Record the hardware and door condition, verify compatibility against the replacement maker's instructions, and include any agreed finish changes in the handover.",
+        sources: [["Schlage door-preparation checklist", "https://www.schlage.com/en/blog/product_updates/install-door-hardware-with-ease-with-this-door-prep-checklist.html"]],
+    },
+    33: {
+        background: "A passage knob is intended for a door that does not need a lock. A privacy knob is typically used in rooms such as bathrooms, while a keyed entry knob serves a different access need. These functions can be offered in the same style.",
+        issues: "Finish and knob shape alone are poor clues to function. Ask what the hardware normally does, note the room's use and check the product identification. Treat smoke, fire, medical or other urgent conditions as emergencies.",
+        sources: [["Schlage guide to knob functions", "https://www.schlage.com/en/home/products/knobs.html"]],
+    },
+    34: {
+        background: "Storage access often has separate layers: entry to the facility and entry to the individual unit. The facility's customer instructions tell you which site contact or access process applies.",
+        issues: "A unit number may be easy to misread, especially when the request comes by phone. Verify the unit and authorization with the facility before any work. If site access is disputed or restricted, the facility operator can resolve that question.",
+        sources: [["Public Storage customer access guide", "https://www.publicstorage.com/WelcomeHRH"]],
+    },
+    35: {
+        background: "UL's fire testing takes account of conditions inside the container during exposure to heat. Some evaluations also include an impact test. This illustrates why a fire claim should be read alongside the exact product label and test description.",
+        issues: "Owners may use “fireproof” or “security safe” as general descriptions. Ask what is being protected and identify the model from its documentation. An unreadable label or damaged container is a reason to ask the manufacturer or a safe specialist to confirm the classification.",
+        sources: [["UL Solutions overview of safe fire tests", "https://www.ul.com/news/turning-heat-sneak-peek-uls-fire-testing-safes"]],
+    },
+    36: {
+        background: "Roadside calls can shift from ordinary service to an emergency because of traffic or conditions inside the vehicle. NHTSA advises calling 911 immediately if a child is alone in a locked vehicle.",
+        issues: "Ask for a safe location description and whether anyone is inside. If the vehicle is in a live lane or anyone is in immediate danger, contact emergency services and follow their directions.",
+        sources: [["NHTSA hot-car safety guidance", "https://www.nhtsa.gov/child-safety/you-can-help-prevent-hot-car-deaths"]],
+    },
+    37: {
+        background: "Toyota owner manuals can list different trunk functions depending on whether a vehicle has a smart-key system. Compare the owner's description with the manual for that model, year and equipment.",
+        issues: "An owner may describe an unresponsive trunk release as a general lockout even when the doors still work. Keep those symptoms separate. If documented owner controls are unavailable or the latch seems damaged, refer the owner to an appropriate service provider.",
+        sources: [["Toyota owner manual example for trunk features", "https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om02688u/chapter/ch03se020402.html"]],
+    },
+    39: {
+        background: "The tool manufacturer and model designation are the best starting points when discussing compatibility. A shop inventory can link each tool to its supplier's documentation and to any training samples used with it.",
+        issues: "Tools with similar packaging may be assigned to different hardware. Check the identification against your inventory and document any damaged or unreadable markings. Keep questionable equipment separate until its identity is confirmed.",
+    },
+    40: {
+        background: "NHTSA's VIN decoder can confirm basic vehicle information. Toyota's regional documentation can then help identify the correct manual for the vehicle and its equipment. Use identifying information only for an authorized job.",
+        issues: "Registration year, model year and the year a vehicle was purchased can differ. If the customer's description conflicts with the vehicle documentation, resolve the discrepancy before using a vehicle-specific reference.",
+        sources: [["NHTSA VIN decoder", "https://www.nhtsa.gov/vin-decoder"], ["Toyota owner manuals", "https://www.toyota.com/owners/resources/warranty-owners-manuals/"]],
+    },
+    41: {
+        background: "Honda's technical library organizes vehicle information by model, year and publication group. The vehicle name on its own may cover several generations, trim packages and markets.",
+        issues: "Imported vehicles and similarly named models can lead to the wrong publication. Record the relevant market and the manual you used. If there is still a mismatch, verify the vehicle through the owner's documentation or an authorized service source.",
+        sources: [["Honda Technical Library guide", "https://techinfo.honda.com/rjanisis/pubs/web/SvcExp_QS_CHE.pdf#page=31"]],
+    },
+    42: {
+        background: "A wafer is a flat moving element inside some mechanical locks. A useful comparison is a pin tumbler, whose moving elements are rod-shaped pins. Both terms describe parts inside a cylinder, regardless of what the exterior trim looks like.",
+        issues: "A worn blade, an incompatible key and a hardware problem can all be described as a key that feels rough. Record whether the symptom affects one known authorized key or several, and avoid assigning an internal cause from appearance alone.",
+    },
+    43: {
+        background: "Nissan's manuals describe vehicle messages associated with the Intelligent Key. A physical blade, the remote buttons and the credential recognized by the vehicle serve different functions. Keep those functions separate when recording a complaint.",
+        issues: "A customer may say the key does not work when only one function is affected. Ask which owner controls respond, record the exact vehicle message and refer to the correct owner manual. If the owner's documented options are exhausted, use authorized service.",
+        sources: [["Nissan Altima owner manual example for Intelligent Key messages", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/altima/2022/2022-nissan-altima-owner-manual.pdf#page=118"]],
+    },
+    44: {
+        background: "Google distinguishes a service-area business that travels to customers from a storefront that receives them. That distinction helps an on-the-road locksmith describe the business without inviting walk-ins at a nonpublic address.",
+        issues: "Overlapping listings, old phone numbers and hours that differ by channel can confuse callers. Check the public contact details periodically and distinguish the hours someone can reach you from the hours jobs can actually be scheduled.",
+        sources: [["Google Business Profile guidance for service businesses", "https://support.google.com/business/answer/10514743"]],
+    },
+});

@@ -1228,11 +1228,22 @@ class MTKHierarchy {
         const extra = nalaLessonExtras[lessonNo];
         if (!extra) return '';
         const [title, body] = extra;
+        const details = nalaLessonExtraDetails[lessonNo];
+        const references = (details?.sources || []).map(([label, url]) =>
+            `<li><a href="${this.escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(label)}</a></li>`
+        ).join('');
         return `
           <details class="mtk-lesson-extra">
             <summary>Worth Knowing</summary>
             <h3>${this.escapeHtml(title)}</h3>
             <p>${this.escapeHtml(body)}</p>
+            ${details ? `
+              <h4>Background</h4>
+              <p>${this.escapeHtml(details.background)}</p>
+              <h4>Common issues</h4>
+              <p>${this.escapeHtml(details.issues)}</p>
+            ` : ''}
+            ${references ? `<h4>Further reading</h4><ul>${references}</ul>` : ''}
           </details>
         `;
     }
