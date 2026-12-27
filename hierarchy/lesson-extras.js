@@ -23,14 +23,14 @@ const nalaLessonExtras = Object.freeze({
 });
 const nalaLessonExtraDetails = Object.freeze({
     0: {
-        background: "Before standardized product catalogs, patent models were one way inventors documented mechanisms. The Smithsonian's collection includes a nineteenth-century time-lock patent model. Looking at how a mechanism was documented is a useful exercise in describing parts and their jobs.",
+        background: "Before standardized product catalogs, patent models were one way inventors documented mechanisms. Linus Yale Jr.'s 1861 lock patent includes drawings alongside the written description. Comparing the two is a useful exercise in describing parts and their jobs.",
         issues: "It is easy to recognize a part in the video and forget its name at the bench. When that happens, note the lesson and timestamp, then describe the part in your own words. Keep product-specific notes labeled with the model so they stay useful later.",
-        sources: [["Smithsonian time-lock patent model", "https://americanhistory.si.edu/collections/object/nmah_850232"]],
+        sources: [["Linus Yale Jr. lock patent, 1861", "https://patents.google.com/patent/US31278A/en"]],
     },
     2: {
-        background: "The Builders Hardware Manufacturers Association adopted its current name in 1962. Its ANSI/BHMA A156 standards cover several hardware categories, including locks, closers and exit devices. A category matters because it tells you what sort of product the testing criteria describe.",
+        background: "Residential BHMA ratings can report security, durability and finish separately. Knowing which rating and product category a supplier is referring to helps you compare the actual test claims.",
         issues: "A quote that says only “Grade 1” leaves out useful information. Record the manufacturer, model, product category and standard before comparing it with another quote. If a door rubs or a bolt binds, check the fit separately from the grade.",
-        sources: [["BHMA history", "https://buildershardware.com/About-Us/BHMA-History"], ["ANSI/BHMA standards by category", "https://buildershardware.com/ANSI-BHMA-Standards/categorical-list"]],
+        sources: [["Schlage guide to BHMA residential grades", "https://www.schlage.com/en/home/products/functions-grades.html"]],
     },
     10: {
         background: "Euro-profile cylinders are sold in configurations that include keyed and thumbturn versions. Yale describes the internal and external lengths separately, so a cylinder can have different lengths on the two sides of the fixing point.",
@@ -45,26 +45,26 @@ const nalaLessonExtraDetails = Object.freeze({
     21: {
         background: "A rekey kit belongs to a cylinder family. Lock makers sell maintenance kits and accessories for different keyways and cores. Keep the kit identification with its chart, especially when several kits use similar cases.",
         issues: "Two parts can look alike under bench lighting. Keep loose or unidentified parts out of labeled compartments until you can verify them. When a kit runs low, order by the manufacturer's kit or part reference.",
-        sources: [["Falcon key control and maintenance kits", "https://us.allegion.com/en/products/brands/falcon/key-control.html"]],
+        sources: [["Schlage conventional cylinder families", "https://commercial.schlage.com/en/products/key-systems/conventional-cylinders.html"]],
     },
     25: {
         background: "In a simple master-key system, individual keys can serve separate cylinders while a master key serves a defined group. The access plan is the list of spaces and roles that says who needs each level of access.",
         issues: "An expansion becomes harder when doors have inconsistent names or nobody knows which version of the plan is current. Use a dated floor plan and a role-by-space table. Review requests for broader access with the facility contact who approves them.",
-        sources: [["Allegion master-key system overview", "https://kc.allegion.com/kb/article/master-key-system/"]],
+        sources: [["Allegion guide to key control", "https://commercial.schlage.com/content/dam/allegion-us-2/web-files/allegion/information-documents/Understanding_Key_Control_009584.pdf"]],
     },
     26: {
-        background: "Key control continues after a system is put into service. Falcon highlights changes in occupancy and building use as reasons to manage keys over time. A handover record helps the next person understand which access assignments are current.",
+        background: "Key control continues after a system is put into service. Key-management records help track key histories and changes as a facility grows. A handover record helps the next person understand which access assignments are current.",
         issues: "Room names, staff roles and key holders change at different times. If a name and room number conflict, resolve the mismatch with the facility contact before updating the record. Keep key-holder details in a restricted register.",
-        sources: [["Falcon key-control overview", "https://us.allegion.com/en/products/brands/falcon/key-control.html"]],
+        sources: [["Schlage overview of key-management records", "https://commercial.schlage.com/en/products/key-systems/sitemaster-200-management-software.html"]],
     },
     30: {
         background: "Metal reflects a bright point of light differently as you change the viewing angle. Examine a plain practice sample under light from several angles to distinguish a surface feature from glare.",
         issues: "Fingerprints, burrs and existing scratches can look similar at first glance. Label the sample, keep the work surface clean, and compare observations against a known practice piece. Record uncertain observations as uncertain.",
     },
     31: {
-        background: "A job record has two purposes: it documents the agreed service and gives the customer a clear handover. The FTC's small-business guidance recommends keeping only the personal information the business needs and controlling access to it.",
+        background: "A job record has two purposes: it documents the agreed service and gives the customer a clear handover. The U.S. Small Business Administration recommends securing sensitive data and limiting access. Collect only the personal information needed for the job.",
         issues: "A caller, occupant and person authorized to approve work can be different people. If the authorization is unclear, pause and resolve it through the owner or site contact. Keep sensitive documents out of general job photos and shared notes.",
-        sources: [["FTC guide to protecting personal information", "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"]],
+        sources: [["SBA small-business data protection guidance", "https://cdn.www.sba.gov/counseling/manage-your-business/"]],
     },
     32: {
         background: "Replacement hardware has to fit the existing door and frame. Backset, door thickness, finish and whether the existing parts can be retained each affect the replacement discussion.",
@@ -87,9 +87,9 @@ const nalaLessonExtraDetails = Object.freeze({
         sources: [["UL Solutions overview of safe fire tests", "https://www.ul.com/news/turning-heat-sneak-peek-uls-fire-testing-safes"]],
     },
     36: {
-        background: "Roadside calls can shift from ordinary service to an emergency because of traffic or conditions inside the vehicle. NHTSA advises calling 911 immediately if a child is alone in a locked vehicle.",
+        background: "Roadside calls can shift from ordinary service to an emergency because of traffic or conditions inside the vehicle. The American Academy of Pediatrics advises calling 911 immediately if you see a child alone in a locked car.",
         issues: "Ask for a safe location description and whether anyone is inside. If the vehicle is in a live lane or anyone is in immediate danger, contact emergency services and follow their directions.",
-        sources: [["NHTSA hot-car safety guidance", "https://www.nhtsa.gov/child-safety/you-can-help-prevent-hot-car-deaths"]],
+        sources: [["American Academy of Pediatrics hot-car safety guidance", "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Prevent-Child-Deaths-in-Hot-Cars.aspx"]],
     },
     37: {
         background: "Toyota owner manuals can list different trunk functions depending on whether a vehicle has a smart-key system. Compare the owner's description with the manual for that model, year and equipment.",
@@ -103,12 +103,12 @@ const nalaLessonExtraDetails = Object.freeze({
     40: {
         background: "NHTSA's VIN decoder can confirm basic vehicle information. Toyota's regional documentation can then help identify the correct manual for the vehicle and its equipment. Use identifying information only for an authorized job.",
         issues: "Registration year, model year and the year a vehicle was purchased can differ. If the customer's description conflicts with the vehicle documentation, resolve the discrepancy before using a vehicle-specific reference.",
-        sources: [["NHTSA VIN decoder", "https://www.nhtsa.gov/vin-decoder"], ["Toyota owner manuals", "https://www.toyota.com/owners/resources/warranty-owners-manuals/"]],
+        sources: [["NHTSA VIN decoder", "https://vpic.nhtsa.dot.gov/decoder/"], ["Toyota owner manuals", "https://www.toyota.com/owners/warranty-owners-manuals"]],
     },
     41: {
-        background: "Honda's technical library organizes vehicle information by model, year and publication group. The vehicle name on its own may cover several generations, trim packages and markets.",
+        background: "Honda publishes model- and year-specific owner information. For example, its 2022 Insight door-lock guide identifies controls for that vehicle. The name on the badge alone may cover several generations or markets.",
         issues: "Imported vehicles and similarly named models can lead to the wrong publication. Record the relevant market and the manual you used. If there is still a mismatch, verify the vehicle through the owner's documentation or an authorized service source.",
-        sources: [["Honda Technical Library guide", "https://techinfo.honda.com/rjanisis/pubs/web/SvcExp_QS_CHE.pdf#page=31"]],
+        sources: [["Honda 2022 Insight door-lock guide", "https://owners.honda.com/utility/download?path=%2Fstatic%2Fpdfs%2F2022%2FInsight%2F2022_Insight_Door_Locks.pdf"]],
     },
     42: {
         background: "A wafer is a flat moving element inside some mechanical locks. A useful comparison is a pin tumbler, whose moving elements are rod-shaped pins. Both terms describe parts inside a cylinder, regardless of what the exterior trim looks like.",
