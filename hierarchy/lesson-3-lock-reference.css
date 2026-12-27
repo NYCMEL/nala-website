@@ -1,0 +1,43 @@
+.mtk-hierarchy .mtk-image-item.mtk-lock-reference {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+}
+.mtk-hierarchy .mtk-lock-reference img {
+  height: auto;
+  padding: 0;
+}
+.mtk-lock-reference span {
+  display: block;
+  width: 100%;
+  padding: .75rem;
+  font-weight: 600;
+}
+.mtk-lock-viewer {
+  box-sizing: border-box;
+  width: min(1160px, 96vw);
+  height: 90vh;
+  height: 90dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #eef1f5;
+  color: #152438;
+}
+.mtk-lock-viewer[open] { display: flex; flex-direction: column; }
+.mtk-lock-viewer::backdrop { background: rgba(17, 24, 39, .82); }
+.mtk-lock-viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .875rem;
+  background: #202427;
+  color: #fff;
+}
+.mtk-lock-viewer__bar button { min-height: 44px; padding: .4rem .8rem; }
+.mtk-lock-viewer iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }

@@ -1225,6 +1225,24 @@ class MTKHierarchy {
         `;
         });
 
+        if (photos.some(photo => /(?:^|\/)L3-Deadbolt1\.jpg$/i.test(photo.url))) {
+            const poster = 'media/lesson-3-lock-diagram.webp';
+            const alt = 'Labeled cutaway of a single-cylinder deadbolt';
+            const preview = `<img src="${poster}" alt="" width="1400" height="817" loading="lazy">`;
+            galleryHTML += `
+              <button type="button" class="mtk-image-item mtk-lock-reference"
+                      data-full-src="${poster}" data-alt="${alt}" aria-haspopup="dialog">
+                ${preview}
+                <span>Enlarge labeled diagram</span>
+              </button>
+              <button type="button" class="mtk-image-item mtk-lock-reference"
+                      data-lock-viewer aria-haspopup="dialog">
+                ${preview}
+                <span>Open interactive 3D model</span>
+              </button>
+            `;
+        }
+
         galleryHTML += `
         </div>
       </section>
@@ -1261,12 +1279,38 @@ class MTKHierarchy {
     bindPhotoGalleryEvents() {
         if (!this.elements || !this.elements.rhs) return;
 
+        const viewerButton = this.elements.rhs.querySelector('[data-lock-viewer]');
+        viewerButton?.addEventListener('click', () => this.openLockViewer(viewerButton));
+
         const buttons = this.elements.rhs.querySelectorAll('.mtk-image-item[data-full-src]');
         buttons.forEach(button => {
             button.addEventListener('click', () => {
                 this.openPhotoLightbox(button.dataset.fullSrc, button.dataset.alt || 'Reference photo');
             });
         });
+    }
+
+    openLockViewer(trigger) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'mtk-lock-viewer';
+        dialog.setAttribute('aria-label', 'Interactive 3D lock model');
+        dialog.innerHTML = `
+          <div class="mtk-lock-viewer__bar">
+            <strong>Interactive 3D lock model</strong>
+            <button type="button" autofocus>Close</button>
+          </div>
+          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?open=1"></iframe>
+        `;
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+            dialog.remove();
+            trigger.focus();
+        });
+        document.body.appendChild(dialog);
+        dialog.showModal();
     }
 
     openPhotoLightbox(src, altText) {
