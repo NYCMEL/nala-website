@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NALA Lesson 6 | Pin-tumbler cylinder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#142438;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(14px,4vw,38px)}h1{line-height:1.12}#stage{height:clamp(280px,52vw,520px);background:#1b2b41;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:100%}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:.5rem .85rem;color:inherit;background:white;border:1px solid #8697a9;border-radius:7px;cursor:pointer}button[aria-pressed=true],#play{background:#223b56;color:white}button:focus-visible{outline:3px solid #a76a15;outline-offset:2px}.legend{display:flex;gap:1rem;flex-wrap:wrap;padding:0;list-style:none}.legend li::before{display:inline-block;content:"";background:var(--color);width:.8rem;height:.8rem;margin-right:.4rem;border:1px solid #40506a;border-radius:50%}#caption{min-height:3rem}
+</style>
+<main>
+<h1>How a pin-tumbler cylinder turns</h1>
+<p>Explore three stages of normal operation in this illustrative cutaway. Use the step buttons or play the sequence.</p>
+<div class="controls">
+<button id="play" disabled>Play sequence</button>
+<button data-time="0" disabled>Resting pins</button>
+<button data-time="8" disabled>Matching key</button>
+<button data-time="12" disabled>Plug turns</button>
+</div>
+<div id="stage" role="img" aria-label="Three-dimensional cutaway of a pin-tumbler cylinder with a matching key"></div>
+<ul class="legend">
+<li style="--color:#df9a46">Key pins</li><li style="--color:#76b5dd">Driver pins</li><li style="--color:#eee3aa">Plug boundary</li>
+</ul>
+<h2 id="phase">Resting pins</h2>
+<p id="caption" aria-live="polite">Loading the cutaway.</p>
+</main>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+const stage=document.querySelector('#stage'), caption=document.querySelector('#caption');
+const phase=document.querySelector('#phase'), play=document.querySelector('#play');
+const steps=[...document.querySelectorAll('[data-time]')];
+const scene=new T.Scene();
+scene.background=new T.Color('#1b2b41');
+const camera=new T.PerspectiveCamera(37,1,.1,100);
+scene.add(new T.HemisphereLight(0xe7f1ff,0x5e6471,2.5));
+const light=new T.DirectionalLight(0xffe8ca,2.65);light.position.set(2,5,4);scene.add(light);
+const material=(color,roughness=.32)=>new T.MeshStandardMaterial({color,roughness,metalness:.28});
+const steel=material(0x879bad), plugMetal=material(0x728197), brass=material(0xdf9a46);
+const driverMetal=material(0x76b5dd), seamMetal=new T.MeshBasicMaterial({color:0xeee3aa});
+const mesh=(geometry,mat,parent=scene)=>{const m=new T.Mesh(geometry,mat);parent.add(m);return m;};
+const axis=(radius,length,mat,section, parent=scene)=>{
+ const m=mesh(new T.CylinderGeometry(radius,radius,length,80,1,section,Math.PI,section?Math.PI:Math.PI*2),mat,parent);
+ m.rotation.z=Math.PI/2;return m;
+};
+axis(1.35,5.2,steel,true).rotation.x=Math.PI*.35;
+const plug=new T.Group();scene.add(plug);
+axis(1.0,5.25,plugMetal,true,plug).rotation.x=Math.PI*.43;
+const face=axis(1.0,.12,steel,false,plug);face.position.x=2.66;
+mesh(new T.BoxGeometry(.14,.28,.1),material(0x172231),plug).position.set(2.73,-.29,0);
+const seam=mesh(new T.BoxGeometry(5.24,.022,.035),seamMetal);seam.position.set(0,1,.012);
+const pins=[],drivers=[],springs=[];
+const positions=[-1.72,-.85,0,.85,1.72], lengths=[.46,.66,.52,.72,.58];
+for(let i=0;i<positions.length;i++){
+ const x=positions[i],h=lengths[i];
+ const pin=mesh(new T.CylinderGeometry(.133,.083,h,32),brass,plug);
+ const driver=mesh(new T.CylinderGeometry(.135,.135,.36,36),driverMetal);
+ const coil=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length:100},(_,j)=>{
+  const a=j/99*10*Math.PI;return new T.Vector3(.125*Math.cos(a),j/99,.125*Math.sin(a));
+ })),96,.024,7,false),steel);
+ pin.position.x=driver.position.x=coil.position.x=x;
+ pins.push(pin);drivers.push(driver);springs.push(coil);
+}
+const key=new T.Group();plug.add(key);
+const profile=new T.Shape();
+profile.moveTo(-2.26,-.53);profile.lineTo(2.74,-.53);profile.lineTo(2.74,.21);
+[...positions].reverse().forEach((x,j)=>{const h=lengths[4-j];profile.lineTo(x+.15,1-h);profile.lineTo(x-.15,1-h);});
+profile.lineTo(-2.19,.20);profile.closePath();
+const blade=mesh(new T.ExtrudeGeometry(profile,{depth:.095,bevelEnabled:true,bevelThickness:.018,bevelSize:.016,bevelSegments:2}),brass,key);
+blade.position.z=-.046;
+const head=mesh(new T.BoxGeometry(.78,.86,.15),brass,key);head.position.set(3.07,-.22,0);
+const moments=[
+ ['Resting pins','The springs press down on the driver pins. The driver pins cross the plug boundary, so the plug stays still.'],
+ ['Matching key','The cuts on the matching key lift each pin stack by a different amount. The joins line up along the plug boundary.'],
+ ['Plug turns','With the joins aligned, the key and plug turn together. The driver pins stay in the shell.']
+];
+let renderer, current=0, animation=0, lastPhase=-1;
+const smooth=x=>T.MathUtils.smoothstep(x,0,1);
+function show(time){
+ current=time;
+ const travel=smooth((time-3)/5), rotation=smooth((time-9)/3)*.52;
+ key.position.x=6.2*(1-travel);plug.rotation.x=-rotation;
+ for(let i=0;i<pins.length;i++){
+  const h=lengths[i], raise=smooth((travel-(4-i)*.115)/.49);
+  const join=.68+(1-.68)*raise;
+  pins[i].position.y=join-h/2;
+  drivers[i].position.y=join+.18;
+  springs[i].position.y=join+.36;
+  springs[i].scale.y=1.91-springs[i].position.y;
+ }
+ const state=time<3?0:time<9?1:2;
+ if(state!==lastPhase){
+  lastPhase=state;
+  phase.textContent=moments[state][0];caption.textContent=moments[state][1];
+  steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state)));
+ }
+ renderer.render(scene,camera);
+}
+try{
+ renderer=new T.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(renderer.domElement);
+ const resize=()=>{
+  camera.aspect=stage.clientWidth/stage.clientHeight;
+  camera.position.set(3.4,3.5,Math.max(10.5,13/camera.aspect));
+  camera.lookAt(1.45,.55,0);camera.updateProjectionMatrix();
+  renderer.setSize(stage.clientWidth,stage.clientHeight,false);show(current);
+ };
+ new ResizeObserver(resize).observe(stage);resize();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const setMotionPreference=()=>{play.disabled=reduced.matches;if(reduced.matches)cancelAnimationFrame(animation);};
+ reduced.addEventListener('change',setMotionPreference);setMotionPreference();
+ steps.forEach(button=>{button.disabled=false;button.onclick=()=>{cancelAnimationFrame(animation);show(Number(button.dataset.time));};});
+ play.onclick=()=>{
+  cancelAnimationFrame(animation);
+  const start=performance.now();
+  const tick=now=>{const t=Math.min(13,(now-start)/1000);show(t);if(t<13)animation=requestAnimationFrame(tick);};
+  animation=requestAnimationFrame(tick);
+ };
+}catch(error){caption.textContent='WebGL is required to open this draft preview.';console.error(error);}
+</script>
+</html>

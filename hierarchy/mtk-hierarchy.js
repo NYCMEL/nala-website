@@ -1111,9 +1111,11 @@ class MTKHierarchy {
         `;
             }
 
+            const cylinderViewer = firstVideo ? this.buildCylinderViewer(lesson.lesson_no) : '';
+            contentHTML += cylinderViewer;
             if (photos.length > 0) {
                 contentHTML += this.buildPhotoGallery(photos, lesson.title);
-            } else if (firstVideo) {
+            } else if (firstVideo && !cylinderViewer) {
                 contentHTML += this.buildLessonExtra(lesson.lesson_no);
             }
 
@@ -1177,9 +1179,11 @@ class MTKHierarchy {
         }
 
         const lessonContext = this.findLessonContextForResource(resource.id);
+        const cylinderViewer = firstVideo && lessonContext ? this.buildCylinderViewer(lessonContext.lessonNo) : '';
+        contentHTML += cylinderViewer;
         if (photos.length > 0) {
             contentHTML += this.buildPhotoGallery(photos, resource.description);
-        } else if (firstVideo && lessonContext) {
+        } else if (firstVideo && lessonContext && !cylinderViewer) {
             contentHTML += this.buildLessonExtra(lessonContext.lessonNo);
         }
 
@@ -1195,6 +1199,29 @@ class MTKHierarchy {
         if (firstVideo && lessonContext && Number.isFinite(Number(lessonContext.lessonNo))) {
             this.attachVideoCompletionTracking(Number(lessonContext.lessonNo), lessonContext.moduleId, lessonContext.lessonId);
         }
+    }
+
+    buildCylinderViewer(lessonNo) {
+        const titles = {
+            6: 'Pin-tumbler cylinder',
+            7: 'Key-in-knob cylinder',
+            8: 'Mortise cylinder',
+            9: 'Rim and mortise cylinders',
+            10: 'Euro-profile cylinder'
+        };
+        const number = Number(lessonNo);
+        const title = titles[number];
+        if (!title) return '';
+        const poster = number === 6 ? 'L6-Pin-tumbler-cylinder1.jpg' : `cylinder-${number}.webp`;
+        return `
+          <section class="mtk-images-section mtk-cylinder-reference" aria-label="Interactive diagram">
+            <button type="button" class="mtk-image-item mtk-lock-reference mtk-cylinder-reference__tile"
+                    data-lock-viewer="cylinder-${number}.html" aria-haspopup="dialog">
+              <img src="media/${poster}" alt="" loading="lazy">
+              <span>${title} · Open interactive 3D</span>
+            </button>
+          </section>
+        `;
     }
 
     buildLessonExtra(lessonNo) {

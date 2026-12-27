@@ -76,3 +76,18 @@
   line-height: 1.55;
   max-width: 70ch;
 }
+
+.mtk-hierarchy .mtk-cylinder-reference {
+  margin: 1.25rem 0;
+}
+.mtk-hierarchy .mtk-image-item.mtk-cylinder-reference__tile {
+  width: min(100%, 480px);
+  min-height: 0;
+}
+.mtk-hierarchy .mtk-cylinder-reference__tile img {
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: contain;
+  padding: 0;
+}
