@@ -1196,7 +1196,11 @@ class MTKHierarchy {
     buildPhotoGallery(photos, contextTitle = '') {
         if (!Array.isArray(photos) || photos.length === 0) return '';
 
-        const hasLockViewer = photos.some(photo => /(?:^|\/)L3-Deadbolt1\.jpg$/i.test(photo.url));
+        const reference = photos.find(photo => /(?:^|\/)(L3-Deadbolt1\.jpg|L4-Doorknob1\.gif)$/i.test(photo.url));
+        const hasLockViewer = Boolean(reference);
+        const isDoorknob = reference && /L4-Doorknob1\.gif$/i.test(reference.url);
+        const poster = isDoorknob ? 'lesson-4-doorknob.webp' : 'lesson-3-lock-diagram.webp';
+        const viewer = isDoorknob ? 'lesson-4-doorknob-viewer.html' : 'lesson-3-lock-viewer.html?v=4';
         let galleryHTML = `
       <section class="mtk-images-section" aria-label="Reference photos">
         <div class="mtk-images-section__header">
@@ -1229,8 +1233,8 @@ class MTKHierarchy {
         if (hasLockViewer) {
             galleryHTML += `
               <button type="button" class="mtk-image-item mtk-lock-reference"
-                      data-lock-viewer aria-haspopup="dialog">
-                <img src="media/lesson-3-lock-diagram.webp" alt="" width="1400" height="817" loading="lazy">
+                      data-lock-viewer="${viewer}" aria-haspopup="dialog">
+                <img src="media/${poster}" alt="" width="1400" height="${isDoorknob ? 850 : 817}" loading="lazy">
                 <span>Open interactive 3D model</span>
               </button>
             `;
@@ -1292,7 +1296,7 @@ class MTKHierarchy {
             <strong>Interactive 3D lock model</strong>
             <button type="button" autofocus>Close</button>
           </div>
-          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?v=4"></iframe>
+          <iframe title="Interactive 3D lock model" src="media/${this.escapeHtml(trigger.dataset.lockViewer)}"></iframe>
         `;
         dialog.querySelector('button').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
