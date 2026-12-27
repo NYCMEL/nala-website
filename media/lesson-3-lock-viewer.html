@@ -11,22 +11,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #start:not(:disabled) {
-    position: relative;
-  }
-  #start:not(:disabled)::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border: 2px solid #bd8b36;
-    border-radius: 11px;
-    pointer-events: none;
-    opacity: 0;
     animation: highlight-3d-switch 1.5s ease-in-out 250ms 2;
   }
 }
 @keyframes highlight-3d-switch {
-  0%, 100% { opacity: 0; }
-  50% { opacity: .85; }
+  0%, 100% { background-color: #192e45; border-color: #192e45; }
+  50% { background-color: #8a590e; border-color: #8a590e; }
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>

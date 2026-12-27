@@ -1292,7 +1292,7 @@ class MTKHierarchy {
             <strong>Interactive 3D lock model</strong>
             <button type="button" autofocus>Close</button>
           </div>
-          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?v=3"></iframe>
+          <iframe title="Interactive 3D lock model" src="media/lesson-3-lock-viewer.html?v=4"></iframe>
         `;
         dialog.querySelector('button').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
