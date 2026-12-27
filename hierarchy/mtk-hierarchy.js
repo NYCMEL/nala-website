@@ -1196,12 +1196,13 @@ class MTKHierarchy {
     buildPhotoGallery(photos, contextTitle = '') {
         if (!Array.isArray(photos) || photos.length === 0) return '';
 
+        const hasLockViewer = photos.some(photo => /(?:^|\/)L3-Deadbolt1\.jpg$/i.test(photo.url));
         let galleryHTML = `
       <section class="mtk-images-section" aria-label="Reference photos">
         <div class="mtk-images-section__header">
           <h3 class="mtk-images-section__title">Reference Photos</h3>
         </div>
-        <div class="mtk-images-gallery">
+        <div class="mtk-images-gallery${hasLockViewer ? ' mtk-lock-reference-gallery' : ''}">
     `;
 
         photos.forEach((photo, index) => {
@@ -1225,19 +1226,11 @@ class MTKHierarchy {
         `;
         });
 
-        if (photos.some(photo => /(?:^|\/)L3-Deadbolt1\.jpg$/i.test(photo.url))) {
-            const poster = 'media/lesson-3-lock-diagram.webp';
-            const alt = 'Labeled cutaway of a single-cylinder deadbolt';
-            const preview = `<img src="${poster}" alt="" width="1400" height="817" loading="lazy">`;
+        if (hasLockViewer) {
             galleryHTML += `
               <button type="button" class="mtk-image-item mtk-lock-reference"
-                      data-full-src="${poster}" data-alt="${alt}" aria-haspopup="dialog">
-                ${preview}
-                <span>Enlarge labeled diagram</span>
-              </button>
-              <button type="button" class="mtk-image-item mtk-lock-reference"
                       data-lock-viewer aria-haspopup="dialog">
-                ${preview}
+                <span class="material-icons" aria-hidden="true">view_in_ar</span>
                 <span>Open interactive 3D model</span>
               </button>
             `;
