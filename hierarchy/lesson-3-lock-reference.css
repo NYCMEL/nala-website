@@ -85,7 +85,9 @@
   min-height: 0;
 }
 .mtk-hierarchy .mtk-cylinder-reference__tile img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
   height: auto;
   max-height: 230px;
   object-fit: contain;
@@ -100,4 +102,13 @@
   margin: .25rem 0 0;
   padding-inline-start: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+/* Let the source dimensions determine the size in the photo lightbox. */
+.mtk-hierarchy img.mtk-photo-lightbox__image {
+  width: auto;
+  height: auto;
+  max-width: min(1100px, 94vw);
+  max-height: 86vh;
+  object-fit: contain;
 }
